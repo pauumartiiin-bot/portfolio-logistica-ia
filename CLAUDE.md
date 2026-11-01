@@ -1,0 +1,138 @@
+# Portfolio de logística con IA sobre Odoo
+
+## Quién soy
+- Pau, España. Encargado de stock y segundo de entradas de material en el almacén de una cadena de retail de moto. Uso SAP Business One a diario (pedidos de compra, entradas de mercancía, recuentos, descuadres).
+- Máster universitario en IA (LLMs, IA generativa y aplicaciones prácticas).
+- Objetivo profesional: consultor junior de ERP (SAP Business One u Odoo) especializado en logística, con IA aplicada.
+- Nivel técnico: Python inicial-intermedio (aprendo con este proyecto); Docker y Odoo, primera vez; Git básico; Windows. El proceso real de almacén lo domino.
+
+## Cómo quiero que trabajes conmigo
+- En español. Explica lo justo para que aprenda: qué hace cada pieza y por qué. Si uso mal un término, corrígeme con naturalidad.
+- En cada paso, indica qué capa es: **lógica**, **IA/prompting**, **integración**, **diseño** o **evaluación**.
+- Antes de escribir código en cada fase: plan breve y **espera mi confirmación**.
+- Comandos para PowerShell en Windows; la primera vez que uses uno, explica qué hace.
+- No instales nada en mi equipo sin preguntarme.
+- Si llevamos más de ~1 h atascados con el entorno, para y propón una alternativa.
+- Si ves un riesgo o una idea mejor, dímelo aunque no te lo haya pedido.
+
+## Objetivo del repositorio
+Una serie de demos de logística con IA sobre un **modelo de datos común**, con **Odoo Community** como ERP de prácticas. Cada demo sigue el mismo esquema: caso real anonimizado → problema → herramienta que avisa o propone → persona que decide.
+Doble uso: portfolio y currículum, y prototipo de propuestas de mejora. Siempre con datos ficticios.
+
+## Reglas innegociables
+1. **Datos ficticios.** Empresa, proveedores, productos y personas inventados, con nombres que se vean ficticios (p. ej. «MotoDemo S.L.»). Nunca datos de mi empresa, de clientes ni de compañeros, ni marcas reales de proveedores. Nunca el SAP real. Si te cuento un caso real, lo anonimizas.
+2. **Separa regla e IA.** Lo que se resuelve con una regla fija (comparar cantidades o códigos) va en código determinista. La IA, solo donde no hay regla fija (leer documentos desordenados, emparejar descripciones distintas). En el código y en la documentación queda claro qué es cada cosa.
+3. **Persona en el bucle.** La herramienta avisa y propone; nunca da entrada, corrige stock ni escribe en el ERP. La v1 trabaja contra Odoo en **solo lectura**.
+4. **No inventar.** Si la IA no está segura de un dato, devuelve `null` y lo marca como «dudoso». Nunca rellena.
+5. **Pensado para varios ERP.** Modelo de datos común + un adaptador por fuente (CSV, Odoo). La lógica no sabe de dónde vienen los datos.
+6. **Secretos** (API keys, contraseñas) solo en `.env`, que está en `.gitignore`. Nunca en código, commits, documentación ni en el chat. Mantén un `.env.example` sin valores.
+7. **Presupuesto.** Herramientas gratuitas. El LLM por API, con coste mínimo: indícame el coste estimado por ejecución y por evaluación completa.
+8. **Honestidad.** En la documentación y en los logros, «probado con Odoo X» solo si es verdad; para el resto, «diseñado para integrarse con…» o «funciona con exportaciones CSV de cualquier ERP».
+
+## Arquitectura
+```
+portfolio-logistica-ia/
+  CLAUDE.md
+  README.md                  # escaparate del repo (lo leerá un reclutador)
+  .env.example
+  odoo/                      # docker-compose de Odoo + PostgreSQL e instrucciones
+  comun/
+    modelo.py                # modelo de datos común (pydantic)
+    adaptadores/
+      csv_adapter.py
+      odoo_adapter.py        # API JSON-2 de Odoo
+    llm.py                   # proveedor de LLM intercambiable
+  datos_ficticios/           # generador: carga en Odoo y exporta CSV
+  demos/
+    01_verificacion_entradas/
+      logica.py              # reglas (sin IA)
+      ia.py                  # extracción y emparejamiento con LLM
+      app.py                 # interfaz (Streamlit)
+      casos/                 # albaranes de prueba + resultado esperado
+      evaluacion.py
+      README.md              # ficha de portfolio de la demo
+  docs/
+    BITACORA.md
+    DECISIONES.md
+    LOGROS_CV.md
+    APRENDIZAJE.md
+    PROMPTS.md
+  tests/
+```
+Modelo común mínimo: `Proveedor`, `Articulo` (ref. interna, ref. proveedor, descripción, talla, color, EAN opcional), `PedidoCompra` + `LineaPedido`, `Albaran` + `LineaAlbaran` (documento del proveedor), `Discrepancia` (tipo, línea, esperado, recibido, gravedad, origen posible, explicación), `Decision` (acción, nota, fecha).
+
+## Stack
+- **Odoo Community**: la última versión estable con imagen oficial en Docker Hub (comprueba la etiqueta exacta antes de usarla; a noviembre de 2026 debería ser la 20.0). Módulos: Inventario y Compras. Idioma es_ES, moneda EUR. Base de datos propia **sin** los datos de demostración de Odoo: los cargamos nosotros.
+- **Docker Desktop** con WSL2.
+- **Python** 3.12 o superior, entorno virtual, `requirements.txt`. Librerías orientativas: pydantic, pandas, httpx, streamlit, pytest, pdfplumber.
+- **API de Odoo: JSON-2** (`/json/2/<modelo>/<método>`, con API key en la cabecera `Authorization: bearer`). XML-RPC y JSON-RPC están obsoletos desde Odoo 19. Confírmalo en la documentación oficial de la versión instalada antes de escribir el adaptador.
+- **LLM**: una interfaz única con el proveedor intercambiable; salida JSON validada con pydantic; temperatura 0. Empezamos con **Groq** (ya tengo clave; capa gratuita). En la fase 3 valoramos juntos si compensa pasar a la API de Anthropic: compara calidad en la evaluación, coste y latencia, y apúntalo en `DECISIONES.md`. La clave va en `.env` como `GROQ_API_KEY`.
+
+## Vocabulario SAP Business One ↔ Odoo
+Mantenlo y amplíalo en `docs/APRENDIZAJE.md`. Verifica cada equivalencia antes de darla por buena.
+
+| Concepto | SAP Business One | Odoo |
+|---|---|---|
+| Artículo | Artículo (OITM) | `product.template` / `product.product` (variantes de talla y color) |
+| Proveedor | Interlocutor comercial (OCRD) | `res.partner` |
+| Pedido de compra | Pedido (OPOR) | `purchase.order` / `purchase.order.line` |
+| Entrada de mercancía | Entrada de mercancías (OPDN) | `stock.picking` de tipo recepción + `stock.move` |
+| Factura de proveedor | Factura de proveedores (OPCH) | `account.move` (tipo `in_invoice`) |
+| Almacén / ubicación | Almacén (OWHS) | `stock.warehouse` / `stock.location` |
+
+## Seguimiento para currículum y portfolio (obligatorio)
+Al final de cada sesión, o cuando diga «cerramos»:
+1. **docs/BITACORA.md**: entrada nueva con fecha, fase, qué hicimos, decisiones, errores y cómo se resolvieron, qué he aprendido, **tiempo invertido (pregúntamelo, no lo inventes)** y siguiente paso.
+2. **docs/DECISIONES.md**: una entrada por decisión técnica relevante: contexto, opciones, elección y por qué.
+3. **docs/PROMPTS.md**: los prompts del LLM que funcionaron, con su versión y su resultado en la evaluación.
+4. **docs/LOGROS_CV.md**: solo cuando haya un logro real. Fórmula: verbo de acción + qué + con qué + resultado. Sin cifra, escribe `[MÉTRICA?]`. Palabras clave reales (Odoo, Inventario, Compras, recepción de mercancía, exactitud de inventario, Python, API, Docker, LLM, evaluación). Nada inflado.
+5. **docs/APRENDIZAJE.md**: cada concepto nuevo en 2–3 líneas, con su equivalencia en SAP Business One cuando la haya.
+6. Commit pequeño con mensaje en español.
+Si una sesión termina sin este cierre, recuérdamelo.
+
+## Demo 01 · Verificación de entradas contra el pedido
+
+### Caso real (anonimizado)
+Dos entradas de tejanos de moto. El pedido de compra decía «negro» y llegó «azul».
+- Caso A: el error estaba en el envío del proveedor. Se volvió a paletizar y se devolvió sin tocar el stock.
+- Caso B: el error estaba en el documento: el pedido real era azul. El material era correcto, se dio entrada y se guardó.
+**Lección:** la misma discrepancia puede venir del material o del papel. La herramienta avisa de que no cuadra; solo una persona que pregunta sabe cuál de los dos está mal. Una entrada sin documento base (sin pedido enlazado) es por donde se cuelan estos errores.
+
+### Qué hace la herramienta
+Antes de descargar o dar entrada, compara el **albarán del proveedor** (PDF o texto de correo; la foto de la etiqueta queda para una fase posterior) con el **pedido de compra abierto en Odoo**, y lista las discrepancias línea a línea con su gravedad, sus posibles orígenes (material o documento) y una pregunta sugerida para el proveedor.
+
+Antes de construir, comprueba qué hace ya Odoo Community de forma nativa (comparar cantidad recibida con la pedida al validar la recepción, control de facturas, digitalización de documentos) y apúntalo en `DECISIONES.md`. No construimos lo que el ERP ya trae: un consultor tiene que saberlo.
+
+### Regla, IA y persona
+| Pieza | Qué hace |
+|---|---|
+| Regla (código) | Emparejar líneas por referencia o EAN exactos; comparar cantidad, talla y color; detectar líneas que faltan o sobran; detectar albarán sin pedido; asignar gravedad |
+| IA | Pasar el albarán desordenado a JSON estructurado; emparejar descripciones distintas cuando no hay referencia exacta (con nivel de confianza); redactar la explicación y la pregunta para el proveedor |
+| Persona | Decidir: aceptar, apartar, devolver o consultar al proveedor, y anotar la causa. Cada decisión queda registrada |
+
+### Casos de evaluación (mínimo)
+1. Todo cuadra.
+2. Color distinto, error en el material (caso A).
+3. Color distinto, error en el documento (caso B): la herramienta debe avisar igual y plantear los dos orígenes; no puede saber cuál es.
+4. Cantidad de menos (entrega parcial).
+5. Cantidad de más.
+6. Talla distinta.
+7. Línea que no está en el pedido.
+8. Mismo producto con descripción y referencia del proveedor distintas a las nuestras (emparejamiento con IA).
+9. Albarán sin pedido asociado.
+10. Albarán con un dato ilegible o ambiguo: debe salir «dudoso», nunca inventado.
+
+Métricas: discrepancias detectadas frente a esperadas (lo más importante es no dejar pasar ninguna), falsos avisos, precisión de la extracción por campo, tiempo por albarán y coste por albarán.
+
+### Fases (una cada vez, con parada para probar)
+- **Fase 0 · Entorno.** Requisitos, carpeta, Git, Docker, Odoo levantado con Inventario y Compras, usuario y API key, script de Python que se conecta por JSON-2 y lista algo. Terminada cuando Odoo abre en `localhost:8069` y el script responde.
+- **Fase 1 · Datos ficticios.** Generador que carga en Odoo proveedores, unos 30 artículos con variantes de talla y color y 5–8 pedidos de compra confirmados, y exporta lo mismo a CSV. Además, hago yo una recepción a mano en la interfaz de Odoo para aprender el circuito de compras.
+- **Fase 2 · Lógica de reglas con CSV.** Sin IA ni API. Con tests.
+- **Fase 3 · IA.** Albaranes ficticios (PDF y texto) para los 10 casos, extracción, emparejamiento y evaluación con Groq. Al final, decisión documentada: seguir con Groq o pasar a la API de Anthropic.
+- **Fase 4 · Adaptador de Odoo.** La demo da el mismo resultado leyendo de Odoo que leyendo el CSV (test de equivalencia).
+- **Fase 5 · Interfaz y portfolio.** Streamlit (subir albarán → elegir o detectar el pedido → tabla con semáforo → decisión de la persona → registro), README de la demo, capturas, vídeo corto y borrador de propuesta de una página (problema, quién lo sufre, horas al mes, solución de primer nivel, qué necesita, riesgos), con datos ficticios.
+
+Hitos orientativos: fases 0–3 hacia el 15 de noviembre de 2026; fases 4–5 en la semana del 16 al 22.
+
+## Estado actual
+- Demo 01 · Fase 0: por empezar.

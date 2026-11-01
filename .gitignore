@@ -1,0 +1,33 @@
+# Secretos: solo .env local; .env.example sí se versiona
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Entorno virtual de Python
+.venv/
+venv/
+
+# Datos de Docker (base de datos y archivos de Odoo)
+odoo/data/
+odoo/pgdata/
+odoo/filestore/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Sistema y editores
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json
+
+# Registros
+*.log
