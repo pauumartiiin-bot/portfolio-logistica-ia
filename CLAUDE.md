@@ -59,7 +59,7 @@ portfolio-logistica-ia/
     PROMPTS.md
   tests/
 ```
-Modelo común mínimo: `Proveedor`, `Articulo` (ref. interna, ref. proveedor, descripción, talla, color, EAN opcional), `PedidoCompra` + `LineaPedido`, `Albaran` + `LineaAlbaran` (documento del proveedor), `Discrepancia` (tipo, línea, esperado, recibido, gravedad, origen posible, explicación), `Decision` (acción, nota, fecha).
+Modelo común mínimo: `Proveedor`, `Articulo` (ref. interna, ref. proveedor, descripción, talla, color, EAN opcional), `PedidoCompra` + `LineaPedido`, `Albaran` + `LineaAlbaran` (documento del proveedor), `Entrada` + `LineaEntrada` (lo que registra la persona: artículo, cantidad, almacén o ubicación, estado borrador o contabilizada, pedido base si lo hay), `StockUbicacion` (artículo, almacén o ubicación, cantidad), `Discrepancia` (comparación que falla, tipo, línea, esperado, recibido, gravedad, origen posible, explicación), `Decision` (acción, nota, fecha).
 
 ## Stack
 - **Odoo Community**: la última versión estable con imagen oficial en Docker Hub (comprueba la etiqueta exacta antes de usarla; a noviembre de 2026 debería ser la 20.0). Módulos: Inventario y Compras. Idioma es_ES, moneda EUR. Base de datos propia **sin** los datos de demostración de Odoo: los cargamos nosotros.
@@ -79,6 +79,8 @@ Mantenlo y amplíalo en `docs/APRENDIZAJE.md`. Verifica cada equivalencia antes 
 | Entrada de mercancía | Entrada de mercancías (OPDN) | `stock.picking` de tipo recepción + `stock.move` |
 | Factura de proveedor | Factura de proveedores (OPCH) | `account.move` (tipo `in_invoice`) |
 | Almacén / ubicación | Almacén (OWHS) | `stock.warehouse` / `stock.location` |
+| Stock por almacén | Datos de almacén del artículo (OITW) | `stock.quant` |
+| Entrada sin confirmar | Documento en borrador (ODRF) | Recepción sin validar (`stock.picking` en estado «Listo») |
 
 ## Seguimiento para currículum y portfolio (obligatorio)
 Al final de cada sesión, o cuando diga «cerramos»:
@@ -98,17 +100,36 @@ Dos entradas de tejanos de moto. El pedido de compra decía «negro» y llegó �
 - Caso B: el error estaba en el documento: el pedido real era azul. El material era correcto, se dio entrada y se guardó.
 **Lección:** la misma discrepancia puede venir del material o del papel. La herramienta avisa de que no cuadra; solo una persona que pregunta sabe cuál de los dos está mal. Una entrada sin documento base (sin pedido enlazado) es por donde se cuelan estos errores.
 
-### Qué hace la herramienta
-Antes de descargar o dar entrada, compara el **albarán del proveedor** (PDF o texto de correo; la foto de la etiqueta queda para una fase posterior) con el **pedido de compra abierto en Odoo**, y lista las discrepancias línea a línea con su gravedad, sus posibles orígenes (material o documento) y una pregunta sugerida para el proveedor.
+### Qué hace la herramienta: verificación en cadena (ampliada el 3 nov)
+Una sola pantalla pone en paralelo, línea a línea (artículo, talla y color), cuatro fuentes:
+1. **Pedido de compra** (lo que pedimos), en Odoo.
+2. **Albarán del proveedor** (lo que dice que manda): PDF o texto de correo; la foto de la etiqueta queda para más adelante.
+3. **Entrada** (lo que la persona ha contado y registra), en Odoo, hecha a mano por mí como haría en SAP.
+4. **Stock** del artículo en ese almacén: el de antes y el que quedará tras la entrada.
 
-Antes de construir, comprueba qué hace ya Odoo Community de forma nativa (comparar cantidad recibida con la pedida al validar la recepción, control de facturas, digitalización de documentos) y apúntalo en `DECISIONES.md`. No construimos lo que el ERP ya trae: un consultor tiene que saberlo.
+Cada comparación destapa un error distinto:
+
+| Comparación | Qué pregunta responde | Error típico que destapa |
+|---|---|---|
+| Pedido ↔ albarán | ¿El proveedor manda lo que pedimos? | Material equivocado o documento mal hecho (los tejanos) |
+| Albarán ↔ entrada | ¿Lo que registro es lo que dice el papel? | Error al contar o al teclear; falta o sobra material |
+| Pedido ↔ entrada | ¿Lo que entra es lo pedido? | Entrega parcial: el pedido queda abierto (normal, no es un error) |
+| Entrada ↔ stock | ¿El stock queda como debería? | Entrada en la variante o el almacén equivocados, o stock que ya estaba descuadrado |
+
+**Dos momentos de control:**
+- **Antes de contabilizar (el principal).** Con la entrada en borrador (recepción sin validar en Odoo), la pantalla enseña cómo quedará el stock si se confirma. Prevenir mejor que corregir.
+- **Después de contabilizar (control).** Stock esperado (el de antes + la entrada) frente al stock real del sistema. Si no coincide, hubo otro movimiento a la vez o la entrada fue a otro sitio.
+
+**Dónde está el valor (y dónde no).** El cálculo del stock es trivial y el ERP ya lo hace. Lo que aporta la pantalla es cruzar las cuatro fuentes por variante antes de confirmar. Cubre un riesgo real: crear la entrada «copiando del pedido» y no cambiar las cantidades, de modo que la entrada refleja lo pedido y no lo que ha llegado (pasa en SAP Business One y en Odoo, que rellena la cantidad con la demanda).
+
+Antes de construir, comprueba qué hace ya Odoo Community de forma nativa (lo pedido frente a lo recibido en la recepción, el aviso de entrega parcial, el stock previsto, el control de facturas, la digitalización de documentos) y apúntalo en `DECISIONES.md`. No construimos lo que el ERP ya trae: un consultor tiene que saberlo.
 
 ### Regla, IA y persona
 | Pieza | Qué hace |
 |---|---|
-| Regla (código) | Emparejar líneas por referencia o EAN exactos; comparar cantidad, talla y color; detectar líneas que faltan o sobran; detectar albarán sin pedido; asignar gravedad |
+| Regla (código) | Las cuatro comparaciones: emparejar por referencia o EAN exactos; comparar cantidad, talla y color; detectar líneas que faltan o sobran; detectar albarán o entrada sin pedido; stock de antes + entrada = stock esperado, por variante y almacén; asignar gravedad |
 | IA | Pasar el albarán desordenado a JSON estructurado; emparejar descripciones distintas cuando no hay referencia exacta (con nivel de confianza); redactar la explicación y la pregunta para el proveedor |
-| Persona | Decidir: aceptar, apartar, devolver o consultar al proveedor, y anotar la causa. Cada decisión queda registrada |
+| Persona | Hacer la entrada; decidir: aceptar, corregir la entrada, apartar, devolver o consultar al proveedor, y anotar la causa. Cada decisión queda registrada. La herramienta nunca escribe en Odoo |
 
 ### Casos de evaluación (mínimo)
 1. Todo cuadra.
@@ -122,17 +143,24 @@ Antes de construir, comprueba qué hace ya Odoo Community de forma nativa (compa
 9. Albarán sin pedido asociado.
 10. Albarán con un dato ilegible o ambiguo: debe salir «dudoso», nunca inventado.
 
+11. Entrada en la variante equivocada (talla o color): el total cuadra, pero el stock sube en otra variante.
+12. Entrada en el almacén o la ubicación equivocados.
+13. Cantidad mal tecleada en la entrada (100 en lugar de 10).
+14. Entrada sin pedido base.
+15. Entrega parcial correcta: el pedido queda abierto y **no** debe dar aviso de error.
+16. Stock de antes ya descuadrado (negativo o distinto del esperado).
+
 Métricas: discrepancias detectadas frente a esperadas (lo más importante es no dejar pasar ninguna), falsos avisos, precisión de la extracción por campo, tiempo por albarán y coste por albarán.
 
 ### Fases (una cada vez, con parada para probar)
 - **Fase 0 · Entorno.** Requisitos, carpeta, Git, Docker, Odoo levantado con Inventario y Compras, usuario y API key, script de Python que se conecta por JSON-2 y lista algo. Terminada cuando Odoo abre en `localhost:8069` y el script responde.
-- **Fase 1 · Datos ficticios.** Generador que carga en Odoo proveedores, unos 30 artículos con variantes de talla y color y 5–8 pedidos de compra confirmados, y exporta lo mismo a CSV. Además, hago yo una recepción a mano en la interfaz de Odoo para aprender el circuito de compras.
-- **Fase 2 · Lógica de reglas con CSV.** Sin IA ni API. Con tests.
-- **Fase 3 · IA.** Albaranes ficticios (PDF y texto) para los 10 casos, extracción, emparejamiento y evaluación con Groq. Al final, decisión documentada: seguir con Groq o pasar a la API de Anthropic.
-- **Fase 4 · Adaptador de Odoo.** La demo da el mismo resultado leyendo de Odoo que leyendo el CSV (test de equivalencia).
-- **Fase 5 · Interfaz y portfolio.** Streamlit (subir albarán → elegir o detectar el pedido → tabla con semáforo → decisión de la persona → registro), README de la demo, capturas, vídeo corto y borrador de propuesta de una página (problema, quién lo sufre, horas al mes, solución de primer nivel, qué necesita, riesgos), con datos ficticios.
+- **Fase 1 · Datos ficticios.** Generador que carga en Odoo proveedores, unos 30 artículos con variantes de talla y color, stock inicial por almacén y 5–8 pedidos de compra confirmados, y exporta lo mismo a CSV (incluidas entradas de ejemplo, unas bien hechas y otras con los errores de los casos 11–16). Además, hago yo una recepción a mano en la interfaz de Odoo para aprender el circuito de compras.
+- **Fase 2 · Reglas de la cadena con CSV.** Las cuatro comparaciones y el stock esperado. Sin IA ni API. Con tests.
+- **Fase 3 · IA.** Albaranes ficticios (PDF y texto) para los casos, extracción, emparejamiento y evaluación con Groq. Al final, decisión documentada: seguir con Groq o pasar a la API de Anthropic.
+- **Fase 4 · Adaptador de Odoo.** Lee pedidos, recepciones (en borrador y validadas) y stock por ubicación. La demo da el mismo resultado leyendo de Odoo que leyendo el CSV (test de equivalencia).
+- **Fase 5 · Interfaz y portfolio.** Streamlit con la pantalla de la cadena (subir albarán → elegir o detectar el pedido → leer la entrada → tabla con las cuatro fuentes, el stock antes y después y un semáforo → decisión de la persona → registro), con los dos momentos de control, README de la demo, capturas, vídeo corto y borrador de propuesta de una página (problema, quién lo sufre, horas al mes, solución de primer nivel, qué necesita, riesgos), con datos ficticios.
 
-Hitos orientativos: fases 0–3 hacia el 15 de noviembre de 2026; fases 4–5 en la semana del 16 al 22.
+Hitos orientativos (revisados el 3 nov por la ampliación): fases 0–3 hacia el 19 de noviembre de 2026; fases 4–5 hasta el 26 de noviembre.
 
 ## Estado actual
-- Demo 01 · Fase 0: por empezar.
+- Demo 01 · Fase 0: por empezar. Alcance ampliado el 3 nov a verificación en cadena (pedido, albarán, entrada y stock).
