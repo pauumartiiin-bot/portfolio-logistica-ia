@@ -163,4 +163,5 @@ Métricas: discrepancias detectadas frente a esperadas (lo más importante es no
 Hitos orientativos (revisados el 3 nov por la ampliación): fases 0–3 hacia el 19 de noviembre de 2026; fases 4–5 hasta el 26 de noviembre.
 
 ## Estado actual
-- Demo 01 · Fase 0: por empezar. Alcance ampliado el 3 nov a verificación en cadena (pedido, albarán, entrada y stock).
+- Demo 01 · Fase 0: terminada el 3 nov (Odoo 20 Community en local, JSON-2 comprobado). Alcance ampliado el 3 nov a verificación en cadena (pedido, albarán, entrada y stock).
+- Siguiente: Demo 01 · Fase 1 · Datos ficticios, por empezar.

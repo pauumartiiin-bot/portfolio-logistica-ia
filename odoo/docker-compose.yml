@@ -1,0 +1,49 @@
+# Odoo Community + PostgreSQL para el entorno de prácticas.
+# Instrucciones en odoo/README.md. Los valores salen de .env, en la raíz del repositorio.
+name: portfolio-odoo
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    image: odoo:20.0-20261015
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Solo accesible desde este equipo, no desde la red
+      - "127.0.0.1:8069:8069"
+    environment:
+      HOST: db
+      USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+      PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+    configs:
+      - source: odoo_conf
+        target: /etc/odoo/odoo.conf
+    volumes:
+      - odoo-data:/var/lib/odoo
+
+configs:
+  odoo_conf:
+    content: |
+      [options]
+      addons_path = /mnt/extra-addons
+      data_dir = /var/lib/odoo
+      http_interface = 0.0.0.0
+      admin_passwd = ${ODOO_ADMIN_PASSWD:?Falta ODOO_ADMIN_PASSWD en .env}
+
+volumes:
+  db-data:
+  odoo-data:
