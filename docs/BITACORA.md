@@ -24,7 +24,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
   - Al consultar el paquete de Docker, Claude usó `--accept-source-agreements` sin que se hubiera autorizado, lo que pudo aceptar los términos del catálogo `msstore` de `winget`. No instaló nada; se avisó en el momento y se dio el comando para quitar ese catálogo.
 - **Qué he aprendido:** conceptos nuevos en `APRENDIZAJE.md`. Odoo 20 guarda los permisos en `ir_access`, y todo usuario interno puede escribir en `stock.move.line`.
 - **Sin probar todavía:** rechazo de `write` y `unlink` con la clave de lectura (no hay registros) y permisos de creación de `carga`. Ambos se prueban en la Fase 1.
-- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Tiempo invertido:** 1 h 43 min, de 21:16 a 22:59. Criterio de Pau: desde el primer mensaje de hoy hasta ahora; horas tomadas de la conversación.
 - **Siguiente paso:** plan de la Fase 1 (datos ficticios), pendiente de confirmar. Las API keys caducan el 2026-12-03.
 
 ## 2026-11-01 · Demo 01 · Fase 0 (preparación)
@@ -33,5 +33,5 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Decisiones:** ninguna técnica cerrada. Propuestas pendientes de confirmar: imagen `odoo:20.0-20261015`, `postgres:16` y dos usuarios de Odoo (carga y solo lectura).
 - **Errores y cómo se resolvieron:** Windows indica `VirtualizationFirmwareEnabled = False`, pero es engañoso con un hipervisor activo: `HypervisorPresent = True` y la seguridad basada en virtualización está en ejecución, así que la virtualización funciona. Falta confirmarlo al instalar WSL2.
 - **Qué he aprendido:** Odoo 20 pide PostgreSQL 16 o superior, aunque el ejemplo de Docker Hub usa `postgres:15`. Las API keys de Odoo heredan los permisos del usuario. Corregido el 3 nov: se decía que duraban como máximo tres meses, pero la pantalla solo ofrece 1 día o 1 mes.
-- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Tiempo invertido:** 5 min, indicado por Pau (enviar el mensaje y leer la respuesta).
 - **Siguiente paso:** decidir la carpeta definitiva del repositorio, confirmar el plan e instalar WSL2 y Docker Desktop.
