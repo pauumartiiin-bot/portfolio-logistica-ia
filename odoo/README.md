@@ -37,7 +37,7 @@ Invoke-Expression "$c exec -T db sh -c 'pg_dump -U `$POSTGRES_USER -Fc -f /tmp/m
 Invoke-Expression "$c cp db:/tmp/motodemo-limpia.dump odoo/copias/motodemo-limpia.dump"
 ```
 
-Esos comandos crean la copia. No uses `>` en PowerShell para guardarla: estropea los archivos binarios. Para restaurarla:
+Esos comandos crean la copia y **sobrescriben la anterior**: lánzalos solo con la base sin datos ficticios. No uses `>` en PowerShell para guardarla: estropea los archivos binarios. Para restaurarla:
 
 ```powershell
 $c = "docker compose --env-file .env -f odoo/docker-compose.yml"

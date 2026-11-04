@@ -25,7 +25,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Qué he aprendido:** en mi recepción, Odoo solo me avisó de la línea que cambié; la que no toqué pasó sin aviso. Conceptos nuevos en `APRENDIZAJE.md`.
 - **Sin probar todavía:** si editar una línea en pantalla cambia `picked`; facturar; que el almacén del pedido en Odoo coincida con el del CSV, porque el verificador aún no lo compara.
 - **A tener en cuenta:** tras la recepción a mano, Odoo ya no coincide con los CSV en `PC-DEMO-008` ni en el stock de `PAN-M-GRI` y `PAN-L-GRI`. Para el test de equivalencia de la Fase 4 hay que recargar desde la copia limpia.
-- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Tiempo invertido:** 1 h 15 min, de 19:29 a 20:44, confirmado por Pau. Mismo criterio que el 3 nov: desde el primer mensaje del día; horas tomadas de la conversación.
 - **Siguiente paso:** plan de la Fase 2 (reglas de la cadena con CSV), pendiente de confirmar; antes, decidir si se renombra `01_verificacion_entradas`.
 
 ## 2026-11-03 · Demo 01 · Fase 0 (terminada)
