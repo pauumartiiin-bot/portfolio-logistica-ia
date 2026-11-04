@@ -164,4 +164,5 @@ Hitos orientativos (revisados el 3 nov por la ampliación): fases 0–3 hacia el
 
 ## Estado actual
 - Demo 01 · Fase 0: terminada el 3 nov (Odoo 20 Community en local, JSON-2 comprobado). Alcance ampliado el 3 nov a verificación en cadena (pedido, albarán, entrada y stock).
-- Siguiente: Demo 01 · Fase 1 · Datos ficticios, por empezar.
+- Demo 01 · Fase 1: terminada el 4 nov (generador, CSV y verificación contra Odoo; recepción a mano hecha, así que `PC-DEMO-008` ya no coincide con los CSV).
+- Siguiente: Demo 01 · Fase 2 · Reglas de la cadena con CSV, por empezar.

@@ -12,6 +12,22 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-04 · Demo 01 · Fase 1 (terminada)
+- **Qué hicimos:** guardar y probar una copia de la base limpia; escribir el modelo común y el catálogo ficticio (3 proveedores, 8 modelos, 32 variantes, 8 pedidos y 8 entradas); cargarlo en Odoo; exportarlo a CSV; verificar Odoo contra el catálogo con la clave de lectura; hacer Pau una recepción a mano de `PC-DEMO-008`; anotar qué trae Odoo de serie.
+- **Resultado:** la verificación salió correcta en todas las comprobaciones antes de la recepción a mano, y pasan 30 tests. Repetida después, con detección de duplicados, la única diferencia es el stock de `PAN-L-GRI` (+5) y `PAN-M-GRI` (+3), lo esperado por esa recepción. Odoo rechazó a la clave de lectura modificar pedidos y recepciones, y borrar un pedido.
+- **Decisiones:** D-006 a D-009 en `DECISIONES.md`.
+- **Errores y cómo se resolvieron:**
+  - `carga` no pudo crear el segundo almacén, porque eso modifica grupos de permisos: lo creó Pau como administrador (D-008).
+  - Al crearlo, nombre y código quedaron cruzados: se corrigió por API con `carga`.
+  - La recepción del caso 11 quedaba en borrador, porque Odoo no confirma un movimiento con demanda 0: se le dio como demanda la cantidad registrada.
+  - El verificador daba fallo al borrar una recepción contabilizada, por una regla de negocio y no por permisos: se cambió por `has_access` (D-009).
+  - La revisión de código detectó que el verificador comparaba conjuntos, así que un dato duplicado en Odoo habría pasado como correcto: ahora cuenta repeticiones, con test. También se amplió un test de stock que no cubría los borradores.
+- **Qué he aprendido:** en mi recepción, Odoo solo me avisó de la línea que cambié; la que no toqué pasó sin aviso. Conceptos nuevos en `APRENDIZAJE.md`.
+- **Sin probar todavía:** si editar una línea en pantalla cambia `picked`; facturar; que el almacén del pedido en Odoo coincida con el del CSV, porque el verificador aún no lo compara.
+- **A tener en cuenta:** tras la recepción a mano, Odoo ya no coincide con los CSV en `PC-DEMO-008` ni en el stock de `PAN-M-GRI` y `PAN-L-GRI`. Para el test de equivalencia de la Fase 4 hay que recargar desde la copia limpia.
+- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Siguiente paso:** plan de la Fase 2 (reglas de la cadena con CSV), pendiente de confirmar; antes, decidir si se renombra `01_verificacion_entradas`.
+
 ## 2026-11-03 · Demo 01 · Fase 0 (terminada)
 - **Qué hicimos:** ampliar el alcance de la demo a verificación en cadena (pedido, albarán, entrada y stock); mover el repositorio a su carpeta definitiva; instalar WSL2 y Docker Desktop; levantar Odoo 20 Community y PostgreSQL 16; crear la base `motodemo` sin datos de demostración, en español y EUR; activar Inventario, Compras, variantes y ubicaciones; crear los usuarios `carga` y `lectura` con sus API keys; escribir y ejecutar el script de prueba por JSON-2.
 - **Resultado:** Odoo abre en `localhost:8069`. La clave de lectura lee los 10 modelos de la cadena, Odoo le rechaza crear en `purchase.order`, `stock.picking` y `stock.quant`, y la clave de carga conecta. JSON-2 funciona en Community en local.

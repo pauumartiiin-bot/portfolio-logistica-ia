@@ -12,6 +12,7 @@ venv/
 odoo/data/
 odoo/pgdata/
 odoo/filestore/
+odoo/copias/
 
 # Python
 __pycache__/

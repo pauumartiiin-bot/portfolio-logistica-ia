@@ -9,3 +9,5 @@ Solo logros reales. Fórmula: verbo de acción + qué + con qué + resultado. Si
 -->
 
 - 2026-11-03 · Demo 01: Monté un entorno local de Odoo 20 Community (Inventario y Compras) con PostgreSQL y Docker, y conecté Python por API JSON-2 con un usuario de lectura: leyó los 10 modelos previstos de compras, recepción de mercancía y stock, y Odoo rechazó sus intentos de creación en los 3 modelos probados.
+- 2026-11-04 · Demo 01: Desarrollé en Python un generador de datos ficticios que carga por API en Odoo 20 Community (Inventario y Compras) 3 proveedores, 32 variantes, 8 pedidos de compra y 8 entradas, incluidos errores típicos de recepción de mercancía, y lo exporta a CSV; una verificación automática confirmó que Odoo coincidía con la definición en todas las comprobaciones, con 30 tests.
+- 2026-11-04 · Demo 01: Analicé qué cubre Odoo Community de serie en la recepción de mercancía mediante una recepción real en la interfaz, y delimité el hueco que debe cubrir la herramienta: una línea validada sin tocar no genera ningún aviso.

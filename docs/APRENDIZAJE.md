@@ -6,16 +6,16 @@ Punto de partida copiado de `CLAUDE.md`. Cada equivalencia se marca como verific
 
 | Concepto | SAP Business One | Odoo | Verificada |
 |---|---|---|---|
-| Artículo | Artículo (OITM) | `product.template` / `product.product` (variantes de talla y color) | Pendiente |
-| Proveedor | Interlocutor comercial (OCRD) | `res.partner` | Pendiente |
-| Pedido de compra | Pedido (OPOR) | `purchase.order` / `purchase.order.line` | Pendiente |
-| Entrada de mercancía | Entrada de mercancías (OPDN) | `stock.picking` de tipo recepción + `stock.move` | Pendiente |
-| Factura de proveedor | Factura de proveedores (OPCH) | `account.move` (tipo `in_invoice`) | Pendiente |
-| Almacén / ubicación | Almacén (OWHS) | `stock.warehouse` / `stock.location` | Pendiente |
-| Stock por almacén | Datos de almacén del artículo (OITW) | `stock.quant` | Pendiente |
-| Entrada sin confirmar | Documento en borrador (ODRF) | Recepción sin validar (`stock.picking` en estado «Listo») | Pendiente: «Listo» no es un borrador exacto, porque Odoo rellena la cantidad con la demanda |
+| Artículo | Artículo (OITM) | `product.template` / `product.product` (variantes de talla y color) | Lado Odoo comprobado con datos cargados |
+| Proveedor | Interlocutor comercial (OCRD) | `res.partner` | Lado Odoo comprobado con datos cargados |
+| Pedido de compra | Pedido (OPOR) | `purchase.order` / `purchase.order.line` | Sí: recepción a mano de Pau, 2026-11-04 |
+| Entrada de mercancía | Entrada de mercancías (OPDN) | `stock.picking` de tipo recepción + `stock.move` | Sí: recepción a mano de Pau, 2026-11-04 |
+| Factura de proveedor | Factura de proveedores (OPCH) | `account.move` (tipo `in_invoice`) | Pendiente: no se ha facturado |
+| Almacén / ubicación | Almacén (OWHS) | `stock.warehouse` / `stock.location` | Lado Odoo comprobado con datos cargados |
+| Stock por almacén | Datos de almacén del artículo (OITW) | `stock.quant` | Lado Odoo comprobado con datos cargados |
+| Entrada sin confirmar | Documento en borrador (ODRF) | Recepción sin validar (`stock.picking` en estado «Listo») | Parcial: no mueve stock, pero no es un borrador exacto, porque Odoo rellena la cantidad con la demanda |
 
-A 2026-11-03 solo está comprobado que estos modelos de Odoo existen o responden en la instalación; la equivalencia funcional se verifica en la Fase 1, con la recepción a mano.
+«Lado Odoo comprobado» significa que el dato se guarda y se lee ahí; falta que Pau confirme la equivalencia con su uso de SAP Business One.
 
 ## Conceptos
 
@@ -55,3 +55,24 @@ Modo de Odoo que muestra opciones técnicas, como la pantalla de Grupos. Se acti
 
 ### Archivo .env
 Archivo local con secretos y configuración, ignorado por Git. `.env.example` es la versión sin valores que sí se sube.
+
+### Plantilla y variante
+`product.template` es el modelo («Tejano»); `product.product` es cada combinación de talla y color, con su referencia y su EAN. Odoo crea las variantes a partir de los atributos. Equivalencia en SAP Business One: cada variante correspondería a un artículo con su propio código.
+
+### Recepción y sus estados
+`stock.picking` agrupa los movimientos (`stock.move`) de una entrada. Con estado `assigned` («Listo») no mueve stock; con `done` ya lo ha movido. Al confirmar un pedido, Odoo crea la recepción sola.
+
+### Demanda y cantidad
+`product_uom_qty` es lo que se espera recibir, y `quantity` lo registrado, que Odoo rellena con la demanda. Por eso una entrada puede validarse sin que nadie haya contado.
+
+### Entrega parcial (backorder)
+Si se recibe menos de lo pedido, Odoo pregunta y deja el resto en una recepción pendiente; el pedido queda abierto. En mi caso, recibir 3 de 5 creó una recepción de 2. Equivalencia en SAP Business One: entrada parcial con el pedido abierto.
+
+### Ajuste de inventario
+Crear `stock.quant` con `inventory_quantity` y aplicar `action_apply_inventory` fija el stock de una variante en una ubicación, y admite negativos. Equivalencia en SAP Business One: recuento de inventario contabilizado.
+
+### Copia y restauración de la base
+`pg_dump` guarda la base en un archivo y `pg_restore` la recupera. Sirve para repetir la carga desde cero. Las API keys están en la base, así que siguen valiendo tras restaurar si ya existían al copiar.
+
+### `has_access`
+Método de Odoo que responde si un usuario podría leer, modificar, crear o borrar un registro, sin hacerlo. Sirve para comprobar permisos sin riesgo.

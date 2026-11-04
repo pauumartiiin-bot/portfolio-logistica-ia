@@ -40,3 +40,39 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Opciones:** mantener albarán contra pedido; cruzar pedido, albarán, entrada y stock.
 - **Elección:** verificación en cadena por artículo, talla y color, con control antes y después de contabilizar. Decisión de Pau.
 - **Por qué:** cada comparación destapa un error distinto y el control previo permite prevenir. Hitos revisados: fases 0–3 hacia el 19 de noviembre y fases 4–5 hasta el 26.
+
+## D-006 · Qué trae Odoo Community de serie y qué no construimos · 2026-11-04
+- **Contexto:** no se construye lo que el ERP ya hace. Comprobado en la instalación (código, base de datos y la recepción a mano de `PC-DEMO-008`), con Inventario y Compras en Odoo 20 Community.
+- **Lo que ya trae (no se construye):**
+  - Lo pedido frente a lo recibido, por línea: `purchase.order.line.qty_received`.
+  - Aviso de entrega parcial al validar, con recepción pendiente para el resto. Pau lo vio al recibir 3 de 5.
+  - Estado de recepción del pedido: `receipt_status`, que quedó en `partial`.
+  - Stock previsto: `virtual_available`.
+  - Control de facturas: `qty_invoiced` e `invoice_status`, que quedó en `to invoice`. Solo leído; no se ha probado facturar.
+- **Lo que no trae:**
+  - Digitalización de documentos: los módulos `documents` y `account_invoice_extract` no están en la instalación, y `stock_barcode` figura como no instalable.
+  - Comparar la entrada con el albarán del proveedor: Odoo no tiene ese documento en la recepción.
+  - Aviso cuando la cantidad coincide con la demanda: `_check_backorder` solo compara lo registrado con lo pedido, así que una línea sin tocar pasa sin aviso.
+- **Elección:** la herramienta no repite lo anterior. Se centra en cruzar albarán, entrada y stock por variante antes de contabilizar.
+- **Por qué:** es el hueco real. En la recepción a mano, `PAN-L-GRI` se validó sin tocar y sin ningún aviso. Si hubieran llegado 4, Odoo habría dado entrada a 5.
+- **Límite:** la herramienta tampoco ve el material. Si albarán y entrada dicen lo mismo y lo físico es distinto, solo lo detecta quien cuenta.
+- **`picked` no sirve después de validar:** las dos líneas quedaron con `picked = True`, también la no tocada. Antes de validar, las líneas sin tocar tienen la cantidad rellena y `picked = False`. Falta comprobar en la Fase 4 si editar una línea en pantalla lo cambia; hasta entonces no se usa como prueba de conteo.
+- **Opinión de Pau tras la recepción:** no echó nada en falta respecto a SAP Business One, y le pareció parecido, más limpio y más intuitivo.
+
+## D-007 · Diseño del generador de datos ficticios · 2026-11-04
+- **Contexto:** los mismos datos deben estar en Odoo y en CSV, y `CLAUDE.md` pedía unos 30 artículos.
+- **Opciones:** 30 modelos, con más de 200 variantes, u 8 modelos con unas 30 variantes; entradas de los casos solo en CSV o también en Odoo; escribir el modelo común en la Fase 2 o adelantarlo.
+- **Elección:** 8 modelos y 32 variantes. `catalogo.py` como fuente única, sin azar. Entradas de los casos también en Odoo. `comun/modelo.py` adelantado, solo con campos. Un pedido por caso, con artículos propios.
+- **Por qué:** en Odoo cada variante equivale a una referencia de almacén, y 32 se pueden revisar a mano. Sin las entradas en Odoo, el test de equivalencia de la Fase 4 no tendría qué comparar. Con artículos propios, unos casos no alteran el stock de otros.
+
+## D-008 · El almacén de la tienda lo crea el administrador · 2026-11-04
+- **Contexto:** crear el segundo almacén con `carga` falla: activa una función que modifica grupos de permisos.
+- **Opciones:** ampliar los permisos de `carga`; usar una clave de administrador; crearlo a mano una vez.
+- **Elección:** crearlo a mano como administrador. El generador lo busca por el código `TDA` y se detiene si no existe.
+- **Por qué:** `carga` mantiene el mínimo de permisos, y es un paso de un minuto.
+
+## D-009 · Cómo se comprueba el solo lectura · 2026-11-04
+- **Contexto:** D-002 dejó `write` y `unlink` sin comprobar. Borrar una recepción contabilizada lo frena una regla de negocio antes de mirar permisos, así que ese intento no demuestra nada.
+- **Opciones:** intentar escrituras reales en todos los modelos; preguntar a Odoo con `has_access`, que no tiene efectos.
+- **Elección:** las dos cosas: intentos reales solo donde son inofensivos (`write` sobre pedido y recepción, `unlink` sobre pedido confirmado) y `has_access` para 6 modelos.
+- **Por qué:** los intentos demuestran que Odoo lo impide de verdad y `has_access` cubre el resto sin riesgo. Resultado: rechazados los tres intentos; solo lectura en 5 modelos; `stock.move.line` confirma la excepción de D-002.

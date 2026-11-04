@@ -1,0 +1,13 @@
+﻿numero;proveedor;almacen;ref_interna;cantidad
+PC-DEMO-001;ALFA;MotoDemo Central;TEJ-40-NEG;10
+PC-DEMO-001;ALFA;MotoDemo Central;TEJ-42-NEG;5
+PC-DEMO-002;BETA;MotoDemo Central;CHA-M-NEG;8
+PC-DEMO-002;BETA;MotoDemo Central;CHA-L-NEG;6
+PC-DEMO-003;ALFA;MotoDemo Central;TEJ-38-NEG;12
+PC-DEMO-004;GAMMA;MotoDemo Central;GUA-M-NEG;15
+PC-DEMO-004;GAMMA;MotoDemo Central;GUA-L-NEG;10
+PC-DEMO-005;BETA;MotoDemo Central;BOT-42-NEG;10
+PC-DEMO-006;GAMMA;MotoDemo Central;CAS-M-NEG;20
+PC-DEMO-007;ALFA;MotoDemo Central;IMP-L-NEG;6
+PC-DEMO-008;BETA;MotoDemo Central;PAN-M-GRI;5
+PC-DEMO-008;BETA;MotoDemo Central;PAN-L-GRI;5

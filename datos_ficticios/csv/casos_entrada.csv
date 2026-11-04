@@ -1,0 +1,9 @@
+﻿numero;caso;descripcion
+ENT-DEMO-001;0;Bien hecha, antes de contabilizar
+ENT-DEMO-002;0;Bien hecha, ya contabilizada
+ENT-DEMO-003;11;Variante equivocada: pedido en negro, entrada en azul
+ENT-DEMO-004;12;Una línea entra en el almacén de la tienda
+ENT-DEMO-005;13;Cantidad mal tecleada: 100 en lugar de 10
+ENT-DEMO-006;15;Entrega parcial correcta: el pedido queda abierto
+ENT-DEMO-007;16;Stock de antes negativo
+ENT-DEMO-SP1;14;Entrada sin pedido base

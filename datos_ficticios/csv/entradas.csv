@@ -1,0 +1,12 @@
+﻿numero;estado;pedido_base;ref_interna;cantidad;ubicacion
+ENT-DEMO-001;borrador;PC-DEMO-001;TEJ-40-NEG;10;WH/Stock
+ENT-DEMO-001;borrador;PC-DEMO-001;TEJ-42-NEG;5;WH/Stock
+ENT-DEMO-002;contabilizada;PC-DEMO-002;CHA-M-NEG;8;WH/Stock
+ENT-DEMO-002;contabilizada;PC-DEMO-002;CHA-L-NEG;6;WH/Stock
+ENT-DEMO-003;borrador;PC-DEMO-003;TEJ-38-AZU;12;WH/Stock
+ENT-DEMO-004;borrador;PC-DEMO-004;GUA-M-NEG;15;WH/Stock
+ENT-DEMO-004;borrador;PC-DEMO-004;GUA-L-NEG;10;TDA/Stock
+ENT-DEMO-005;borrador;PC-DEMO-005;BOT-42-NEG;100;WH/Stock
+ENT-DEMO-006;contabilizada;PC-DEMO-006;CAS-M-NEG;12;WH/Stock
+ENT-DEMO-007;borrador;PC-DEMO-007;IMP-L-NEG;6;WH/Stock
+ENT-DEMO-SP1;borrador;;CHL-M-AMA;4;WH/Stock
