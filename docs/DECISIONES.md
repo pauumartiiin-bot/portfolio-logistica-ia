@@ -112,3 +112,32 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - Una cantidad dudosa se guarda como `None`: sigue sirviendo para detectar cambios de variante, pero nunca se compara.
   - El stock se compara **por almacén**, sumando sus ubicaciones.
 - **Por qué:** sin `modelo`, «color distinto» se confundiría con «sobra una línea y falta otra». Comparar por almacén sigue lo que pide `CLAUDE.md` y evita falsos avisos cuando Odoo guarda el material en un estante dentro del almacén.
+
+## D-013 · Cómo se vigila a la IA · 2026-11-10
+- **Contexto:** la IA lee albaranes desordenados, empareja descripciones y redacta textos. La regla 4 prohíbe que invente.
+- **Opciones:** confiar en el prompt, o rodear cada salida de reglas deterministas.
+- **Elección:** reglas alrededor de cada paso.
+  - **Extracción:** salida forzada a un esquema JSON; toda referencia, EAN, número o cantidad debe aparecer literalmente en el albarán, y si no, se anula y se marca como dudosa; un EAN con el dígito de control mal se anula.
+  - **Emparejamiento:** solo para las líneas que la regla de referencia o EAN no reconoce, solo con referencias del catálogo y con una confianza mínima de 0,8. Sale siempre como aviso «emparejado por IA», para que lo confirme una persona.
+  - **Redacción:** la IA solo describe qué no cuadra. Los orígenes posibles los escribe el código, y un texto con cifras ajenas se descarta.
+- **Medición:** 15 casos para ajustar y **4 reservados que no se usaron para ajustar**, en texto y PDF, con varias pasadas.
+- **Límites:** la comprobación de la cantidad mira el albarán entero, no línea a línea; los albaranes son ficticios y generados por nosotros; no hay PDF escaneados.
+
+## D-014 · Proveedor de LLM: Claude Haiku 5.5, con Groq como alternativa · 2026-11-10
+- **Contexto:** `CLAUDE.md` pedía empezar con Groq y valorar en esta fase si compensa la API de Anthropic, comparando calidad, coste y latencia.
+- **Opciones:** Groq `openai/gpt-oss-120b`, porque los modelos Llama de Groq dejaron de funcionar el 16 de agosto de 2026; Claude Haiku 5.5. Sonnet 5.5, Opus 5.5 y Fable 5.1 se descartaron por precio: de 20 a 170 veces más caros por albarán.
+- **Comparación medida** con los mismos casos, prompts y reglas:
+
+  | | Groq `gpt-oss-120b` | Claude Haiku 5.5 |
+  |---|---|---|
+  | 15 casos (60 albaranes) | Perfecto | Perfecto |
+  | 4 reservados: perdidas / falsos avisos | 0 / 3 | 0 / 0 |
+  | 4 reservados: campos acertados | 100 % | 95,3 % (color sin separar en un caso) |
+  | Tiempo por albarán | ~11 s | ~3,6 s |
+  | Coste por albarán | ~0,0008 $ | ~0,00046 $ |
+  | Temperatura 0 | Sí | No la admite |
+
+- **Elección:** Claude Haiku 5.5 por defecto (`--proveedor anthropic`) y Groq como alternativa (`--proveedor groq`). Decisión de Pau.
+- **Por qué:** con la misma seguridad (ninguna discrepancia perdida ni dato inventado), en los reservados dio menos falsos avisos, fue más rápido y salió más barato. Además, lee imágenes y PDF escaneados, lo que servirá si se lee la foto de la etiqueta.
+- **Límites:** la diferencia sale de un solo caso reservado, así que la muestra no basta para generalizar. Haiku no admite temperatura 0, así que sus respuestas son menos repetibles. El asistente que hizo la comparación es un modelo de Anthropic; por eso se ciñó a lo medido y la decisión la tomó Pau.
+- **Coste de la comparación:** unos 0,04 $ con Haiku y 0,08 $ con Groq.

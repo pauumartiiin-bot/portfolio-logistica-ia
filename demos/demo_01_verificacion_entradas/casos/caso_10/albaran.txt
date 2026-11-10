@@ -1,0 +1,11 @@
+Asunto: Envío de vuestro pedido PC-DEMO-001 - Albarán ALB-ALFA-0010
+
+Buenos días,
+os confirmamos la salida de la mercancía de vuestro pedido PC-DEMO-001.
+Albarán n.º ALB-ALFA-0010 · Proveedor Demo Alfa S.L.
+
+- 1? uds. Tejano moto Demo Ruta, talla 40, color NEGRO (ref. ALFA-0003, EAN 2000000000039)
+- 5 uds. Tejano moto Demo Ruta, talla 42, color NEGRO (ref. ALFA-0005, EAN 2000000000053)
+
+Un saludo,
+Dpto. de expediciones

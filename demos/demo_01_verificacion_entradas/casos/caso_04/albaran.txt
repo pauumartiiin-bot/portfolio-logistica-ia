@@ -1,0 +1,17 @@
+Proveedor Demo Gamma S.L.
+Albarán: ALB-GAMMA-0004
+Referencia de su pedido: PC-DEMO-004
+
+Línea 1
+  Código: GAMMA-0023
+  Código de barras: 2000000000237
+  Artículo: Guantes Demo Curva
+  Talla/Color: M / negro
+  Unidades: 15
+
+Línea 2
+  Código: GAMMA-0025
+  Código de barras: 2000000000251
+  Artículo: Guantes Demo Curva
+  Talla/Color: L / negro
+  Unidades: 6

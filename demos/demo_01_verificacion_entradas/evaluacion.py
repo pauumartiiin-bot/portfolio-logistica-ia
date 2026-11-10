@@ -17,6 +17,7 @@ from comun.modelo import Albaran, DatosErp, EstadoEntrada, StockUbicacion
 from demos.demo_01_verificacion_entradas.logica import ResultadoCadena, verificar_cadena
 
 CARPETA_CASOS = Path(__file__).parent / "casos"
+CARPETA_RESERVADOS = Path(__file__).parent / "casos_reservados"
 CARPETA_CSV = Path(__file__).parents[2] / "datos_ficticios" / "csv"
 
 Clave = tuple[str, str, str, str]
@@ -30,6 +31,8 @@ class Caso:
     entrada: str | None
     albaran: Albaran | None
     esperado: tuple[Clave, ...]
+    esperado_con_ia: tuple[Clave, ...] | None = None
+    """Solo cuando la IA debe cambiar el resultado (caso 8: empareja la línea que las reglas no reconocen)."""
 
 
 @dataclass(frozen=True)
@@ -46,6 +49,10 @@ class ResultadoCaso:
     falsos_avisos: tuple[Clave, ...]
 
 
+def _claves(discrepancias: list[dict]) -> tuple[Clave, ...]:
+    return tuple((d["comparacion"], d["tipo"], d["linea"], d["gravedad"]) for d in discrepancias)
+
+
 def _leer_caso(ruta: Path) -> Caso:
     datos = json.loads(ruta.read_text(encoding="utf-8"))
     return Caso(
@@ -54,7 +61,8 @@ def _leer_caso(ruta: Path) -> Caso:
         pedido=datos["pedido"],
         entrada=datos["entrada"],
         albaran=Albaran.model_validate(datos["albaran"]) if datos["albaran"] else None,
-        esperado=tuple((d["comparacion"], d["tipo"], d["linea"], d["gravedad"]) for d in datos["esperado"]),
+        esperado=_claves(datos["esperado"]),
+        esperado_con_ia=_claves(datos["esperado_con_ia"]) if "esperado_con_ia" in datos else None,
     )
 
 
@@ -66,8 +74,16 @@ def cargar_datos(carpeta: Path = CARPETA_CSV) -> DatosEvaluacion:
     return DatosEvaluacion(erp=csv_adapter.leer(carpeta), stock_inicial=csv_adapter.leer_stock(carpeta / "stock_inicial.csv"))
 
 
-def verificar(caso: Caso, datos: DatosEvaluacion) -> ResultadoCadena:
-    """Una entrada contabilizada se compara con el stock de antes de contabilizar y con el actual."""
+def verificar(
+    caso: Caso,
+    datos: DatosEvaluacion,
+    albaran: Albaran | None = None,
+    emparejados_por_ia: dict[int, tuple[str, float]] | None = None,
+) -> ResultadoCadena:
+    """Una entrada contabilizada se compara con el stock de antes de contabilizar y con el actual.
+
+    `albaran` sustituye al del caso (por ejemplo, el que extrae la IA); sin él se usa el estructurado a mano.
+    """
     pedido = next((p for p in datos.erp.pedidos if p.numero == caso.pedido), None)
     entrada = next((e for e in datos.erp.entradas if e.numero == caso.entrada), None)
     contabilizada = entrada is not None and entrada.estado == EstadoEntrada.CONTABILIZADA
@@ -75,17 +91,30 @@ def verificar(caso: Caso, datos: DatosEvaluacion) -> ResultadoCadena:
         datos.erp.articulos,
         datos.erp.ubicaciones,
         pedido,
-        caso.albaran,
+        albaran or caso.albaran,
         entrada,
         stock_antes=datos.stock_inicial if contabilizada else datos.erp.stock,
         stock_real=datos.erp.stock if contabilizada else None,
+        emparejados_por_ia=emparejados_por_ia,
+    )
+
+
+def claves(resultado: ResultadoCadena) -> tuple[Clave, ...]:
+    return tuple((d.comparacion.value, str(d.tipo), d.linea, d.gravedad.value) for d in resultado.discrepancias)
+
+
+def comparar(caso: Caso, detectadas: tuple[Clave, ...], esperadas: tuple[Clave, ...]) -> ResultadoCaso:
+    contadas_esperadas, contadas_detectadas = Counter(esperadas), Counter(detectadas)
+    return ResultadoCaso(
+        caso=caso,
+        detectadas=detectadas,
+        perdidas=tuple((contadas_esperadas - contadas_detectadas).elements()),
+        falsos_avisos=tuple((contadas_detectadas - contadas_esperadas).elements()),
     )
 
 
 def evaluar(caso: Caso, datos: DatosEvaluacion) -> ResultadoCaso:
-    detectadas = tuple(
-        (d.comparacion.value, str(d.tipo), d.linea, d.gravedad.value) for d in verificar(caso, datos).discrepancias
-    )
+    detectadas = claves(verificar(caso, datos))
     esperadas, encontradas = Counter(caso.esperado), Counter(detectadas)
     return ResultadoCaso(
         caso=caso,

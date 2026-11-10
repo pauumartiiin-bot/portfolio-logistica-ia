@@ -86,5 +86,20 @@ Si falta una variante y sobra otra **del mismo modelo**, es un color o una talla
 ### Stock por almacén y por ubicación
 Un almacén tiene ubicaciones, como estantes. Odoo puede guardar lo recibido en un estante distinto de la ubicación de entrada, así que el stock se compara sumando todo el almacén. Equivalencia en SAP Business One: almacén frente a ubicaciones de almacén.
 
+### Salida estructurada
+Pedir al LLM que responda solo con un JSON que cumpla un esquema fijo, y validarlo después con pydantic. Así lo que devuelve la IA entra en las reglas como datos, no como texto libre.
+
+### Temperatura
+Cuánto varía la respuesta del modelo entre ejecuciones. A 0 es lo más repetible posible. Algunos modelos, como Claude Haiku 5.5, no dejan fijarla; por eso se evalúan con varias pasadas.
+
+### Conjunto reservado
+Casos que no se usan para ajustar los prompts y solo se pasan al final. Dan la medida honesta: con los casos de ajuste, el prompt acaba adaptado a ellos.
+
+### Falso aviso frente a discrepancia perdida
+Un falso aviso hace perder un minuto; una discrepancia perdida deja entrar material equivocado. Por eso la herramienta prefiere avisar de más, y la métrica principal es no perder ninguna.
+
+### Tokens y coste
+Los proveedores cobran por tokens, trozos de texto de entrada y de salida. Los modelos que razonan antes de responder cobran ese razonamiento como salida. Aquí, un albarán con tres llamadas cuesta menos de una milésima de dólar.
+
 ### Comprobar que un test sirve
 Un test que nunca falla no protege. Se comprueba estropeando el código a propósito, por ejemplo cambiando una gravedad, y viendo si algún test falla. Aquí falló siempre al menos un caso.

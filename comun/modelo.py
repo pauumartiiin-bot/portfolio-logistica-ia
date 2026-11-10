@@ -129,6 +129,7 @@ class Discrepancia(ModeloInmutable):
     gravedad: Gravedad
     origen_posible: tuple[OrigenPosible, ...] = ()
     explicacion: str = ""
+    pregunta_proveedor: str = ""
 
 
 class Decision(ModeloInmutable):

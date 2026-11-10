@@ -1,0 +1,41 @@
+{
+  "caso": 104,
+  "descripcion": "Reservado: cantidad ilegible",
+  "pedido": "PC-DEMO-008",
+  "entrada": null,
+  "albaran": {
+    "numero": "ALB-BETA-0104",
+    "proveedor": "BETA",
+    "pedido_base": "PC-DEMO-008",
+    "lineas": [
+      {
+        "ref_proveedor": "BETA-0020",
+        "ean": "2000000000206",
+        "descripcion": "Pantalón Demo Asfalto",
+        "talla": "M",
+        "color": "Gris",
+        "cantidad": 5,
+        "campos_dudosos": []
+      },
+      {
+        "ref_proveedor": "BETA-0022",
+        "ean": "2000000000220",
+        "descripcion": "Pantalón Demo Asfalto",
+        "talla": "L",
+        "color": "Gris",
+        "cantidad": null,
+        "campos_dudosos": [
+          "cantidad"
+        ]
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "dato_dudoso",
+      "linea": "PAN-L-GRI",
+      "gravedad": "aviso"
+    }
+  ]
+}

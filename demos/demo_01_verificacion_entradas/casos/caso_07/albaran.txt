@@ -1,0 +1,9 @@
+PROVEEDOR DEMO BETA S.L. - ALBARÁN DE ENTREGA
+Nº albarán: ALB-BETA-0007    Su pedido: PC-DEMO-002
+
+REF.        EAN            DESCRIPCIÓN               TALLA  COLOR    CANT.
+BETA-0010   2000000000107  Chaqueta Demo Viento      M      Negro    8
+BETA-0012   2000000000121  Chaqueta Demo Viento      L      Negro    6
+BETA-0016   2000000000169  Botas Demo Trail          41     Negro    3
+
+Recibí conforme: ____________

@@ -131,6 +131,14 @@ def test_una_cantidad_dudosa_no_tapa_un_color_distinto():
     }
 
 
+def test_una_linea_emparejada_por_la_ia_se_compara_y_se_avisa_para_revisarla():
+    albaran = _albaran(LineaAlbaran(ref_proveedor="DESCONOCIDA", descripcion="Vaquero negro 38", cantidad=10))
+    resultado = verificar_cadena(ARTICULOS, UBICACIONES, PEDIDO, albaran, None, (), None, {1: ("T-38-N", 0.9)})
+    (discrepancia,) = resultado.discrepancias
+    assert (discrepancia.tipo, discrepancia.linea, discrepancia.gravedad) == ("emparejado_por_ia", "albaran:1", Gravedad.AVISO)
+    assert discrepancia.recibido == "T-38-N (confianza 90 %)"
+
+
 def test_referencia_y_ean_contradictorios_no_se_emparejan():
     resultado = _verificar(_albaran(LineaAlbaran(ref_proveedor="P1", ean="E2", cantidad=10)))
     assert _claves(resultado) == {

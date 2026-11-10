@@ -1,0 +1,9 @@
+Proveedor Demo Gamma S.L.
+Albarán: ALB-GAMMA-0009
+
+Línea 1
+  Código: GAMMA-0032
+  Código de barras: 2000000000329
+  Artículo: Chaleco Demo Reflectante
+  Talla/Color: L / amarillo
+  Unidades: 4

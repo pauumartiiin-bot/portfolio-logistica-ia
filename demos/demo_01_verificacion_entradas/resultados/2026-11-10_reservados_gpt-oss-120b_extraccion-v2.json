@@ -1,0 +1,482 @@
+{
+  "fecha": "2026-11-10T19:52",
+  "modelo": "openai/gpt-oss-120b",
+  "conjunto": "reservados",
+  "prompts": [
+    "extraccion-v2",
+    "emparejamiento-v1",
+    "redaccion-v3"
+  ],
+  "repeticiones": 3,
+  "albaranes": 24,
+  "errores_del_proveedor": 0,
+  "campos_acertados_pct": 100.0,
+  "datos_inventados": 0,
+  "discrepancias_perdidas": 0,
+  "falsos_avisos": 3,
+  "textos_sin_redactar": 0,
+  "segundos_por_albaran": 11.68,
+  "coste_usd_por_albaran": 0.000854,
+  "coste_usd_total": 0.020485,
+  "detalle": [
+    {
+      "caso": 101,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 4.027758999960497,
+      "coste_usd": 0.0005417999999999999,
+      "tokens": 1416,
+      "textos": [],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 101,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 3.062821300001815,
+      "coste_usd": 0.000786,
+      "tokens": 1823,
+      "textos": [],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 102,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 3.408725200104527,
+      "coste_usd": 0.00086385,
+      "tokens": 2339,
+      "textos": [
+        [
+          "color_distinto GUA-M-NEG",
+          "El pedido indica guantes Demo Curva talla M color negro, pero el albarán indica guantes Demo Curva talla M color rojo. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto de los guantes Demo Curva talla M?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 102,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.658840299933217,
+      "coste_usd": 0.00106245,
+      "tokens": 2670,
+      "textos": [
+        [
+          "color_distinto GUA-M-NEG",
+          "El pedido indica guantes Demo Curva talla M color negro, pero el albarán indica guantes Demo Curva talla M color rojo. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto de los guantes Demo Curva talla M?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 103,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 9.60035089997109,
+      "coste_usd": 0.0008783999999999999,
+      "tokens": 2370,
+      "textos": [
+        [
+          "dato_dudoso CAS-M-NEG",
+          "El pedido no indica nada y el albarán tampoco indica nada para el Casco Demo Integral, talla M, negro (CAS-M-NEG). Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podría confirmar los datos del artículo Casco Demo Integral, talla M, negro?"
+        ],
+        [
+          "cantidad_menor CAS-M-NEG",
+          "El pedido indica 20 unidades y el albarán solo 18 unidades para el Casco Demo Integral, talla M, negro (CAS-M-NEG). Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podría aclarar la diferencia de cantidad para el Casco Demo Integral, talla M, negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 103,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 16.47993959998712,
+      "coste_usd": 0.001137,
+      "tokens": 2801,
+      "textos": [
+        [
+          "dato_dudoso CAS-M-NEG",
+          "El pedido no indica este artículo y el albarán tampoco lo menciona. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar si este artículo debía estar incluido?"
+        ],
+        [
+          "cantidad_menor CAS-M-NEG",
+          "El pedido indica 20 unidades y el albarán solo 18 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían aclarar la diferencia de cantidad?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 104,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 12.2781982999295,
+      "coste_usd": 0.0009214499999999999,
+      "tokens": 2408,
+      "textos": [
+        [
+          "dato_dudoso PAN-L-GRI",
+          "Según el pedido no hay datos y según el albarán tampoco hay datos para el artículo Pantalón Demo Asfalto, talla L, gris (PAN-L-GRI). Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar los datos del artículo Pantalón Demo Asfalto, talla L, gris (PAN-L-GRI)?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 104,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 18.64724180009216,
+      "coste_usd": 0.00114945,
+      "tokens": 2788,
+      "textos": [
+        [
+          "dato_dudoso PAN-L-GRI",
+          "El pedido no indica información y el albarán tampoco indica información para el artículo Pantalón Demo Asfalto, talla L, gris (PAN-L-GRI). Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar los datos del artículo Pantalón Demo Asfalto, talla L, gris (PAN-L-GRI)?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 101,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 7.872841699980199,
+      "coste_usd": 0.0005364,
+      "tokens": 1407,
+      "textos": [],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 101,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 6.237701100064442,
+      "coste_usd": 0.0006173999999999999,
+      "tokens": 1542,
+      "textos": [],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 102,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 16.292037299950607,
+      "coste_usd": 0.0008678999999999999,
+      "tokens": 2729,
+      "textos": [
+        [
+          "color_distinto GUA-M-NEG",
+          "El pedido indica guantes Demo Curva talla M color negro, pero el albarán indica guantes Demo Curva talla M color rojo. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto de los guantes Demo Curva talla M?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 102,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 17.00641229993198,
+      "coste_usd": 0.0008008499999999999,
+      "tokens": 2234,
+      "textos": [
+        [
+          "color_distinto GUA-M-NEG",
+          "El albarán indica color rojo, pero el pedido especifica color negro para los Guantes Demo Curva, talla M, negro (GUA-M-NEG). Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto de los guantes?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 103,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.155702300136909,
+      "coste_usd": 0.00078465,
+      "tokens": 2174,
+      "textos": [
+        [
+          "cantidad_menor CAS-M-NEG",
+          "El albarán muestra 18 unidades, mientras que el pedido solicita 20 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad enviada del casco Demo Integral talla M negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 103,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 14.306941299932078,
+      "coste_usd": 0.0011532,
+      "tokens": 2828,
+      "textos": [
+        [
+          "dato_dudoso CAS-M-NEG",
+          "El pedido no indica el artículo Casco Demo Integral, talla M, negro (CAS-M-NEG) y el albarán tampoco lo menciona. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la existencia y los datos del artículo Casco Demo Integral, talla M, negro (CAS-M-NEG)?"
+        ],
+        [
+          "cantidad_menor CAS-M-NEG",
+          "El pedido indica 20 unidades del Casco Demo Integral, talla M, negro (CAS-M-NEG) y el albarán muestra 18 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían aclarar la diferencia de cantidad para el Casco Demo Integral, talla M, negro (CAS-M-NEG)?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 104,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 12.0806749999756,
+      "coste_usd": 0.0008368499999999999,
+      "tokens": 2267,
+      "textos": [
+        [
+          "dato_dudoso PAN-L-GRI",
+          "Según el pedido no aparece el artículo Pantalón Demo Asfalto, talla L, gris (PAN-L-GRI) y según el albarán tampoco está registrado. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la inclusión de este artículo en el envío?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 104,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 14.940801599877886,
+      "coste_usd": 0.0009724499999999999,
+      "tokens": 2493,
+      "textos": [
+        [
+          "dato_dudoso PAN-L-GRI",
+          "El pedido no especifica datos y el albarán tampoco especifica datos para el artículo Pantalón Demo Asfalto, talla L, gris (PAN-L-GRI). Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar los datos del artículo Pantalón Demo Asfalto, talla L, gris (PAN-L-GRI)?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 101,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 8.600978699978441,
+      "coste_usd": 0.0005351999999999999,
+      "tokens": 1405,
+      "textos": [],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 101,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 10.132495300029404,
+      "coste_usd": 0.0005364,
+      "tokens": 1407,
+      "textos": [],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 102,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.190959099913016,
+      "coste_usd": 0.0009368999999999998,
+      "tokens": 2844,
+      "textos": [
+        [
+          "color_distinto GUA-M-NEG",
+          "El pedido indica guantes Demo Curva talla M color negro, pero el albarán indica guantes Demo Curva talla M color rojo. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto de los guantes Demo Curva talla M?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 102,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 31.612734899972565,
+      "coste_usd": 0.0009285,
+      "tokens": 2830,
+      "textos": [
+        [
+          "color_distinto GUA-M-NEG",
+          "El pedido indica guantes Demo Curva talla M color negro, pero el albarán indica guantes Demo Curva talla M color rojo. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto de los guantes Demo Curva talla M?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 103,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 2.67825510003604,
+      "coste_usd": 0.00073485,
+      "tokens": 2091,
+      "textos": [
+        [
+          "cantidad_menor CAS-M-NEG",
+          "El albarán indica 18 unidades, pero el pedido solicitaba 20 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad entregada de 18 unidades?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 103,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.13132729998324,
+      "coste_usd": 0.00080865,
+      "tokens": 2214,
+      "textos": [
+        [
+          "cantidad_menor CAS-M-NEG",
+          "El albarán muestra 18 unidades, mientras que el pedido solicita 20 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para el casco Demo Integral talla M negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 104,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 13.104676200076938,
+      "coste_usd": 0.00106185,
+      "tokens": 2642,
+      "textos": [
+        [
+          "dato_dudoso PAN-L-GRI",
+          "El pedido no indica información y el albarán tampoco indica información para el artículo Pantalón Demo Asfalto, talla L, gris (PAN-L-GRI). Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar los datos de este artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 104,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 12.790110899950378,
+      "coste_usd": 0.0010324499999999999,
+      "tokens": 2593,
+      "textos": [
+        [
+          "dato_dudoso PAN-L-GRI",
+          "El pedido no indica datos para el artículo Pantalón Demo Asfalto, talla L, gris (PAN-L-GRI) y el albarán tampoco lo indica. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad entregada del artículo Pantalón Demo Asfalto, talla L, gris?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    }
+  ]
+}

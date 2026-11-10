@@ -1,6 +1,6 @@
 # Portfolio de logística con IA sobre Odoo
 
-> **Estado:** en construcción. Entorno, datos ficticios y reglas de la demo 01 listos (fases 0 a 2); faltan la IA, la lectura desde Odoo y la interfaz.
+> **Estado:** en construcción. Entorno, datos ficticios, reglas e IA de la demo 01 listos (fases 0 a 3); faltan la lectura desde Odoo y la interfaz.
 
 Serie de demos de logística con IA sobre un modelo de datos común, con Odoo Community como ERP de prácticas. Cada demo sigue el mismo esquema: caso real anonimizado → problema → herramienta que avisa o propone → persona que decide.
 
@@ -17,12 +17,12 @@ Todos los datos son ficticios.
 
 | Demo | Qué hace | Estado |
 |---|---|---|
-| [01 · Verificación de entradas](demos/demo_01_verificacion_entradas/README.md) | Cruza por artículo, talla y color el pedido de compra, el albarán, la entrada y el stock, antes y después de contabilizar | Reglas hechas con CSV; IA e interfaz pendientes |
+| [01 · Verificación de entradas](demos/demo_01_verificacion_entradas/README.md) | Cruza por artículo, talla y color el pedido de compra, el albarán, la entrada y el stock, antes y después de contabilizar | Reglas e IA hechas y evaluadas con CSV y albaranes ficticios; lectura desde Odoo e interfaz pendientes |
 
 ## Compatibilidad
 
 <!-- Escribir «probado con Odoo X» solo cuando sea verdad. -->
-Entorno y generador de datos probados con **Odoo 20 Community** y PostgreSQL 16 en Docker: carga por API JSON-2, lectura y permisos de un usuario de lectura. Las reglas de la demo funcionan con exportaciones CSV; todavía no leen de Odoo.
+Entorno y generador de datos probados con **Odoo 20 Community** y PostgreSQL 16 en Docker: carga por API JSON-2, lectura y permisos de un usuario de lectura. Las reglas de la demo funcionan con exportaciones CSV; todavía no leen de Odoo. La IA usa Claude Haiku 5.5 por defecto, con Groq `gpt-oss-120b` como alternativa intercambiable.
 
 ## Cómo ejecutarlo
 

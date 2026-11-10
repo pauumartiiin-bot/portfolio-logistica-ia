@@ -1,0 +1,30 @@
+{
+  "caso": 103,
+  "descripcion": "Reservado: solo EAN y cantidad de menos",
+  "pedido": "PC-DEMO-006",
+  "entrada": null,
+  "albaran": {
+    "numero": "ALB-GAMMA-0103",
+    "proveedor": "GAMMA",
+    "pedido_base": "PC-DEMO-006",
+    "lineas": [
+      {
+        "ref_proveedor": null,
+        "ean": "2000000000275",
+        "descripcion": "Casco Demo Integral",
+        "talla": "M",
+        "color": "Negro",
+        "cantidad": 18,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "cantidad_menor",
+      "linea": "CAS-M-NEG",
+      "gravedad": "aviso"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Proveedor Demo Gamma S.L.
+Albarán: ALB-GAMMA-0006
+Referencia de su pedido: PC-DEMO-006
+
+Línea 1
+  Código: GAMMA-0029
+  Código de barras: 2000000000299
+  Artículo: Casco Demo Integral
+  Talla/Color: L / negro
+  Unidades: 20

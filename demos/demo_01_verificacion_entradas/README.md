@@ -1,6 +1,6 @@
 # Demo 01 · Verificación de entradas contra el pedido
 
-> **Estado:** reglas de la cadena hechas y probadas con CSV. Faltan la IA, la lectura desde Odoo y la interfaz.
+> **Estado:** reglas de la cadena e IA hechas y evaluadas con CSV y albaranes ficticios. Faltan la lectura desde Odoo y la interfaz.
 
 ## Caso real (anonimizado)
 
@@ -26,12 +26,24 @@ _Pendiente._
 
 | Métrica | Resultado |
 |---|---|
-| Discrepancias detectadas frente a esperadas | 19 de 19 en 16 casos, solo con reglas y albaranes estructurados a mano; casos diseñados junto con las reglas |
-| Falsos avisos | 0 en esos 16 casos |
-| Precisión de la extracción por campo | _Pendiente_ |
-| Tiempo por albarán | _Pendiente_ |
-| Coste por albarán | _Pendiente_ |
+| Discrepancias detectadas frente a esperadas (solo reglas) | 19 de 19 en 16 casos, con albaranes estructurados a mano; casos diseñados junto con las reglas |
+| Discrepancias perdidas con IA (Claude Haiku 5.5) | 0 en 84 albaranes de texto y PDF, incluidos 24 de 4 casos reservados que no se usaron para ajustar |
+| Datos inventados por la IA | 0 |
+| Falsos avisos con IA | 0 en los casos y en los reservados (Groq: 3 en los reservados) |
+| Precisión de la extracción por campo | 100 % en los casos; 95,3 % en los reservados (el color quedó dentro de la descripción en un caso) |
+| Tiempo por albarán | ~3,6 s (extraer, emparejar y redactar) |
+| Coste por albarán | ~0,0005 $ |
+
+Los albaranes son ficticios y generados por nosotros, con capa de texto. Todavía no se ha probado con albaranes reales ni con PDF escaneados. Detalle en `docs/DECISIONES.md` (D-013 y D-014) y en `docs/PROMPTS.md`.
 
 ## Cómo ejecutarla
 
-_Pendiente._
+Desde la raíz del repositorio, con el entorno virtual instalado:
+
+```powershell
+# Solo reglas, sin IA ni coste
+.venv\Scripts\python -m demos.demo_01_verificacion_entradas.evaluacion
+# Con IA (necesita ANTHROPIC_API_KEY en .env; con --proveedor groq, GROQ_API_KEY)
+.venv\Scripts\python -m demos.demo_01_verificacion_entradas.evaluacion_ia
+.venv\Scripts\python -m demos.demo_01_verificacion_entradas.evaluacion_ia --reservados --repeticiones 3
+```

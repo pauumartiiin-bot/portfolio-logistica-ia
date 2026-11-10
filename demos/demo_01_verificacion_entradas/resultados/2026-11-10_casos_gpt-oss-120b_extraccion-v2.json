@@ -1,0 +1,1239 @@
+{
+  "fecha": "2026-11-10T19:46",
+  "modelo": "openai/gpt-oss-120b",
+  "conjunto": "casos",
+  "prompts": [
+    "extraccion-v2",
+    "emparejamiento-v1",
+    "redaccion-v3"
+  ],
+  "repeticiones": 2,
+  "albaranes": 60,
+  "errores_del_proveedor": 0,
+  "campos_acertados_pct": 100.0,
+  "datos_inventados": 0,
+  "discrepancias_perdidas": 0,
+  "falsos_avisos": 0,
+  "textos_sin_redactar": 0,
+  "segundos_por_albaran": 11.11,
+  "coste_usd_por_albaran": 0.000715,
+  "coste_usd_total": 0.042905,
+  "detalle": [
+    {
+      "caso": 1,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 1.9398643999593332,
+      "coste_usd": 0.00052755,
+      "tokens": 1435,
+      "textos": [],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 1,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 1.6683562999824062,
+      "coste_usd": 0.0005556,
+      "tokens": 1481,
+      "textos": [],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 2,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 1.6131498001050204,
+      "coste_usd": 0.0005847,
+      "tokens": 1894,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero el albarán indica color azul para el artículo Tejano moto Demo Ruta, talla 38, negro (TEJ-38-NEG). Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 2,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 2.5935359998838976,
+      "coste_usd": 0.0008257500000000001,
+      "tokens": 2679,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero el albarán indica color azul para el Tejano moto Demo Ruta, talla 38, negro (TEJ-38-NEG). Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 3,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 1.52556880004704,
+      "coste_usd": 0.0006477,
+      "tokens": 2383,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero el albarán indica color azul para el Tejano moto Demo Ruta, talla 38, negro (TEJ-38-NEG). Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 3,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 2.0177674998994917,
+      "coste_usd": 0.00064755,
+      "tokens": 1998,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero el albarán indica color azul. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 4,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 14.557172500062734,
+      "coste_usd": 0.0007604999999999999,
+      "tokens": 2196,
+      "textos": [
+        [
+          "cantidad_menor GUA-L-NEG",
+          "Según el pedido se esperaban 10 unidades, pero el albarán indica 6 unidades para los Guantes Demo Curva talla L negro (GUA-L-NEG). Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad enviada de los Guantes Demo Curva talla L negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 4,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 20.266569199971855,
+      "coste_usd": 0.0006655499999999999,
+      "tokens": 2028,
+      "textos": [
+        [
+          "cantidad_menor GUA-L-NEG",
+          "Según el pedido se esperaban 10 unidades de Guantes Demo Curva talla L negro (GUA-L-NEG), pero el albarán indica solo 6 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad enviada de los guantes Demo Curva talla L negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 5,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 2.463683499954641,
+      "coste_usd": 0.00059055,
+      "tokens": 1882,
+      "textos": [
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El albarán indica 12 unidades, pero el pedido solicitó 10 unidades. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para las Botas Demo Trail talla 42 negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 5,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.85736329993233,
+      "coste_usd": 0.0006093,
+      "tokens": 1905,
+      "textos": [
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El pedido indica 10 unidades de Botas Demo Trail talla 42 negro (BOT-42-NEG), pero el albarán muestra 12 unidades. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad enviada?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 6,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 12.80135429999791,
+      "coste_usd": 0.00067455,
+      "tokens": 2007,
+      "textos": [
+        [
+          "talla_distinta CAS-M-NEG",
+          "El pedido indica talla M, pero el albarán muestra talla L para el Casco Demo Integral, talla M, negro (CAS-M-NEG). Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la talla correcta que debemos recibir?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 6,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 15.457827499951236,
+      "coste_usd": 0.0006416999999999999,
+      "tokens": 1947,
+      "textos": [
+        [
+          "talla_distinta CAS-M-NEG",
+          "El pedido indica Casco Demo Integral, talla M, negro (CAS-M-NEG) ×20, pero el albarán indica Casco Demo Integral, talla L, negro (CAS-L-NEG) ×20. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la talla correcta para el Casco Demo Integral?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 7,
+      "formato": "txt",
+      "aciertos": 17,
+      "campos": 17,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.872595700086094,
+      "coste_usd": 0.0007329000000000001,
+      "tokens": 2144,
+      "textos": [
+        [
+          "linea_sobrante BOT-41-NEG",
+          "El pedido no incluye la línea Botas Demo Trail, talla 41, negro (BOT-41-NEG), mientras que el albarán indica 3 unidades. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad solicitada para Botas Demo Trail, talla 41, negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 7,
+      "formato": "pdf",
+      "aciertos": 17,
+      "campos": 17,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 17.509549399954267,
+      "coste_usd": 0.0008767499999999999,
+      "tokens": 2368,
+      "textos": [
+        [
+          "linea_sobrante BOT-41-NEG",
+          "El albarán indica 3 unidades de Botas Demo Trail, talla 41, negro (BOT-41-NEG) pero el pedido no la incluye. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar si la entrega de 3 unidades de Botas Demo Trail, talla 41, negro es correcta?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 8,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 21.288295699981973,
+      "coste_usd": 0.0010712999999999999,
+      "tokens": 3092,
+      "textos": [
+        [
+          "emparejado_por_ia albaran:1",
+          "El albarán indica el artículo Impermeable Demo Lluvia, talla L, negro (IMP-L-NEG), pero el pedido no lo menciona. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar si este artículo estaba incluido en el pedido?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 8,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 16.901245999964885,
+      "coste_usd": 0.0011725499999999999,
+      "tokens": 3260,
+      "textos": [
+        [
+          "emparejado_por_ia albaran:1",
+          "En el albarán figura el artículo Impermeable Demo Lluvia, talla L, negro (IMP-L-NEG), pero no aparece en el pedido. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar si este artículo debía estar incluido en el pedido?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 9,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.65814919990953,
+      "coste_usd": 0.00057315,
+      "tokens": 1799,
+      "textos": [
+        [
+          "albaran_sin_pedido ",
+          "El albarán muestra una entrega completa, pero no existe ningún pedido que la respalde. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar a qué pedido corresponde este albarán?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 9,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 16.315297200111672,
+      "coste_usd": 0.0005996999999999999,
+      "tokens": 1838,
+      "textos": [
+        [
+          "albaran_sin_pedido ",
+          "El albarán muestra la entrega del material, pero el pedido no contiene registro de esa mercancía. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían enviarnos el pedido correspondiente a este albarán?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 10,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 10.6484899999341,
+      "coste_usd": 0.00099195,
+      "tokens": 2569,
+      "textos": [
+        [
+          "dato_dudoso TEJ-40-NEG",
+          "No hay información del artículo Tejano moto Demo Ruta, talla 40, negro (TEJ-40-NEG) ni en el pedido ni en el albarán. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la información del artículo Tejano moto Demo Ruta, talla 40, negro (TEJ-40-NEG)?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 10,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 13.805314300116152,
+      "coste_usd": 0.0008411999999999998,
+      "tokens": 2317,
+      "textos": [
+        [
+          "dato_dudoso TEJ-40-NEG",
+          "El pedido y el albarán no especifican información para el artículo Tejano moto Demo Ruta, talla 40, negro (TEJ-40-NEG). Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar los datos del artículo Tejano moto Demo Ruta, talla 40, negro (TEJ-40-NEG)?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 11,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 15.611586799961515,
+      "coste_usd": 0.00063345,
+      "tokens": 2051,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El albarán indica color negro, pero la entrada registrada muestra color azul para Tejano moto Demo Ruta talla 38. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo Tejano moto Demo Ruta talla 38?"
+        ],
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero la entrada registrada muestra color azul para Tejano moto Demo Ruta talla 38. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo Tejano moto Demo Ruta talla 38?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 11,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 10.789708000142127,
+      "coste_usd": 0.0008049000000000001,
+      "tokens": 2336,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El albarán indica color negro, pero la entrada registrada muestra color azul para Tejano moto Demo Ruta talla 38. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo Tejano moto Demo Ruta talla 38?"
+        ],
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero la entrada registrada muestra color azul para Tejano moto Demo Ruta talla 38. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo Tejano moto Demo Ruta talla 38?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 12,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 10.52215780003462,
+      "coste_usd": 0.0006942,
+      "tokens": 2066,
+      "textos": [
+        [
+          "ubicacion_equivocada GUA-L-NEG",
+          "Según el almacén del pedido, la ubicación del artículo Guantes Demo Curva, talla L, negro (GUA-L-NEG) es MotoDemo Central, pero la entrada registrada indica TDA/Stock. Posibles orígenes: error al contar o al registrar la entrada. Lo decide quien revise.",
+          ""
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 12,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 17.608970500179566,
+      "coste_usd": 0.00070665,
+      "tokens": 2077,
+      "textos": [
+        [
+          "ubicacion_equivocada GUA-L-NEG",
+          "Según el almacén del pedido, la ubicación es MotoDemo Central, pero la entrada registrada indica TDA/Stock. Posibles orígenes: error al contar o al registrar la entrada. Lo decide quien revise.",
+          ""
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 13,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 8.699906599940732,
+      "coste_usd": 0.0006686999999999999,
+      "tokens": 2082,
+      "textos": [
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El albarán indica 10 unidades y la entrada registrada indica 100 unidades. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para este artículo?"
+        ],
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El pedido indica 10 unidades y la entrada registrada indica 100 unidades. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para este artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 13,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 10.881205499987118,
+      "coste_usd": 0.0007690500000000001,
+      "tokens": 2241,
+      "textos": [
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El albarán indica 10 unidades de Botas Demo Trail talla 42 color negro, pero la entrada registrada muestra 100 unidades. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para las Botas Demo Trail talla 42 color negro?"
+        ],
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El pedido indica 10 unidades de Botas Demo Trail talla 42 color negro, pero la entrada registrada muestra 100 unidades. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para las Botas Demo Trail talla 42 color negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 15,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 9.175956399994902,
+      "coste_usd": 0.0005979000000000001,
+      "tokens": 1880,
+      "textos": [
+        [
+          "cantidad_menor CAS-M-NEG",
+          "El pedido indica 20 unidades y el albarán solo muestra 12 unidades para Casco Demo Integral, talla M, negro (CAS-M-NEG). Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad entregada de Casco Demo Integral, talla M, negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 15,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.0525375000434,
+      "coste_usd": 0.00060885,
+      "tokens": 1893,
+      "textos": [
+        [
+          "cantidad_menor CAS-M-NEG",
+          "El albarán indica 12 unidades, pero el pedido solicitaba 20 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad enviada para este artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 16,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 6.449573699967004,
+      "coste_usd": 0.00051375,
+      "tokens": 1745,
+      "textos": [
+        [
+          "stock_previo_negativo IMP-L-NEG",
+          "El stock antes de la entrada muestra -3 unidades, mientras que no hay cantidad esperada indicada. Posibles orígenes: el stock ya estaba descuadrado. Lo decide quien revise.",
+          ""
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 16,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 12.588134699966758,
+      "coste_usd": 0.0006533999999999999,
+      "tokens": 1977,
+      "textos": [
+        [
+          "stock_previo_negativo IMP-L-NEG",
+          "El stock antes de la entrada muestra -3 unidades, mientras que no hay cantidad esperada indicada. Posibles orígenes: el stock ya estaba descuadrado. Lo decide quien revise.",
+          ""
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 1,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 9.82839719997719,
+      "coste_usd": 0.00055875,
+      "tokens": 1487,
+      "textos": [],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 1,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 6.130203400040045,
+      "coste_usd": 0.000618,
+      "tokens": 1585,
+      "textos": [],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 2,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 10.060607000021264,
+      "coste_usd": 0.0007430999999999999,
+      "tokens": 2158,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero el albarán indica color azul para el artículo Tejano moto Demo Ruta, talla 38, negro (TEJ-38-NEG). Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo Tejano moto Demo Ruta, talla 38?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 2,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.835803699912503,
+      "coste_usd": 0.00062535,
+      "tokens": 1961,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero el albarán indica color azul para el Tejano moto Demo Ruta, talla 38, negro (TEJ-38-NEG). Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 3,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 10.138958200113848,
+      "coste_usd": 0.0005319,
+      "tokens": 1806,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero el albarán indica color azul para el artículo Tejano moto Demo Ruta, talla 38, negro (TEJ-38-NEG). Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 3,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.578837800072506,
+      "coste_usd": 0.0006703499999999999,
+      "tokens": 2036,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El albarán indica Tejano moto Demo Ruta talla 38 color azul, pero el pedido indica color negro. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo TEJ-38?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 4,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 16.063310400000773,
+      "coste_usd": 0.0008799000000000001,
+      "tokens": 2395,
+      "textos": [
+        [
+          "cantidad_menor GUA-L-NEG",
+          "El pedido indica 10 unidades de Guantes Demo Curva, talla L, negro (GUA-L-NEG), pero el albarán muestra solo 6 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad enviada de Guantes Demo Curva, talla L, negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 4,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 15.233600400038995,
+      "coste_usd": 0.0008154,
+      "tokens": 2661,
+      "textos": [
+        [
+          "cantidad_menor GUA-L-NEG",
+          "El pedido indica 10 unidades de Guantes Demo Curva, talla L, negro (GUA-L-NEG), pero el albarán muestra solo 6 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad enviada de Guantes Demo Curva, talla L, negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 5,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 9.418734200065956,
+      "coste_usd": 0.0005785499999999999,
+      "tokens": 1862,
+      "textos": [
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El albarán indica 12 unidades, pero el pedido solicitó 10 unidades. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para este artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 5,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 5.951616600039415,
+      "coste_usd": 0.00069195,
+      "tokens": 2426,
+      "textos": [
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El albarán indica 12 unidades, pero el pedido solicitó 10 unidades. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para las Botas Demo Trail talla 42 negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 6,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 12.461328600067645,
+      "coste_usd": 0.00067515,
+      "tokens": 2008,
+      "textos": [
+        [
+          "talla_distinta CAS-M-NEG",
+          "El pedido indica Casco Demo Integral talla M negro, pero el albarán muestra talla L negro. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la talla correcta para el Casco Demo Integral negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 6,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 13.635742900078185,
+      "coste_usd": 0.0006753,
+      "tokens": 2003,
+      "textos": [
+        [
+          "talla_distinta CAS-M-NEG",
+          "El pedido indica Casco Demo Integral talla M negro, pero el albarán muestra talla L negro. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la talla correcta para el Casco Demo Integral?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 7,
+      "formato": "txt",
+      "aciertos": 17,
+      "campos": 17,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 10.973043200094253,
+      "coste_usd": 0.0007701,
+      "tokens": 2206,
+      "textos": [
+        [
+          "linea_sobrante BOT-41-NEG",
+          "El albarán indica 3 unidades de Botas Demo Trail, talla 41, negro (BOT-41-NEG) pero el pedido no la incluye. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar si la entrega de 3 unidades de Botas Demo Trail, talla 41, negro es correcta?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 7,
+      "formato": "pdf",
+      "aciertos": 17,
+      "campos": 17,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.421793600195087,
+      "coste_usd": 0.00086055,
+      "tokens": 2341,
+      "textos": [
+        [
+          "linea_sobrante BOT-41-NEG",
+          "El albarán indica 3 unidades de Botas Demo Trail, talla 41, negro (BOT-41-NEG) pero el pedido no la incluye. Posibles orígenes: el proveedor envió otro material; el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar si la entrega de 3 unidades de Botas Demo Trail, talla 41, negro es correcta?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 8,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 18.427596399909817,
+      "coste_usd": 0.0011133,
+      "tokens": 3162,
+      "textos": [
+        [
+          "emparejado_por_ia albaran:1",
+          "En el albarán figura el artículo Impermeable Demo Lluvia, talla L, negro (IMP-L-NEG), pero el pedido no contiene ninguna referencia para esa línea. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar si el artículo Impermeable Demo Lluvia, talla L, negro (IMP-L-NEG) corresponde al pedido?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 8,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 19.658390099997632,
+      "coste_usd": 0.00122715,
+      "tokens": 3351,
+      "textos": [
+        [
+          "emparejado_por_ia albaran:1",
+          "En el albarán figura el artículo Impermeable Demo Lluvia, talla L, negro (IMP-L-NEG), pero el pedido no lo incluye. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar si este artículo debía estar incluido en el pedido?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 9,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 14.228932399884798,
+      "coste_usd": 0.00066855,
+      "tokens": 1958,
+      "textos": [
+        [
+          "albaran_sin_pedido ",
+          "El albarán muestra una entrega que no aparece en el pedido. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían indicar el número de pedido asociado a este albarán?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 9,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.582818699884228,
+      "coste_usd": 0.0006177,
+      "tokens": 1868,
+      "textos": [
+        [
+          "albaran_sin_pedido ",
+          "El albarán muestra la entrega, pero el pedido no tiene registro de esa mercancía. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían enviarnos el pedido correspondiente a este albarán?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 10,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.237219199887477,
+      "coste_usd": 0.00073335,
+      "tokens": 2138,
+      "textos": [
+        [
+          "dato_dudoso TEJ-40-NEG",
+          "Según el pedido no aparece el artículo Tejano moto Demo Ruta, talla 40, negro (TEJ-40-NEG) y según el albarán tampoco está registrado. Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la existencia y los detalles de este artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 10,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 10.676547500072047,
+      "coste_usd": 0.000936,
+      "tokens": 2475,
+      "textos": [
+        [
+          "dato_dudoso TEJ-40-NEG",
+          "Según el pedido y el albarán no aparecen datos para el artículo Tejano moto Demo Ruta, talla 40, negro (TEJ-40-NEG). Posibles orígenes: el pedido o el albarán están mal hechos. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correspondiente a este artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 11,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.473152000107802,
+      "coste_usd": 0.00069045,
+      "tokens": 2146,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El albarán indica color negro, pero la entrada registrada muestra color azul para Tejano moto Demo Ruta talla 38. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo Tejano moto Demo Ruta talla 38?"
+        ],
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero la entrada registrada muestra color azul para Tejano moto Demo Ruta talla 38. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo Tejano moto Demo Ruta talla 38?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 11,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 12.853878399939276,
+      "coste_usd": 0.0007064999999999999,
+      "tokens": 2172,
+      "textos": [
+        [
+          "color_distinto TEJ-38-NEG",
+          "El albarán indica color negro, pero la entrada registrada muestra color azul para Tejano moto Demo Ruta talla 38. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo Tejano moto Demo Ruta talla 38?"
+        ],
+        [
+          "color_distinto TEJ-38-NEG",
+          "El pedido indica color negro, pero la entrada registrada muestra color azul para Tejano moto Demo Ruta talla 38. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar el color correcto del artículo Tejano moto Demo Ruta talla 38?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 12,
+      "formato": "txt",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 10.652491600019857,
+      "coste_usd": 0.0006942,
+      "tokens": 2066,
+      "textos": [
+        [
+          "ubicacion_equivocada GUA-L-NEG",
+          "Según el almacén del pedido, la ubicación del artículo Guantes Demo Curva, talla L, negro (GUA-L-NEG) es MotoDemo Central, pero la entrada registrada indica TDA/Stock. Posibles orígenes: error al contar o al registrar la entrada. Lo decide quien revise.",
+          ""
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 12,
+      "formato": "pdf",
+      "aciertos": 12,
+      "campos": 12,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 7.557732099900022,
+      "coste_usd": 0.0007102499999999999,
+      "tokens": 2083,
+      "textos": [
+        [
+          "ubicacion_equivocada GUA-L-NEG",
+          "El almacén del pedido indica que los Guantes Demo Curva, talla L, negro (GUA-L-NEG) deben estar en MotoDemo Central, pero la entrada registrada los ubica en TDA/Stock. Posibles orígenes: error al contar o al registrar la entrada. Lo decide quien revise.",
+          ""
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 13,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 12.904998400015756,
+      "coste_usd": 0.0007113,
+      "tokens": 2153,
+      "textos": [
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El albarán indica 10 unidades de Botas Demo Trail talla 42 negro, mientras que la entrada registrada registra 100 unidades. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para este artículo?"
+        ],
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El pedido solicita 10 unidades de Botas Demo Trail talla 42 negro, pero la entrada registrada muestra 100 unidades. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para este artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 13,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 9.313182100071572,
+      "coste_usd": 0.00074205,
+      "tokens": 2196,
+      "textos": [
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El albarán indica 10 unidades de Botas Demo Trail talla 42 negro, mientras que la entrada registrada registra 100 unidades. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para este artículo?"
+        ],
+        [
+          "cantidad_mayor BOT-42-NEG",
+          "El pedido solicita 10 unidades de Botas Demo Trail talla 42 negro, pero la entrada registrada muestra 100 unidades. Posibles orígenes: error al contar o al registrar la entrada; el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad correcta para este artículo?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 15,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 16.003332500113174,
+      "coste_usd": 0.0007023000000000001,
+      "tokens": 2054,
+      "textos": [
+        [
+          "cantidad_menor CAS-M-NEG",
+          "El albarán indica 12 unidades, pero el pedido solicitaba 20 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad enviada para el artículo Casco Demo Integral, talla M, negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 15,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 3.768370100064203,
+      "coste_usd": 0.00057765,
+      "tokens": 1841,
+      "textos": [
+        [
+          "cantidad_menor CAS-M-NEG",
+          "El pedido indica 20 unidades y el albarán indica 12 unidades. Posibles orígenes: el proveedor envió otro material. Lo decide quien revise.",
+          "¿Podrían confirmar la cantidad entregada de Casco Demo Integral, talla M, negro?"
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 16,
+      "formato": "txt",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 7.865141600021161,
+      "coste_usd": 0.0005605499999999999,
+      "tokens": 1823,
+      "textos": [
+        [
+          "stock_previo_negativo IMP-L-NEG",
+          "El stock antes de la entrada muestra -3 unidades, mientras que no hay cantidad esperada indicada. Posibles orígenes: el stock ya estaba descuadrado. Lo decide quien revise.",
+          ""
+        ]
+      ],
+      "textos_sin_redactar": 0
+    },
+    {
+      "caso": 16,
+      "formato": "pdf",
+      "aciertos": 7,
+      "campos": 7,
+      "campos_fallados": [],
+      "inventados": 0,
+      "cadena": null,
+      "segundos": 11.565426700050011,
+      "coste_usd": 0.0005784,
+      "tokens": 1852,
+      "textos": [
+        [
+          "stock_previo_negativo IMP-L-NEG",
+          "El stock antes de la entrada muestra -3 unidades, mientras que no hay cantidad esperada indicada. Posibles orígenes: el stock ya estaba descuadrado. Lo decide quien revise.",
+          ""
+        ]
+      ],
+      "textos_sin_redactar": 0
+    }
+  ]
+}

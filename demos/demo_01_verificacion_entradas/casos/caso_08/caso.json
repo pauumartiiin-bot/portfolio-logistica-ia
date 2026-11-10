@@ -32,5 +32,13 @@
       "linea": "IMP-L-NEG",
       "gravedad": "aviso"
     }
+  ],
+  "esperado_con_ia": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "emparejado_por_ia",
+      "linea": "albaran:1",
+      "gravedad": "aviso"
+    }
   ]
 }

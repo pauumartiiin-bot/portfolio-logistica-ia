@@ -12,6 +12,22 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-10 · Demo 01 · Fase 3 (terminada)
+- **Qué hicimos:** escribir el cliente de LLM intercambiable (Groq y Anthropic); crear 19 albaranes ficticios en texto y PDF, 4 de ellos reservados; programar la extracción, el emparejamiento y la redacción con IA, cada uno rodeado de reglas; evaluar con Groq y con Claude Haiku 5.5; elegir Haiku 5.5 por defecto.
+- **Resultado:** con los dos proveedores, 0 discrepancias perdidas y 0 datos inventados en 84 albaranes cada uno. En los reservados, Haiku dio 0 falsos avisos y Groq 3. Pasan 155 tests. Coste total de las evaluaciones: unos 0,12 $.
+- **Decisiones:** D-013 y D-014 en `DECISIONES.md`; historia de los prompts en `PROMPTS.md`.
+- **Errores y cómo se resolvieron:**
+  - La clave de Groq no llegaba a `.env` porque el Bloc de notas tenía cambios sin guardar, igual que en la Fase 0.
+  - El cliente no reintentaba si Groq cortaba la conexión: ahora lo hace, con test.
+  - La extracción confundía «no aparece» con «ilegible»: se corrigió en el prompt v2.
+  - La redacción atribuyó un dato al documento equivocado y luego afirmó algo falso sobre el caso 8; hicieron falta tres ajustes, uno más de los previstos.
+  - Los modelos Llama de Groq ya no estaban disponibles; se usó `gpt-oss-120b`.
+  - La revisión de código no encontró fallos graves. De sus avisos medios, se corrigieron dos: la evaluación ahora sigue aunque una respuesta sea inservible y termina con error si hubo fallos, y el coste se marca como mínimo. También se acotó la espera entre reintentos. Queda documentado como límite que la cantidad se comprueba en todo el albarán y no línea a línea.
+- **Qué he aprendido:** en almacén, que un texto atribuya un dato al documento equivocado es tan grave como perder la discrepancia. Conceptos nuevos en `APRENDIZAJE.md`.
+- **Pendiente de Pau:** revisar los textos de la redacción v4, y decidir si se pregunta al proveedor cuando albarán y pedido coinciden y la entrada no (caso 11).
+- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Siguiente paso:** plan de la Fase 4 (adaptador de Odoo), pendiente de confirmar; antes, recargar Odoo desde la copia limpia para el test de equivalencia.
+
 ## 2026-11-10 · Demo 01 · Fase 2 (terminada)
 - **Qué hicimos:** renombrar la carpeta de la demo; ampliar el modelo común (`modelo`, `Ubicacion` y `DatosErp`); escribir el adaptador CSV, las reglas de la cadena y la evaluación; preparar los 16 casos con su albarán estructurado; revisar Pau los resultados esperados.
 - **Resultado:** en los 16 casos se esperan 19 discrepancias y las 19 se detectan, sin falsos avisos. Pasan 74 tests. Al estropear las reglas a propósito, los tests detectaron todos los cambios. Coste: 0 €, porque no hay IA.

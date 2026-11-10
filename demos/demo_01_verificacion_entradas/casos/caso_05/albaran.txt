@@ -1,0 +1,7 @@
+PROVEEDOR DEMO BETA S.L. - ALBARÁN DE ENTREGA
+Nº albarán: ALB-BETA-0005    Su pedido: PC-DEMO-005
+
+REF.        EAN            DESCRIPCIÓN               TALLA  COLOR    CANT.
+BETA-0017   2000000000176  Botas Demo Trail          42     Negro    12
+
+Recibí conforme: ____________
