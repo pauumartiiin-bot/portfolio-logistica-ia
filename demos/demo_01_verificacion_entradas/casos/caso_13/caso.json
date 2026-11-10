@@ -1,0 +1,36 @@
+{
+  "caso": 13,
+  "descripcion": "Cantidad mal tecleada en la entrada (100 en lugar de 10)",
+  "pedido": "PC-DEMO-005",
+  "entrada": "ENT-DEMO-005",
+  "albaran": {
+    "numero": "ALB-BETA-0013",
+    "proveedor": "BETA",
+    "pedido_base": "PC-DEMO-005",
+    "lineas": [
+      {
+        "ref_proveedor": "BETA-0017",
+        "ean": "2000000000176",
+        "descripcion": "Botas Demo Trail",
+        "talla": "42",
+        "color": "Negro",
+        "cantidad": 10,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "albaran_entrada",
+      "tipo": "cantidad_mayor",
+      "linea": "BOT-42-NEG",
+      "gravedad": "grave"
+    },
+    {
+      "comparacion": "pedido_entrada",
+      "tipo": "cantidad_mayor",
+      "linea": "BOT-42-NEG",
+      "gravedad": "aviso"
+    }
+  ]
+}

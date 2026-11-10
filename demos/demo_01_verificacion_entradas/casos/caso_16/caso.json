@@ -1,0 +1,30 @@
+{
+  "caso": 16,
+  "descripcion": "Stock de antes negativo",
+  "pedido": "PC-DEMO-007",
+  "entrada": "ENT-DEMO-007",
+  "albaran": {
+    "numero": "ALB-ALFA-0016",
+    "proveedor": "ALFA",
+    "pedido_base": "PC-DEMO-007",
+    "lineas": [
+      {
+        "ref_proveedor": "ALFA-0008",
+        "ean": "2000000000084",
+        "descripcion": "Impermeable Demo Lluvia",
+        "talla": "L",
+        "color": "Negro",
+        "cantidad": 6,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "entrada_stock",
+      "tipo": "stock_previo_negativo",
+      "linea": "IMP-L-NEG",
+      "gravedad": "grave"
+    }
+  ]
+}

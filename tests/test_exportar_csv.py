@@ -15,6 +15,7 @@ def test_crea_todos_los_archivos(tmp_path):
     assert {r.name for r in tmp_path.iterdir()} == {
         "proveedores.csv",
         "articulos.csv",
+        "ubicaciones.csv",
         "pedidos.csv",
         "entradas.csv",
         "stock_inicial.csv",

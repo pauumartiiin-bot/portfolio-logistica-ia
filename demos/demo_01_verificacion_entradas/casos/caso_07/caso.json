@@ -1,0 +1,48 @@
+{
+  "caso": 7,
+  "descripcion": "Línea que no está en el pedido",
+  "pedido": "PC-DEMO-002",
+  "entrada": null,
+  "albaran": {
+    "numero": "ALB-BETA-0007",
+    "proveedor": "BETA",
+    "pedido_base": "PC-DEMO-002",
+    "lineas": [
+      {
+        "ref_proveedor": "BETA-0010",
+        "ean": "2000000000107",
+        "descripcion": "Chaqueta Demo Viento",
+        "talla": "M",
+        "color": "Negro",
+        "cantidad": 8,
+        "campos_dudosos": []
+      },
+      {
+        "ref_proveedor": "BETA-0012",
+        "ean": "2000000000121",
+        "descripcion": "Chaqueta Demo Viento",
+        "talla": "L",
+        "color": "Negro",
+        "cantidad": 6,
+        "campos_dudosos": []
+      },
+      {
+        "ref_proveedor": "BETA-0016",
+        "ean": "2000000000169",
+        "descripcion": "Botas Demo Trail",
+        "talla": "41",
+        "color": "Negro",
+        "cantidad": 3,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "linea_sobrante",
+      "linea": "BOT-41-NEG",
+      "gravedad": "grave"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ from comun.modelo import (
     PedidoCompra,
     Proveedor,
     StockUbicacion,
+    Ubicacion,
 )
 
 ALMACEN_CENTRAL = "MotoDemo Central"
@@ -142,6 +143,14 @@ def proveedores() -> tuple[Proveedor, ...]:
     return PROVEEDORES
 
 
+def ubicaciones() -> tuple[Ubicacion, ...]:
+    return (
+        Ubicacion(codigo=UBICACION_RECEPCION, almacen=ALMACEN_CENTRAL),
+        Ubicacion(codigo=UBICACION_ESTANTE, almacen=ALMACEN_CENTRAL),
+        Ubicacion(codigo=UBICACION_TIENDA, almacen=ALMACEN_TIENDA),
+    )
+
+
 def articulos() -> tuple[Articulo, ...]:
     variantes = (
         (modelo, talla, color) for modelo in MODELOS for talla in modelo.tallas for color in modelo.colores
@@ -155,6 +164,7 @@ def articulos() -> tuple[Articulo, ...]:
             color=color,
             ean=calcular_ean(secuencia),
             proveedor=modelo.proveedor,
+            modelo=modelo.prefijo,
         )
         for secuencia, (modelo, talla, color) in enumerate(variantes, start=1)
     )

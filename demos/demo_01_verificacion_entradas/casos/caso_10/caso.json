@@ -1,0 +1,41 @@
+{
+  "caso": 10,
+  "descripcion": "Albarán con una cantidad ilegible: dudosa, nunca inventada",
+  "pedido": "PC-DEMO-001",
+  "entrada": null,
+  "albaran": {
+    "numero": "ALB-ALFA-0010",
+    "proveedor": "ALFA",
+    "pedido_base": "PC-DEMO-001",
+    "lineas": [
+      {
+        "ref_proveedor": "ALFA-0003",
+        "ean": "2000000000039",
+        "descripcion": "Tejano moto Demo Ruta",
+        "talla": "40",
+        "color": "Negro",
+        "cantidad": null,
+        "campos_dudosos": [
+          "cantidad"
+        ]
+      },
+      {
+        "ref_proveedor": "ALFA-0005",
+        "ean": "2000000000053",
+        "descripcion": "Tejano moto Demo Ruta",
+        "talla": "42",
+        "color": "Negro",
+        "cantidad": 5,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "dato_dudoso",
+      "linea": "TEJ-40-NEG",
+      "gravedad": "aviso"
+    }
+  ]
+}

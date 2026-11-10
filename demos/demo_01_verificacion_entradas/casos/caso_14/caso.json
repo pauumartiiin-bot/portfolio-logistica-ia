@@ -1,0 +1,15 @@
+{
+  "caso": 14,
+  "descripcion": "Entrada sin pedido base",
+  "pedido": null,
+  "entrada": "ENT-DEMO-SP1",
+  "albaran": null,
+  "esperado": [
+    {
+      "comparacion": "pedido_entrada",
+      "tipo": "entrada_sin_pedido",
+      "linea": "",
+      "gravedad": "grave"
+    }
+  ]
+}

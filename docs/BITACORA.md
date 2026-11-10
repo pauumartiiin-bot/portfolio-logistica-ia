@@ -12,6 +12,18 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-10 · Demo 01 · Fase 2 (terminada)
+- **Qué hicimos:** renombrar la carpeta de la demo; ampliar el modelo común (`modelo`, `Ubicacion` y `DatosErp`); escribir el adaptador CSV, las reglas de la cadena y la evaluación; preparar los 16 casos con su albarán estructurado; revisar Pau los resultados esperados.
+- **Resultado:** en los 16 casos se esperan 19 discrepancias y las 19 se detectan, sin falsos avisos. Pasan 74 tests. Al estropear las reglas a propósito, los tests detectaron todos los cambios. Coste: 0 €, porque no hay IA.
+- **Decisiones:** D-010 a D-012 en `DECISIONES.md`. Pau cambió la cantidad de menos en el albarán a aviso.
+- **Errores y cómo se resolvieron:**
+  - Una cantidad dudosa del albarán salía como «línea sobrante» al compararla con la entrada: corregido con test.
+  - La revisión de código encontró cuatro fallos que los casos no cubrían: una cantidad dudosa tapaba un color distinto; el stock de los estantes no se veía; se callaba si no aparecía el pedido de la entrada; y una referencia y un EAN contradictorios se resolvían en silencio. Corregidos, cada uno con su test.
+- **Qué he aprendido:** que el albarán traiga menos de lo pedido merece un aviso aunque se registre bien. Conceptos nuevos en `APRENDIZAJE.md`.
+- **Sin probar todavía:** las reglas con datos leídos de Odoo (Fase 4) y el stock de antes de una entrada ya contabilizada en Odoo, que hoy sale de `stock_inicial.csv`.
+- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Siguiente paso:** plan de la Fase 3 (IA), pendiente de confirmar. Quedan 9 días para el hito del 19 de noviembre.
+
 ## 2026-11-04 · Demo 01 · Fase 1 (terminada)
 - **Qué hicimos:** guardar y probar una copia de la base limpia; escribir el modelo común y el catálogo ficticio (3 proveedores, 8 modelos, 32 variantes, 8 pedidos y 8 entradas); cargarlo en Odoo; exportarlo a CSV; verificar Odoo contra el catálogo con la clave de lectura; hacer Pau una recepción a mano de `PC-DEMO-008`; anotar qué trae Odoo de serie.
 - **Resultado:** la verificación salió correcta en todas las comprobaciones antes de la recepción a mano, y pasan 30 tests. Repetida después, con detección de duplicados, la única diferencia es el stock de `PAN-L-GRI` (+5) y `PAN-M-GRI` (+3), lo esperado por esa recepción. Odoo rechazó a la clave de lectura modificar pedidos y recepciones, y borrar un pedido.

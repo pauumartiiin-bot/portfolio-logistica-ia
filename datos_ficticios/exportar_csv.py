@@ -37,9 +37,13 @@ def exportar(carpeta: Path) -> None:
     _escribir(carpeta / "proveedores.csv", ("codigo", "nombre"), ((p.codigo, p.nombre) for p in catalogo.proveedores()))
     _escribir(
         carpeta / "articulos.csv",
-        ("ref_interna", "ref_proveedor", "descripcion", "talla", "color", "ean", "proveedor"),
-        ((a.ref_interna, a.ref_proveedor, a.descripcion, a.talla, a.color, a.ean, a.proveedor) for a in catalogo.articulos()),
+        ("ref_interna", "ref_proveedor", "descripcion", "talla", "color", "ean", "proveedor", "modelo"),
+        (
+            (a.ref_interna, a.ref_proveedor, a.descripcion, a.talla, a.color, a.ean, a.proveedor, a.modelo)
+            for a in catalogo.articulos()
+        ),
     )
+    _escribir(carpeta / "ubicaciones.csv", ("codigo", "almacen"), ((u.codigo, u.almacen) for u in catalogo.ubicaciones()))
     _escribir(
         carpeta / "pedidos.csv",
         ("numero", "proveedor", "almacen", "ref_interna", "cantidad"),

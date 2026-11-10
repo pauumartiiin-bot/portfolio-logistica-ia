@@ -60,6 +60,13 @@ class Articulo(ModeloInmutable):
     color: str
     ean: str | None = None
     proveedor: str | None = None
+    modelo: str | None = None
+    """Agrupa las variantes de un mismo producto; sin él no se distingue «color distinto» de «otra línea»."""
+
+
+class Ubicacion(ModeloInmutable):
+    codigo: str
+    almacen: str
 
 
 class LineaPedido(ModeloInmutable):
@@ -128,3 +135,14 @@ class Decision(ModeloInmutable):
     accion: AccionDecision
     nota: str = ""
     fecha: date
+
+
+class DatosErp(ModeloInmutable):
+    """Lo que un adaptador entrega a la lógica, venga de CSV o de Odoo. `stock` es el stock actual."""
+
+    proveedores: tuple[Proveedor, ...]
+    articulos: tuple[Articulo, ...]
+    ubicaciones: tuple[Ubicacion, ...]
+    pedidos: tuple[PedidoCompra, ...]
+    entradas: tuple[Entrada, ...]
+    stock: tuple[StockUbicacion, ...]

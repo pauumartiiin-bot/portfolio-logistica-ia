@@ -1,0 +1,30 @@
+{
+  "caso": 5,
+  "descripcion": "Cantidad de más",
+  "pedido": "PC-DEMO-005",
+  "entrada": null,
+  "albaran": {
+    "numero": "ALB-BETA-0005",
+    "proveedor": "BETA",
+    "pedido_base": "PC-DEMO-005",
+    "lineas": [
+      {
+        "ref_proveedor": "BETA-0017",
+        "ean": "2000000000176",
+        "descripcion": "Botas Demo Trail",
+        "talla": "42",
+        "color": "Negro",
+        "cantidad": 12,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "cantidad_mayor",
+      "linea": "BOT-42-NEG",
+      "gravedad": "aviso"
+    }
+  ]
+}

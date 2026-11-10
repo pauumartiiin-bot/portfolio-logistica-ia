@@ -76,3 +76,39 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Opciones:** intentar escrituras reales en todos los modelos; preguntar a Odoo con `has_access`, que no tiene efectos.
 - **Elección:** las dos cosas: intentos reales solo donde son inofensivos (`write` sobre pedido y recepción, `unlink` sobre pedido confirmado) y `has_access` para 6 modelos.
 - **Por qué:** los intentos demuestran que Odoo lo impide de verdad y `has_access` cubre el resto sin riesgo. Resultado: rechazados los tres intentos; solo lectura en 5 modelos; `stock.move.line` confirma la excepción de D-002.
+
+## D-010 · Gravedad de cada discrepancia · 2026-11-10
+- **Contexto:** la herramienta clasifica cada discrepancia como grave, aviso o informativa. «Informativa» se muestra, pero no se considera un error. Quien conoce el proceso es Pau.
+- **Opciones:** la propuesta inicial de Claude, o la que ajustara Pau tras revisar los 16 casos.
+- **Elección:** la propuesta, con un cambio de Pau. Está en `REGLAS`, dentro de `demos/demo_01_verificacion_entradas/logica.py`:
+
+  | Comparación | Grave | Aviso | Informativa |
+  |---|---|---|---|
+  | Pedido ↔ albarán | Color, talla o variante distintos; línea que no está en el pedido; albarán sin pedido | Cantidad de más; **cantidad de menos (cambio de Pau)**; falta una línea; dato dudoso; línea sin emparejar; albarán de otro pedido | — |
+  | Albarán ↔ entrada | Todo: cantidad, variante y líneas que faltan o sobran | — | — |
+  | Pedido ↔ entrada | Variante distinta; línea ajena al pedido; entrada sin pedido | Cantidad de más; pedido de la entrada no encontrado | Cantidad de menos; falta una línea |
+  | Entrada ↔ stock | Almacén equivocado; stock previo negativo; stock real distinto del esperado | — | — |
+
+- **Por qué:** lo que delata material o registro equivocados es grave. Lo que pide revisar sin ser necesariamente un error es aviso. Una entrega parcial bien registrada es informativa.
+- **Cambio de Pau:** que el albarán traiga menos de lo pedido es aviso, no informativa, porque merece atención aunque no sea un error. Por eso el caso 15 da un aviso en el albarán y la entrada sigue siendo informativa. Se ajustó la frase del caso 15 en `CLAUDE.md`.
+- **Decididas por Claude, sin objeción de Pau:**
+  - Línea de entrada ajena al pedido: grave, igual que en el albarán.
+  - Albarán de otro pedido y pedido de la entrada no encontrado: aviso. Se añadieron tras la revisión de código, para no callar cuando falta el pedido.
+
+## D-011 · Albaranes estructurados a mano en la Fase 2 · 2026-11-10
+- **Contexto:** dos de las cuatro comparaciones necesitan el albarán, que no llega hasta la extracción con IA de la Fase 3.
+- **Opciones:** esperar a la Fase 3, o escribir ya cada albarán tal como debería extraerlo la IA.
+- **Elección:** un `caso.json` por caso en `casos/caso_NN/`, con el albarán estructurado y el resultado esperado.
+- **Por qué:** las reglas se prueban sin depender de la IA. En la Fase 3, la extracción se medirá contra estos mismos albaranes.
+- **Límite:** los 16 casos se diseñaron a la vez que las reglas, así que demuestran cobertura, no precisión. Para comprobar que los tests sí detectan fallos, se estropearon las reglas a propósito, y todos los cambios se detectaron.
+
+## D-012 · Ajustes del modelo y de la carpeta para las reglas · 2026-11-10
+- **Contexto:** las reglas necesitaban saber qué variantes son del mismo producto y a qué almacén pertenece cada ubicación, y había que poder importar la demo desde los tests.
+- **Elección:**
+  - Carpeta renombrada a `demos/demo_01_verificacion_entradas`, porque Python no importa módulos que empiezan por número.
+  - Campo `modelo` en `Articulo`.
+  - `Ubicacion`, con su almacén.
+  - `DatosErp`, lo que entrega cualquier adaptador.
+  - Una cantidad dudosa se guarda como `None`: sigue sirviendo para detectar cambios de variante, pero nunca se compara.
+  - El stock se compara **por almacén**, sumando sus ubicaciones.
+- **Por qué:** sin `modelo`, «color distinto» se confundiría con «sobra una línea y falta otra». Comparar por almacén sigue lo que pide `CLAUDE.md` y evita falsos avisos cuando Odoo guarda el material en un estante dentro del almacén.

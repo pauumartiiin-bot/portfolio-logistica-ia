@@ -1,0 +1,36 @@
+{
+  "caso": 15,
+  "descripcion": "Entrega parcial correcta: la entrada no da error; el albarán con menos de lo pedido da aviso",
+  "pedido": "PC-DEMO-006",
+  "entrada": "ENT-DEMO-006",
+  "albaran": {
+    "numero": "ALB-GAMMA-0015",
+    "proveedor": "GAMMA",
+    "pedido_base": "PC-DEMO-006",
+    "lineas": [
+      {
+        "ref_proveedor": "GAMMA-0027",
+        "ean": "2000000000275",
+        "descripcion": "Casco Demo Integral",
+        "talla": "M",
+        "color": "Negro",
+        "cantidad": 12,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "cantidad_menor",
+      "linea": "CAS-M-NEG",
+      "gravedad": "aviso"
+    },
+    {
+      "comparacion": "pedido_entrada",
+      "tipo": "cantidad_menor",
+      "linea": "CAS-M-NEG",
+      "gravedad": "informativa"
+    }
+  ]
+}

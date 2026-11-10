@@ -1,0 +1,32 @@
+{
+  "caso": 1,
+  "descripcion": "Todo cuadra",
+  "pedido": "PC-DEMO-001",
+  "entrada": "ENT-DEMO-001",
+  "albaran": {
+    "numero": "ALB-ALFA-0001",
+    "proveedor": "ALFA",
+    "pedido_base": "PC-DEMO-001",
+    "lineas": [
+      {
+        "ref_proveedor": "ALFA-0003",
+        "ean": "2000000000039",
+        "descripcion": "Tejano moto Demo Ruta",
+        "talla": "40",
+        "color": "Negro",
+        "cantidad": 10,
+        "campos_dudosos": []
+      },
+      {
+        "ref_proveedor": "ALFA-0005",
+        "ean": "2000000000053",
+        "descripcion": "Tejano moto Demo Ruta",
+        "talla": "42",
+        "color": "Negro",
+        "cantidad": 5,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": []
+}

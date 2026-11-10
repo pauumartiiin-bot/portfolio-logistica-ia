@@ -1,0 +1,30 @@
+{
+  "caso": 9,
+  "descripcion": "Albarán sin pedido asociado",
+  "pedido": null,
+  "entrada": null,
+  "albaran": {
+    "numero": "ALB-GAMMA-0009",
+    "proveedor": "GAMMA",
+    "pedido_base": null,
+    "lineas": [
+      {
+        "ref_proveedor": "GAMMA-0032",
+        "ean": "2000000000329",
+        "descripcion": "Chaleco Demo Reflectante",
+        "talla": "L",
+        "color": "Amarillo",
+        "cantidad": 4,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "albaran_sin_pedido",
+      "linea": "",
+      "gravedad": "grave"
+    }
+  ]
+}

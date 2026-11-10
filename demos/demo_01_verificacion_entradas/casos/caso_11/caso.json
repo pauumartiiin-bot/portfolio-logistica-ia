@@ -1,0 +1,36 @@
+{
+  "caso": 11,
+  "descripcion": "Entrada en la variante equivocada",
+  "pedido": "PC-DEMO-003",
+  "entrada": "ENT-DEMO-003",
+  "albaran": {
+    "numero": "ALB-ALFA-0011",
+    "proveedor": "ALFA",
+    "pedido_base": "PC-DEMO-003",
+    "lineas": [
+      {
+        "ref_proveedor": "ALFA-0001",
+        "ean": "2000000000015",
+        "descripcion": "Tejano moto Demo Ruta",
+        "talla": "38",
+        "color": "Negro",
+        "cantidad": 12,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "albaran_entrada",
+      "tipo": "color_distinto",
+      "linea": "TEJ-38-NEG",
+      "gravedad": "grave"
+    },
+    {
+      "comparacion": "pedido_entrada",
+      "tipo": "color_distinto",
+      "linea": "TEJ-38-NEG",
+      "gravedad": "grave"
+    }
+  ]
+}

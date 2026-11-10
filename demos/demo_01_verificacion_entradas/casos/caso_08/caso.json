@@ -1,0 +1,36 @@
+{
+  "caso": 8,
+  "descripcion": "Descripción y referencia del proveedor distintas a las nuestras (sin IA no se empareja)",
+  "pedido": "PC-DEMO-007",
+  "entrada": null,
+  "albaran": {
+    "numero": "ALB-ALFA-0008",
+    "proveedor": "ALFA",
+    "pedido_base": "PC-DEMO-007",
+    "lineas": [
+      {
+        "ref_proveedor": "LLUVIA-L-N",
+        "ean": null,
+        "descripcion": "Chubasquero negro talla L",
+        "talla": "L",
+        "color": "Negro",
+        "cantidad": 6,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "sin_emparejar",
+      "linea": "albaran:1",
+      "gravedad": "aviso"
+    },
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "linea_faltante",
+      "linea": "IMP-L-NEG",
+      "gravedad": "aviso"
+    }
+  ]
+}

@@ -49,6 +49,17 @@ def test_los_nombres_se_ven_ficticios():
     assert all("Demo" in a.descripcion for a in catalogo.articulos())
 
 
+def test_cada_articulo_lleva_el_modelo_de_su_referencia():
+    assert all(a.ref_interna.startswith(f"{a.modelo}-") for a in catalogo.articulos())
+    assert len({a.modelo for a in catalogo.articulos()}) == len(catalogo.MODELOS)
+
+
+def test_cada_ubicacion_pertenece_a_un_almacen_del_catalogo():
+    ubicaciones = catalogo.ubicaciones()
+    assert {u.codigo for u in ubicaciones} == set(catalogo.UBICACIONES)
+    assert {u.almacen for u in ubicaciones} == {catalogo.ALMACEN_CENTRAL, catalogo.ALMACEN_TIENDA}
+
+
 def test_cada_articulo_tiene_un_proveedor_conocido():
     codigos = {p.codigo for p in catalogo.proveedores()}
     assert all(a.proveedor in codigos for a in catalogo.articulos())

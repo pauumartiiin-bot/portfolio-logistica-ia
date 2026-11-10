@@ -1,0 +1,39 @@
+{
+  "caso": 12,
+  "descripcion": "Entrada en el almacén equivocado",
+  "pedido": "PC-DEMO-004",
+  "entrada": "ENT-DEMO-004",
+  "albaran": {
+    "numero": "ALB-GAMMA-0012",
+    "proveedor": "GAMMA",
+    "pedido_base": "PC-DEMO-004",
+    "lineas": [
+      {
+        "ref_proveedor": "GAMMA-0023",
+        "ean": "2000000000237",
+        "descripcion": "Guantes Demo Curva",
+        "talla": "M",
+        "color": "Negro",
+        "cantidad": 15,
+        "campos_dudosos": []
+      },
+      {
+        "ref_proveedor": "GAMMA-0025",
+        "ean": "2000000000251",
+        "descripcion": "Guantes Demo Curva",
+        "talla": "L",
+        "color": "Negro",
+        "cantidad": 10,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "entrada_stock",
+      "tipo": "ubicacion_equivocada",
+      "linea": "GUA-L-NEG",
+      "gravedad": "grave"
+    }
+  ]
+}

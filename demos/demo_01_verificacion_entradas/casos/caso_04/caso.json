@@ -1,0 +1,39 @@
+{
+  "caso": 4,
+  "descripcion": "Cantidad de menos (entrega parcial)",
+  "pedido": "PC-DEMO-004",
+  "entrada": null,
+  "albaran": {
+    "numero": "ALB-GAMMA-0004",
+    "proveedor": "GAMMA",
+    "pedido_base": "PC-DEMO-004",
+    "lineas": [
+      {
+        "ref_proveedor": "GAMMA-0023",
+        "ean": "2000000000237",
+        "descripcion": "Guantes Demo Curva",
+        "talla": "M",
+        "color": "Negro",
+        "cantidad": 15,
+        "campos_dudosos": []
+      },
+      {
+        "ref_proveedor": "GAMMA-0025",
+        "ean": "2000000000251",
+        "descripcion": "Guantes Demo Curva",
+        "talla": "L",
+        "color": "Negro",
+        "cantidad": 6,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "cantidad_menor",
+      "linea": "GUA-L-NEG",
+      "gravedad": "aviso"
+    }
+  ]
+}

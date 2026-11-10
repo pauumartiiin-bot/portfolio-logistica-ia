@@ -1,6 +1,6 @@
 # Portfolio de logística con IA sobre Odoo
 
-> **Estado:** en construcción. Entorno y datos ficticios listos (fases 0 y 1 terminadas); la demo 01 todavía no está construida.
+> **Estado:** en construcción. Entorno, datos ficticios y reglas de la demo 01 listos (fases 0 a 2); faltan la IA, la lectura desde Odoo y la interfaz.
 
 Serie de demos de logística con IA sobre un modelo de datos común, con Odoo Community como ERP de prácticas. Cada demo sigue el mismo esquema: caso real anonimizado → problema → herramienta que avisa o propone → persona que decide.
 
@@ -17,24 +17,30 @@ Todos los datos son ficticios.
 
 | Demo | Qué hace | Estado |
 |---|---|---|
-| [01 · Verificación de entradas](demos/01_verificacion_entradas/README.md) | Cruza por artículo, talla y color el pedido de compra, el albarán, la entrada y el stock, antes y después de contabilizar | Por construir |
+| [01 · Verificación de entradas](demos/demo_01_verificacion_entradas/README.md) | Cruza por artículo, talla y color el pedido de compra, el albarán, la entrada y el stock, antes y después de contabilizar | Reglas hechas con CSV; IA e interfaz pendientes |
 
 ## Compatibilidad
 
 <!-- Escribir «probado con Odoo X» solo cuando sea verdad. -->
-Entorno y generador de datos probados con **Odoo 20 Community** y PostgreSQL 16 en Docker: carga por API JSON-2, lectura y permisos de un usuario de lectura. La demo todavía no existe, así que la herramienta aún no se ha probado con ningún ERP.
+Entorno y generador de datos probados con **Odoo 20 Community** y PostgreSQL 16 en Docker: carga por API JSON-2, lectura y permisos de un usuario de lectura. Las reglas de la demo funcionan con exportaciones CSV; todavía no leen de Odoo.
 
 ## Cómo ejecutarlo
 
-Por ahora se puede levantar el entorno y cargar los datos ficticios. Requisitos: Docker Desktop y Python 3.12 o superior.
-
-1. Copia `.env.example` como `.env` y rellénalo.
-2. Levanta Odoo y crea la base de datos, el almacén y los usuarios siguiendo [odoo/README.md](odoo/README.md).
-3. Instala las dependencias y lanza las pruebas desde PowerShell:
+Las reglas de la demo solo necesitan Python 3.12 o superior y los CSV del repositorio:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m demos.demo_01_verificacion_entradas.evaluacion
+```
+
+Para el entorno de Odoo hace falta además Docker Desktop:
+
+1. Copia `.env.example` como `.env` y rellénalo.
+2. Levanta Odoo y crea la base de datos, el almacén y los usuarios siguiendo [odoo/README.md](odoo/README.md).
+3. Lanza las pruebas desde PowerShell:
+
+```powershell
 .venv\Scripts\python -m pytest
 .venv\Scripts\python odoo\probar_conexion.py
 ```

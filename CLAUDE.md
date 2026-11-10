@@ -44,7 +44,7 @@ portfolio-logistica-ia/
     llm.py                   # proveedor de LLM intercambiable
   datos_ficticios/           # generador: carga en Odoo y exporta CSV
   demos/
-    01_verificacion_entradas/
+    demo_01_verificacion_entradas/
       logica.py              # reglas (sin IA)
       ia.py                  # extracción y emparejamiento con LLM
       app.py                 # interfaz (Streamlit)
@@ -147,7 +147,7 @@ Antes de construir, comprueba qué hace ya Odoo Community de forma nativa (lo pe
 12. Entrada en el almacén o la ubicación equivocados.
 13. Cantidad mal tecleada en la entrada (100 en lugar de 10).
 14. Entrada sin pedido base.
-15. Entrega parcial correcta: el pedido queda abierto y **no** debe dar aviso de error.
+15. Entrega parcial correcta: el pedido queda abierto y la entrada **no** debe dar aviso de error. Que el albarán traiga menos de lo pedido sí da aviso (decisión de Pau, 10 nov).
 16. Stock de antes ya descuadrado (negativo o distinto del esperado).
 
 Métricas: discrepancias detectadas frente a esperadas (lo más importante es no dejar pasar ninguna), falsos avisos, precisión de la extracción por campo, tiempo por albarán y coste por albarán.
@@ -165,4 +165,5 @@ Hitos orientativos (revisados el 3 nov por la ampliación): fases 0–3 hacia el
 ## Estado actual
 - Demo 01 · Fase 0: terminada el 3 nov (Odoo 20 Community en local, JSON-2 comprobado). Alcance ampliado el 3 nov a verificación en cadena (pedido, albarán, entrada y stock).
 - Demo 01 · Fase 1: terminada el 4 nov (generador, CSV y verificación contra Odoo; recepción a mano hecha, así que `PC-DEMO-008` ya no coincide con los CSV).
-- Siguiente: Demo 01 · Fase 2 · Reglas de la cadena con CSV, por empezar.
+- Demo 01 · Fase 2: terminada el 10 nov (reglas de la cadena con CSV; 16 casos sin discrepancias perdidas ni falsos avisos; gravedades validadas por Pau en `docs/DECISIONES.md`, D-010).
+- Siguiente: Demo 01 · Fase 3 · IA, por empezar.

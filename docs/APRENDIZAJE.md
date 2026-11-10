@@ -76,3 +76,15 @@ Crear `stock.quant` con `inventory_quantity` y aplicar `action_apply_inventory` 
 
 ### `has_access`
 Método de Odoo que responde si un usuario podría leer, modificar, crear o borrar un registro, sin hacerlo. Sirve para comprobar permisos sin riesgo.
+
+### Emparejar líneas
+Decidir qué línea del albarán corresponde a qué línea del pedido. Con referencia del proveedor o EAN exactos lo hace una regla; con descripciones distintas hará falta la IA. Si referencia y EAN apuntan a artículos distintos, no se elige ninguno.
+
+### Cambio de variante frente a línea que sobra
+Si falta una variante y sobra otra **del mismo modelo**, es un color o una talla distintos; si son de modelos distintos, son una línea que falta y otra que sobra. Para distinguirlo hace falta saber el modelo de cada variante.
+
+### Stock por almacén y por ubicación
+Un almacén tiene ubicaciones, como estantes. Odoo puede guardar lo recibido en un estante distinto de la ubicación de entrada, así que el stock se compara sumando todo el almacén. Equivalencia en SAP Business One: almacén frente a ubicaciones de almacén.
+
+### Comprobar que un test sirve
+Un test que nunca falla no protege. Se comprueba estropeando el código a propósito, por ejemplo cambiando una gravedad, y viendo si algún test falla. Aquí falló siempre al menos un caso.

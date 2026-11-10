@@ -1,0 +1,30 @@
+{
+  "caso": 2,
+  "descripcion": "Color distinto, error en el material (caso A)",
+  "pedido": "PC-DEMO-003",
+  "entrada": null,
+  "albaran": {
+    "numero": "ALB-ALFA-0002",
+    "proveedor": "ALFA",
+    "pedido_base": "PC-DEMO-003",
+    "lineas": [
+      {
+        "ref_proveedor": "ALFA-0002",
+        "ean": "2000000000022",
+        "descripcion": "Tejano moto Demo Ruta",
+        "talla": "38",
+        "color": "Azul",
+        "cantidad": 12,
+        "campos_dudosos": []
+      }
+    ]
+  },
+  "esperado": [
+    {
+      "comparacion": "pedido_albaran",
+      "tipo": "color_distinto",
+      "linea": "TEJ-38-NEG",
+      "gravedad": "grave"
+    }
+  ]
+}
