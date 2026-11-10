@@ -25,7 +25,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
   - La revisión de código no encontró fallos graves. De sus avisos medios, se corrigieron dos: la evaluación ahora sigue aunque una respuesta sea inservible y termina con error si hubo fallos, y el coste se marca como mínimo. También se acotó la espera entre reintentos. Queda documentado como límite que la cantidad se comprueba en todo el albarán y no línea a línea.
 - **Qué he aprendido:** en almacén, que un texto atribuya un dato al documento equivocado es tan grave como perder la discrepancia. Conceptos nuevos en `APRENDIZAJE.md`.
 - **Pendiente de Pau:** revisar los textos de la redacción v4, y decidir si se pregunta al proveedor cuando albarán y pedido coinciden y la entrada no (caso 11).
-- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Tiempo invertido:** 1 h 12 min, de 19:10 a 20:22, confirmado por Pau. Mismo criterio: horas tomadas de la conversación.
 - **Siguiente paso:** plan de la Fase 4 (adaptador de Odoo), pendiente de confirmar; antes, recargar Odoo desde la copia limpia para el test de equivalencia.
 
 ## 2026-11-10 · Demo 01 · Fase 2 (terminada)
