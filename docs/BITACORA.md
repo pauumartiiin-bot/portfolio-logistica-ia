@@ -21,7 +21,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
   - La revisión de código encontró cuatro fallos que los casos no cubrían: una cantidad dudosa tapaba un color distinto; el stock de los estantes no se veía; se callaba si no aparecía el pedido de la entrada; y una referencia y un EAN contradictorios se resolvían en silencio. Corregidos, cada uno con su test.
 - **Qué he aprendido:** que el albarán traiga menos de lo pedido merece un aviso aunque se registre bien. Conceptos nuevos en `APRENDIZAJE.md`.
 - **Sin probar todavía:** las reglas con datos leídos de Odoo (Fase 4) y el stock de antes de una entrada ya contabilizada en Odoo, que hoy sale de `stock_inicial.csv`.
-- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Tiempo invertido:** 21 min, de 18:48 a 19:09, confirmado por Pau. Mismo criterio: desde el primer mensaje del día; horas tomadas de la conversación.
 - **Siguiente paso:** plan de la Fase 3 (IA), pendiente de confirmar. Quedan 9 días para el hito del 19 de noviembre.
 
 ## 2026-11-04 · Demo 01 · Fase 1 (terminada)
