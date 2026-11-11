@@ -168,6 +168,12 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - Si una recepción tiene líneas de varios pedidos, el pedido base es al que pertenecen más.
   - Para el stock de antes, excluye la propia recepción en lugar de depender de la hora exacta, y lee el historial una sola vez.
   - El test de equivalencia solo se salta si Odoo está apagado o sin configurar; una clave caducada es un fallo.
-- **Límites:**
+- **Límites (adaptador):**
   - Las cantidades de las entradas se leen en la unidad del documento, y el stock en la del producto. Con todo en unidades, como aquí, coinciden; con compras por cajas habría que convertirlas.
   - Varias compañías no se han probado.
+
+## D-018 · Cuándo se pregunta al proveedor · 2026-11-11
+- **Contexto:** al revisar en la pantalla los casos 11 (entrada en azul) y 13 (100 en lugar de 10), la herramienta proponía preguntar al proveedor por un albarán que ya coincidía con el pedido. El error era de nuestra entrada, y la pregunta habría hecho perder tiempo a los dos.
+- **Opciones:** preguntar siempre que el material pueda ser el origen; o preguntar solo cuando los documentos del proveedor no cuadran con lo pedido, y en el resto proponer antes un paso interno.
+- **Elección:** solo se pregunta al proveedor en pedido ↔ albarán. En albarán ↔ entrada, pedido ↔ entrada y entrada ↔ stock, las reglas añaden un primer paso concreto: revisar el material y la entrada, el almacén o los movimientos anteriores.
+- **Por qué:** es como se trabaja en almacén: el material ya está aquí y se comprueba antes de molestar fuera. Responde a la duda que Pau dejó abierta en la Fase 3. La propuso Claude tras la revisión de Pau, y se puede ajustar.

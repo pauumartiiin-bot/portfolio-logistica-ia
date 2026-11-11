@@ -1,6 +1,6 @@
 # Portfolio de logística con IA sobre Odoo
 
-> **Estado:** en construcción. Entorno, datos ficticios, reglas, IA y lectura desde Odoo de la demo 01 listos (fases 0 a 4); falta la interfaz.
+> **Estado:** demo 01 terminada como prototipo: entorno, datos ficticios, reglas, IA, lectura desde Odoo y pantalla.
 
 Serie de demos de logística con IA sobre un modelo de datos común, con Odoo Community como ERP de prácticas. Cada demo sigue el mismo esquema: caso real anonimizado → problema → herramienta que avisa o propone → persona que decide.
 
@@ -17,7 +17,7 @@ Todos los datos son ficticios.
 
 | Demo | Qué hace | Estado |
 |---|---|---|
-| [01 · Verificación de entradas](demos/demo_01_verificacion_entradas/README.md) | Cruza por artículo, talla y color el pedido de compra, el albarán, la entrada y el stock, antes y después de contabilizar | Reglas, IA y lectura desde Odoo hechas y evaluadas con datos y albaranes ficticios; interfaz pendiente |
+| [01 · Verificación de entradas](demos/demo_01_verificacion_entradas/README.md) | Cruza por artículo, talla y color el pedido de compra, el albarán, la entrada y el stock, antes y después de contabilizar | Prototipo terminado: pantalla, reglas, IA y lectura desde Odoo, evaluados con datos ficticios |
 
 ## Compatibilidad
 
@@ -26,12 +26,12 @@ Entorno y generador de datos probados con **Odoo 20 Community** y PostgreSQL 16 
 
 ## Cómo ejecutarlo
 
-Las reglas de la demo solo necesitan Python 3.12 o superior y los CSV del repositorio:
+La pantalla de la demo solo necesita Python 3.12 o superior y los CSV del repositorio; sin claves ni coste usa los albaranes de ejemplo:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m demos.demo_01_verificacion_entradas.evaluacion
+.venv\Scripts\streamlit run demos\demo_01_verificacion_entradas\app.py
 ```
 
 Para el entorno de Odoo hace falta además Docker Desktop:

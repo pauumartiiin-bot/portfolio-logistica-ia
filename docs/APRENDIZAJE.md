@@ -110,5 +110,14 @@ Las líneas de movimiento hechas (`stock.move.line`) permiten reconstruir el sto
 ### Test de equivalencia
 Comprueba que dos fuentes (aquí, Odoo y los CSV) dan lo mismo a la lógica. Si pasa, las reglas probadas con CSV valen para Odoo sin repetir las pruebas.
 
+### Semáforo «sin comprobar»
+Verde solo si la variante se ha comparado y cuadra. Si una variante solo aparece en una fuente, no se ha comprobado nada y sale en gris: un verde ahí daría una falsa seguridad.
+
+### Primer paso interno antes de preguntar al proveedor
+Si el albarán coincide con el pedido y solo difiere la entrada, el error suele estar en casa: se revisa el material antes de escribir al proveedor. Solo se le pregunta cuando sus documentos no cuadran con lo pedido.
+
+### Streamlit
+Librería de Python para hacer pantallas web sencillas. Vuelve a ejecutar el script en cada clic, así que lo que cuesta dinero, como las llamadas a la IA, se guarda en la sesión para no repetirlo.
+
 ### Comprobar que un test sirve
 Un test que nunca falla no protege. Se comprueba estropeando el código a propósito, por ejemplo cambiando una gravedad, y viendo si algún test falla. Aquí falló siempre al menos un caso.

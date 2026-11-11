@@ -7,9 +7,11 @@ Todo lo que devuelve la IA pasa después por reglas (capa lógica) antes de usar
 Lo que no supera una regla se anula y se marca como dudoso: nunca se rellena.
 """
 
+import io
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import BinaryIO
 
 import pdfplumber
 
@@ -107,7 +109,16 @@ FUENTES_DE_STOCK = {
     "stock_previo_negativo": ("lo esperado", "el stock antes de la entrada"),
     "stock_real_distinto": ("el stock esperado tras la entrada", "el stock real del sistema"),
 }
-ORIGENES_CON_PREGUNTA = {OrigenPosible.MATERIAL, OrigenPosible.DOCUMENTO}
+# Solo se pregunta al proveedor cuando sus documentos no cuadran con lo pedido. Si el albarán coincide con el pedido
+# y solo difiere nuestra entrada, el primer paso es interno: mirar el material que ya está en el almacén.
+COMPARACIONES_CON_PREGUNTA = {Comparacion.PEDIDO_ALBARAN}
+PRIMER_PASO = {
+    Comparacion.ALBARAN_ENTRADA: "Primer paso: revisa el material físico y la entrada; si el material no coincide con el albarán, consulta al proveedor.",
+    Comparacion.PEDIDO_ENTRADA: "Primer paso: revisa el material físico y la entrada antes de contabilizar.",
+    "ubicacion_equivocada": "Primer paso: comprueba en qué almacén se ha registrado la entrada.",
+    "stock_previo_negativo": "Primer paso: revisa los movimientos anteriores de esta variante antes de dar la entrada.",
+    "stock_real_distinto": "Primer paso: revisa si hubo otro movimiento a la vez o si la entrada fue a otra ubicación.",
+}
 ORIGENES = {
     OrigenPosible.MATERIAL: "el proveedor envió otro material",
     OrigenPosible.DOCUMENTO: "el pedido o el albarán están mal hechos",
@@ -134,7 +145,7 @@ ESQUEMA_REDACCION = {
     "required": ["textos"],
     "additionalProperties": False,
 }
-VERSION_PROMPT_REDACCION = "redaccion-v4"
+VERSION_PROMPT_REDACCION = "redaccion-v5"
 LONGITUD_MAXIMA_TEXTO = 400
 
 
@@ -144,8 +155,35 @@ class Emparejamiento:
     confianza: float
 
 
-def texto_de_pdf(ruta: Path) -> str:
-    with pdfplumber.open(ruta) as pdf:
+MAXIMO_CARACTERES_ALBARAN = 20_000
+
+
+def texto_de_archivo(nombre: str, contenido: bytes) -> str:
+    """Texto de un albarán subido. Error claro si no se puede leer, si está vacío o si es demasiado largo
+    (todo lo que se lee se manda a la IA, que se paga por tamaño)."""
+    nombre = nombre.lower()
+    if nombre.endswith(".txt"):
+        try:
+            texto = contenido.decode("utf-8")
+        except UnicodeDecodeError:
+            texto = contenido.decode("latin-1")
+    elif nombre.endswith(".pdf"):
+        try:
+            texto = texto_de_pdf(io.BytesIO(contenido))
+        except Exception as error:  # pdfplumber lanza errores de varias librerías ante un PDF dañado
+            raise ValueError("No se puede leer el PDF: puede estar dañado o protegido.") from error
+    else:
+        raise ValueError("Solo se admiten albaranes en .txt o .pdf.")
+    if not texto.strip():
+        raise ValueError("El archivo no tiene texto que leer. Si es un PDF escaneado, todavía no se admite.")
+    if len(texto) > MAXIMO_CARACTERES_ALBARAN:
+        raise ValueError(f"El albarán tiene más de {MAXIMO_CARACTERES_ALBARAN} caracteres; no parece un albarán.")
+    return texto
+
+
+def texto_de_pdf(origen: Path | BinaryIO) -> str:
+    """Texto de un PDF con capa de texto, desde un archivo o desde memoria (un PDF subido)."""
+    with pdfplumber.open(origen) as pdf:
         return "\n".join(pagina.extract_text() or "" for pagina in pdf.pages)
 
 
@@ -246,7 +284,7 @@ def _con_descripciones(texto: str, articulos: dict[str, Articulo]) -> str:
 
 def describir_discrepancia(d: Discrepancia, articulos: dict[str, Articulo]) -> str:
     primero, segundo = FUENTES_DE_STOCK.get(str(d.tipo), FUENTES[d.comparacion])
-    puede_preguntar = bool(set(d.origen_posible) & ORIGENES_CON_PREGUNTA)
+    puede_preguntar = d.comparacion in COMPARACIONES_CON_PREGUNTA
     partes = [
         f"tipo: {d.tipo}",
         f"línea: {d.linea or 'todo el documento'}",
@@ -266,10 +304,13 @@ def texto_de_emparejamiento(d: Discrepancia, articulos: dict[str, Articulo]) -> 
 
 
 def frase_de_origenes(d: Discrepancia) -> str:
-    """La escribe el código, no la IA: nombra todos los orígenes posibles sin elegir ninguno."""
+    """La escribe el código, no la IA: nombra todos los orígenes posibles sin elegir ninguno y, si lo hay,
+    el primer paso a dar antes de preguntar fuera."""
     if not d.origen_posible:
         return ""
-    return f" Posibles orígenes: {'; '.join(ORIGENES[o] for o in d.origen_posible)}. Lo decide quien revise."
+    paso = PRIMER_PASO.get(str(d.tipo)) or PRIMER_PASO.get(d.comparacion)
+    origenes = f" Posibles orígenes: {'; '.join(ORIGENES[o] for o in d.origen_posible)}. Lo decide quien revise."
+    return f"{origenes} {paso}" if paso else origenes
 
 
 def cifras_permitidas(texto: str, datos: str) -> bool:
@@ -303,7 +344,7 @@ def redactar(
         if texto is None or not cifras_permitidas(texto["explicacion"] + texto["pregunta_proveedor"], descripciones[numero]):
             continue
         original = discrepancias[indice]
-        pregunta = texto["pregunta_proveedor"] if set(original.origen_posible) & ORIGENES_CON_PREGUNTA else ""
+        pregunta = texto["pregunta_proveedor"] if original.comparacion in COMPARACIONES_CON_PREGUNTA else ""
         redactadas[indice] = original.model_copy(
             update={
                 "explicacion": texto["explicacion"][:LONGITUD_MAXIMA_TEXTO] + frase_de_origenes(original),

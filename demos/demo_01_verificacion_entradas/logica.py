@@ -77,6 +77,7 @@ REGLAS: dict[tuple[Comparacion, Tipo], tuple[Gravedad, tuple[OrigenPosible, ...]
     **{(PE, t): (G, (REGISTRO, MATERIAL)) for t in (*VARIANTES, Tipo.LINEA_SOBRANTE)},
     (PE, Tipo.ENTRADA_SIN_PEDIDO): (G, (REGISTRO,)),
     (PE, Tipo.PEDIDO_NO_ENCONTRADO): (A, (DOCUMENTO, REGISTRO)),
+    (PE, Tipo.PEDIDO_NO_COINCIDE): (A, (DOCUMENTO, REGISTRO)),
     (PE, Tipo.CANTIDAD_MAYOR): (A, (REGISTRO, MATERIAL)),
     (PE, Tipo.CANTIDAD_MENOR): (I, (MATERIAL,)),
     (PE, Tipo.LINEA_FALTANTE): (I, (MATERIAL,)),
@@ -261,9 +262,11 @@ def _albaran_contra_pedido(albaran: Albaran, pedido: PedidoCompra | None, en_alb
 def _entrada_contra_pedido(entrada: Entrada, pedido: PedidoCompra | None, en_entrada: Cantidades, pedidas: Cantidades, por_ref: dict) -> list[Discrepancia]:
     if entrada.pedido_base is None:
         return [_discrepancia(PE, Tipo.ENTRADA_SIN_PEDIDO, "")]
-    if pedido is None or pedido.numero != entrada.pedido_base:
-        # Sin el pedido no se puede comparar: se avisa en vez de callar
+    # Sin el pedido de la entrada no se puede comparar: se avisa en vez de callar
+    if pedido is None:
         return [_discrepancia(PE, Tipo.PEDIDO_NO_ENCONTRADO, entrada.pedido_base)]
+    if pedido.numero != entrada.pedido_base:
+        return [_discrepancia(PE, Tipo.PEDIDO_NO_COINCIDE, entrada.pedido_base, pedido.numero, entrada.pedido_base)]
     return comparar_lineas(PE, pedidas, en_entrada, por_ref)
 
 

@@ -29,6 +29,10 @@ Desktop.ini
 
 # Ajustes locales de Claude Code
 .claude/settings.local.json
+.claude/launch.json
 
 # Registros
 *.log
+
+# Decisiones registradas en la pantalla (datos locales)
+registros/

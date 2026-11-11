@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from comun.adaptadores import csv_adapter, odoo_adapter
-from comun.modelo import Albaran, DatosErp, EstadoEntrada, StockUbicacion
+from comun.modelo import Albaran, DatosErp, Entrada, EstadoEntrada, StockUbicacion
 from demos.demo_01_verificacion_entradas.logica import ResultadoCadena, verificar_cadena
 
 CARPETA_CASOS = Path(__file__).parent / "casos"
@@ -88,29 +88,44 @@ def cargar_datos_odoo(lector: odoo_adapter.Lector | None = None) -> DatosEvaluac
     )
 
 
+def stocks_para(datos: DatosEvaluacion, entrada: Entrada | None) -> tuple[tuple[StockUbicacion, ...], tuple[StockUbicacion, ...] | None]:
+    """Stock de antes y stock real según el momento: una entrada contabilizada se compara con el de antes de
+    contabilizar y con el actual; si no, el stock actual es el de antes y no hay control posterior."""
+    if entrada is not None and entrada.estado == EstadoEntrada.CONTABILIZADA:
+        return datos.stock_antes_por_entrada.get(entrada.numero, datos.stock_inicial), datos.erp.stock
+    return datos.erp.stock, None
+
+
+def verificar_documentos(
+    datos: DatosEvaluacion,
+    numero_pedido: str | None,
+    numero_entrada: str | None,
+    albaran: Albaran | None,
+    emparejados_por_ia: dict[int, tuple[str, float]] | None = None,
+) -> ResultadoCadena:
+    pedido = next((p for p in datos.erp.pedidos if p.numero == numero_pedido), None)
+    entrada = next((e for e in datos.erp.entradas if e.numero == numero_entrada), None)
+    stock_antes, stock_real = stocks_para(datos, entrada)
+    return verificar_cadena(
+        datos.erp.articulos,
+        datos.erp.ubicaciones,
+        pedido,
+        albaran,
+        entrada,
+        stock_antes=stock_antes,
+        stock_real=stock_real,
+        emparejados_por_ia=emparejados_por_ia,
+    )
+
+
 def verificar(
     caso: Caso,
     datos: DatosEvaluacion,
     albaran: Albaran | None = None,
     emparejados_por_ia: dict[int, tuple[str, float]] | None = None,
 ) -> ResultadoCadena:
-    """Una entrada contabilizada se compara con el stock de antes de contabilizar y con el actual.
-
-    `albaran` sustituye al del caso (por ejemplo, el que extrae la IA); sin él se usa el estructurado a mano.
-    """
-    pedido = next((p for p in datos.erp.pedidos if p.numero == caso.pedido), None)
-    entrada = next((e for e in datos.erp.entradas if e.numero == caso.entrada), None)
-    contabilizada = entrada is not None and entrada.estado == EstadoEntrada.CONTABILIZADA
-    return verificar_cadena(
-        datos.erp.articulos,
-        datos.erp.ubicaciones,
-        pedido,
-        albaran or caso.albaran,
-        entrada,
-        stock_antes=datos.stock_antes_por_entrada.get(entrada.numero, datos.stock_inicial) if contabilizada else datos.erp.stock,
-        stock_real=datos.erp.stock if contabilizada else None,
-        emparejados_por_ia=emparejados_por_ia,
-    )
+    """`albaran` sustituye al del caso (por ejemplo, el que extrae la IA); sin él se usa el estructurado a mano."""
+    return verificar_documentos(datos, caso.pedido, caso.entrada, albaran or caso.albaran, emparejados_por_ia)
 
 
 def claves(resultado: ResultadoCadena) -> tuple[Clave, ...]:

@@ -12,6 +12,21 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-11 · Demo 01 · Fase 5 (terminada)
+- **Qué hicimos:** instalar Streamlit; escribir la tabla de la cadena por variante con semáforo, el registro local de decisiones y la pantalla; probarla sin navegador; sacar capturas de los casos 2, 13 y 15; escribir la ficha de la demo, el borrador de propuesta de mejora y el guion del vídeo; revisar Pau los textos con IA en la pantalla.
+- **Resultado:** la demo 01 funciona de principio a fin como prototipo: CSV u Odoo en solo lectura, albaranes de ejemplo o leídos con IA, tabla de la cadena, avisos con explicación y registro de decisiones. Pasan 210 tests sin conexión, 23 de ellos de la pantalla, incluido registrar una decisión.
+- **Decisiones:** D-018 en `DECISIONES.md`, sobre cuándo se pregunta al proveedor.
+- **Errores y cómo se resolvieron:**
+  - En una captura de Pau, filas sin comparar salían en verde y un pedido que no casaba con la entrada se avisaba como «no encontrado». Ahora lo no comparado sale en gris, la pantalla propone el pedido de la entrada y avisa si se elige otro.
+  - El servidor de la pantalla seguía usando código antiguo tras un cambio: hay que reiniciarlo después de cambiar el código.
+  - Las capturas sin ventana salían vacías al reutilizar el perfil del navegador: se usa uno nuevo para cada captura.
+  - Al revisar los casos 11 y 13 con IA, las preguntas al proveedor no servían: ahora solo se pregunta cuando sus documentos no cuadran con lo pedido (D-018).
+  - La revisión de código encontró que lo pedido a la IA se guardaba con claves demasiado simples: otro albarán con el mismo número, o cambiar de CSV a Odoo, podía reutilizar una redacción o un emparejamiento ajenos. Ahora la clave es una huella del contenido. También: un fallo de la IA ya no se repaga en cada clic, no se redacta sin albarán, los archivos subidos tienen errores claros y un límite de tamaño, y una línea estropeada del registro ya no rompe la pantalla. Cada arreglo, con su test.
+- **Qué he aprendido:** el verde tiene que significar «comprobado y correcto»; lo que no se ha comparado debe verse distinto.
+- **Pendiente:** grabar el vídeo con `docs/guion_video.md`; dar, si se quiere, las cifras orientativas de la propuesta (ahora `[MÉTRICA?]`); decidir antes de publicar en GitHub si `CLAUDE.md` y el correo de los commits pueden ser públicos.
+- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Siguiente paso:** cierre de la demo 01: vídeo y publicación del portfolio.
+
 ## 2026-11-11 · Demo 01 · Fase 4 (terminada)
 - **Qué hicimos:** comprobar que la clave de lectura llega a los 15 modelos necesarios; probar Pau si cambiar una cantidad en pantalla marca la línea como recogida; escribir el adaptador de Odoo de solo lectura; reconstruir el stock de antes con el historial de movimientos; restaurar la copia limpia, recargar y pasar el test de equivalencia.
 - **Resultado:** leer de Odoo da lo mismo que leer los CSV, y los 16 casos dan el mismo resultado; pasan los 22 tests de equivalencia contra Odoo y 170 tests sin conexión. Desde hoy se puede decir «probado con Odoo 20 Community» para la lectura de datos y las reglas.

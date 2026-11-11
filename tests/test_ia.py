@@ -203,3 +203,37 @@ def test_sin_lineas_que_emparejar_no_se_llama_a_la_ia():
     llm = LLMFalso()
     assert ia.emparejar_lineas([], ARTICULOS, llm) == ({}, None)
     assert llm.peticiones == []
+
+
+def test_si_solo_difiere_nuestra_entrada_no_se_pregunta_al_proveedor_y_se_propone_revisar_el_material():
+    from comun.modelo import Comparacion, Discrepancia, Gravedad, OrigenPosible
+
+    tecleo = Discrepancia(
+        comparacion=Comparacion.ALBARAN_ENTRADA,
+        tipo="cantidad_mayor",
+        linea="BOT-42-NEG",
+        esperado="BOT-42-NEG × 10",
+        recibido="BOT-42-NEG × 100",
+        gravedad=Gravedad.GRAVE,
+        origen_posible=(OrigenPosible.REGISTRO, OrigenPosible.MATERIAL),
+    )
+    llm = LLMFalso({"textos": [{"numero": 1, "explicacion": "El albarán dice 10 y la entrada 100.", "pregunta_proveedor": "¿Cuántas mandaron?"}]})
+    (redactada,), _ = ia.redactar((tecleo,), llm)
+    assert redactada.pregunta_proveedor == ""
+    assert "se puede preguntar al proveedor: no" in llm.peticiones[0][1]
+    assert redactada.explicacion.endswith("si el material no coincide con el albarán, consulta al proveedor.")
+
+
+def test_texto_de_un_archivo_subido():
+    import pytest
+
+    assert ia.texto_de_archivo("ALBARAN.TXT", "Albarán con tildes".encode("utf-8")) == "Albarán con tildes"
+    assert ia.texto_de_archivo("albaran.txt", "Albarán".encode("latin-1")) == "Albarán"
+    for nombre, contenido, motivo in (
+        ("albaran.txt", b"   ", "no tiene texto"),
+        ("albaran.txt", b"x" * (ia.MAXIMO_CARACTERES_ALBARAN + 1), "más de"),
+        ("albaran.pdf", b"esto no es un pdf", "No se puede leer el PDF"),
+        ("albaran.docx", b"algo", "Solo se admiten"),
+    ):
+        with pytest.raises(ValueError, match=motivo):
+            ia.texto_de_archivo(nombre, contenido)

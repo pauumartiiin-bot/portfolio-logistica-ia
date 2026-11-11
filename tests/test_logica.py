@@ -212,3 +212,9 @@ def test_entrada_con_una_linea_ajena_al_pedido():
 def test_entrada_parcial_es_solo_informativa():
     resultado = _verificar(entrada=_entrada(("T-38-N", 4, "C/Stock")))
     assert {d.gravedad for d in resultado.discrepancias} == {Gravedad.INFORMATIVA}
+
+
+def test_entrada_de_otro_pedido_avisa_de_que_no_coincide():
+    otro = PedidoCompra(numero="PC-9", proveedor="X", almacen="Central", lineas=(LineaPedido(ref_interna="T-38-N", cantidad=10),))
+    resultado = _verificar(entrada=_entrada(("T-38-N", 10, "C/Stock")), pedido=otro)
+    assert _claves(resultado) == {(Comparacion.PEDIDO_ENTRADA, "pedido_no_coincide", "PC-1", Gravedad.AVISO)}
