@@ -24,7 +24,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
   - La revisión de código encontró que lo pedido a la IA se guardaba con claves demasiado simples: otro albarán con el mismo número, o cambiar de CSV a Odoo, podía reutilizar una redacción o un emparejamiento ajenos. Ahora la clave es una huella del contenido. También: un fallo de la IA ya no se repaga en cada clic, no se redacta sin albarán, los archivos subidos tienen errores claros y un límite de tamaño, y una línea estropeada del registro ya no rompe la pantalla. Cada arreglo, con su test.
 - **Qué he aprendido:** el verde tiene que significar «comprobado y correcto»; lo que no se ha comparado debe verse distinto.
 - **Pendiente:** grabar el vídeo con `docs/guion_video.md`; dar, si se quiere, las cifras orientativas de la propuesta (ahora `[MÉTRICA?]`); decidir antes de publicar en GitHub si `CLAUDE.md` y el correo de los commits pueden ser públicos.
-- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Tiempo invertido:** 32 min, de 19:05 a 19:37, confirmado por Pau. Mismo criterio: horas tomadas de la conversación.
 - **Siguiente paso:** cierre de la demo 01: vídeo y publicación del portfolio.
 
 ## 2026-11-11 · Demo 01 · Fase 4 (terminada)
