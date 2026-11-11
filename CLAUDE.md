@@ -167,4 +167,5 @@ Hitos orientativos (revisados el 3 nov por la ampliación): fases 0–3 hacia el
 - Demo 01 · Fase 1: terminada el 4 nov (generador, CSV y verificación contra Odoo; recepción a mano hecha, así que `PC-DEMO-008` ya no coincide con los CSV).
 - Demo 01 · Fase 2: terminada el 10 nov (reglas de la cadena con CSV; 16 casos sin discrepancias perdidas ni falsos avisos; gravedades validadas por Pau en `docs/DECISIONES.md`, D-010).
 - Demo 01 · Fase 3: terminada el 10 nov (extracción, emparejamiento y redacción con IA y reglas de control; Claude Haiku 5.5 por defecto y Groq como alternativa, decisión D-014).
-- Siguiente: Demo 01 · Fase 4 · Adaptador de Odoo, por empezar. Pendiente de Pau: revisar los textos de la redacción.
+- Demo 01 · Fase 4: terminada el 11 nov (adaptador de Odoo de solo lectura; mismo resultado desde Odoo que desde CSV en los 16 casos; D-015 a D-017).
+- Siguiente: Demo 01 · Fase 5 · Interfaz y portfolio, por empezar. Pendiente de Pau: revisar los textos de la redacción. Las API keys de Odoo caducan el 3 dic.

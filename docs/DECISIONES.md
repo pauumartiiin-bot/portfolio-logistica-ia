@@ -141,3 +141,33 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Por qué:** con la misma seguridad (ninguna discrepancia perdida ni dato inventado), en los reservados dio menos falsos avisos, fue más rápido y salió más barato. Además, lee imágenes y PDF escaneados, lo que servirá si se lee la foto de la etiqueta.
 - **Límites:** la diferencia sale de un solo caso reservado, así que la muestra no basta para generalizar. Haiku no admite temperatura 0, así que sus respuestas son menos repetibles. El asistente que hizo la comparación es un modelo de Anthropic; por eso se ciñó a lo medido y la decisión la tomó Pau.
 - **Coste de la comparación:** unos 0,04 $ con Haiku y 0,08 $ con Groq.
+
+## D-015 · Qué recepción de Odoo cuenta como «entrada» · 2026-11-11
+- **Contexto:** en Odoo hay recepciones sin validar que nadie ha tocado, como el resto de una entrega parcial o la recepción que Odoo crea al confirmar un pedido. La idea era distinguirlas con `picked`, que marca una línea como recogida.
+- **Comprobación:** Pau cambió en pantalla una cantidad de 2 a 1 sin validar, y la línea siguió con `picked = False`. Odoo no distingue una recepción contada de una que solo trae la cantidad copiada del pedido.
+- **Opciones:** usar `picked`, que no sirve por lo anterior; usar «cantidad distinta de la demanda», que no detectaría una entrada bien contada que coincide con lo pedido; o tratar todas como entradas y que la persona elija cuál revisar.
+- **Elección:** toda recepción sin validar o validada es una entrada; la persona elige en la pantalla cuál revisar (Fase 5).
+- **Por qué:** es lo único fiable con lo que guarda Odoo. Además confirma el valor de la demo: el riesgo de «copiar del pedido» no lo detecta el propio ERP.
+
+## D-016 · El stock de antes de una entrada ya contabilizada · 2026-11-11
+- **Contexto:** el control posterior compara el stock de antes más la entrada con el stock real. En Odoo, una vez validada la entrada, el stock de antes ya no se ve.
+- **Opciones:** reconstruirlo con el historial de movimientos, o guardar una foto del stock al revisar la entrada.
+- **Elección:** reconstruirlo con las líneas de movimiento hechas antes de la fecha de validación. Cada línea suma en su destino y resta en su origen, contando solo ubicaciones internas.
+- **Por qué:** no necesita guardar nada y es lo que haría un informe de auditoría de stock en SAP Business One. Comprobado: coincide con el stock inicial del CSV en las dos entradas contabilizadas.
+- **Límite:** si otro movimiento ocurre en el mismo segundo que la validación, quedaría fuera; con los datos de prácticas no pasa.
+
+## D-017 · Adaptador de Odoo: solo lectura y equivalencia · 2026-11-11
+- **Elección:**
+  - El adaptador tiene su propio lector, que solo deja pasar métodos de lectura (`search_read`, `read`, `search_count`, `fields_get`, `has_access`). Cualquier otro se rechaza antes de llegar a Odoo, además de usar la clave del usuario de lectura.
+  - La clave de modelo de un artículo es la plantilla de Odoo; en el CSV, el prefijo. El test de equivalencia comprueba que los grupos de variantes son los mismos, no que la clave coincida.
+- **Resultado:** con los datos recién cargados, Odoo y los CSV coinciden en proveedores, artículos, ubicaciones, pedidos, entradas, stock actual y stock de antes. Los 16 casos dan el mismo resultado. Odoo tiene además las 2 recepciones pendientes que el CSV no recoge, y el test exige que sean exactamente esas.
+- **Preparado para un Odoo real** tras la revisión de código. Ninguno de estos casos aparecía con los datos de prácticas:
+  - Lee también lo archivado, como artículos o ubicaciones que ya no se usan pero siguen en pedidos o en el historial. Solo lista como ubicación lo que está activo.
+  - Ignora las líneas de sección y de nota de los pedidos.
+  - Toma la referencia de proveedor de la variante o, si no tiene, de la plantilla, eligiendo por secuencia.
+  - Si una recepción tiene líneas de varios pedidos, el pedido base es al que pertenecen más.
+  - Para el stock de antes, excluye la propia recepción en lugar de depender de la hora exacta, y lee el historial una sola vez.
+  - El test de equivalencia solo se salta si Odoo está apagado o sin configurar; una clave caducada es un fallo.
+- **Límites:**
+  - Las cantidades de las entradas se leen en la unidad del documento, y el stock en la del producto. Con todo en unidades, como aquí, coinciden; con compras por cajas habría que convertirlas.
+  - Varias compañías no se han probado.

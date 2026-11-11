@@ -4,15 +4,17 @@ Cada discrepancia se compara por (comparación, tipo, línea, gravedad). Lo más
 
 Uso, desde la raíz del repositorio:
     .venv\\Scripts\\python -m demos.demo_01_verificacion_entradas.evaluacion
+    .venv\\Scripts\\python -m demos.demo_01_verificacion_entradas.evaluacion --fuente odoo
 """
 
+import argparse
 import json
 import sys
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
-from comun.adaptadores import csv_adapter
+from comun.adaptadores import csv_adapter, odoo_adapter
 from comun.modelo import Albaran, DatosErp, EstadoEntrada, StockUbicacion
 from demos.demo_01_verificacion_entradas.logica import ResultadoCadena, verificar_cadena
 
@@ -39,6 +41,8 @@ class Caso:
 class DatosEvaluacion:
     erp: DatosErp
     stock_inicial: tuple[StockUbicacion, ...]
+    stock_antes_por_entrada: dict[str, tuple[StockUbicacion, ...]] = field(default_factory=dict)
+    """Stock justo antes de validar cada entrada contabilizada; si falta, se usa `stock_inicial`."""
 
 
 @dataclass(frozen=True)
@@ -74,6 +78,16 @@ def cargar_datos(carpeta: Path = CARPETA_CSV) -> DatosEvaluacion:
     return DatosEvaluacion(erp=csv_adapter.leer(carpeta), stock_inicial=csv_adapter.leer_stock(carpeta / "stock_inicial.csv"))
 
 
+def cargar_datos_odoo(lector: odoo_adapter.Lector | None = None) -> DatosEvaluacion:
+    """Los mismos datos, leídos de Odoo: el stock de antes sale del historial de movimientos."""
+    lector = lector or odoo_adapter.LectorOdoo.desde_env()
+    return DatosEvaluacion(
+        erp=odoo_adapter.leer(lector),
+        stock_inicial=(),
+        stock_antes_por_entrada=odoo_adapter.leer_stock_antes_de_entradas(lector),
+    )
+
+
 def verificar(
     caso: Caso,
     datos: DatosEvaluacion,
@@ -93,7 +107,7 @@ def verificar(
         pedido,
         albaran or caso.albaran,
         entrada,
-        stock_antes=datos.stock_inicial if contabilizada else datos.erp.stock,
+        stock_antes=datos.stock_antes_por_entrada.get(entrada.numero, datos.stock_inicial) if contabilizada else datos.erp.stock,
         stock_real=datos.erp.stock if contabilizada else None,
         emparejados_por_ia=emparejados_por_ia,
     )
@@ -125,7 +139,9 @@ def evaluar(caso: Caso, datos: DatosEvaluacion) -> ResultadoCaso:
 
 
 def main() -> int:
-    datos = cargar_datos()
+    argumentos = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    argumentos.add_argument("--fuente", choices=("csv", "odoo"), default="csv")
+    datos = cargar_datos_odoo() if argumentos.parse_args().fuente == "odoo" else cargar_datos()
     resultados = [evaluar(caso, datos) for caso in cargar_casos()]
     for r in resultados:
         estado = "OK   " if not (r.perdidas or r.falsos_avisos) else "FALLO"

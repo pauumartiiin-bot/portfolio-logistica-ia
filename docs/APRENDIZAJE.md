@@ -13,7 +13,7 @@ Punto de partida copiado de `CLAUDE.md`. Cada equivalencia se marca como verific
 | Factura de proveedor | Factura de proveedores (OPCH) | `account.move` (tipo `in_invoice`) | Pendiente: no se ha facturado |
 | Almacén / ubicación | Almacén (OWHS) | `stock.warehouse` / `stock.location` | Lado Odoo comprobado con datos cargados |
 | Stock por almacén | Datos de almacén del artículo (OITW) | `stock.quant` | Lado Odoo comprobado con datos cargados |
-| Entrada sin confirmar | Documento en borrador (ODRF) | Recepción sin validar (`stock.picking` en estado «Listo») | Parcial: no mueve stock, pero no es un borrador exacto, porque Odoo rellena la cantidad con la demanda |
+| Entrada sin confirmar | Documento en borrador (ODRF) | Recepción sin validar (`stock.picking` en estado «Listo») | Parcial: no mueve stock, pero no es un borrador exacto. Odoo rellena la cantidad con la demanda y no distingue si alguien la ha contado (comprobado el 11 nov) |
 
 «Lado Odoo comprobado» significa que el dato se guarda y se lee ahí; falta que Pau confirme la equivalencia con su uso de SAP Business One.
 
@@ -100,6 +100,15 @@ Un falso aviso hace perder un minuto; una discrepancia perdida deja entrar mater
 
 ### Tokens y coste
 Los proveedores cobran por tokens, trozos de texto de entrada y de salida. Los modelos que razonan antes de responder cobran ese razonamiento como salida. Aquí, un albarán con tres llamadas cuesta menos de una milésima de dólar.
+
+### Línea «recogida» (`picked`) en Odoo
+Marca de cada línea de una recepción. Al validar se marcan todas, pero cambiar una cantidad en pantalla no la marca. Por eso Odoo no sabe si una recepción sin validar se ha contado o solo trae lo copiado del pedido.
+
+### Historial de movimientos
+Las líneas de movimiento hechas (`stock.move.line`) permiten reconstruir el stock en cualquier fecha: cada una suma en su destino y resta en su origen. Equivalencia en SAP Business One: informe de auditoría de stock.
+
+### Test de equivalencia
+Comprueba que dos fuentes (aquí, Odoo y los CSV) dan lo mismo a la lógica. Si pasa, las reglas probadas con CSV valen para Odoo sin repetir las pruebas.
 
 ### Comprobar que un test sirve
 Un test que nunca falla no protege. Se comprueba estropeando el código a propósito, por ejemplo cambiando una gravedad, y viendo si algún test falla. Aquí falló siempre al menos un caso.

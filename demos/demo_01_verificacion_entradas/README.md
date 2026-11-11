@@ -1,6 +1,6 @@
 # Demo 01 · Verificación de entradas contra el pedido
 
-> **Estado:** reglas de la cadena e IA hechas y evaluadas con CSV y albaranes ficticios. Faltan la lectura desde Odoo y la interfaz.
+> **Estado:** reglas de la cadena, IA y lectura desde Odoo 20 Community (solo lectura) hechas y evaluadas con datos ficticios. Falta la interfaz.
 
 ## Caso real (anonimizado)
 
@@ -41,8 +41,9 @@ Los albaranes son ficticios y generados por nosotros, con capa de texto. Todaví
 Desde la raíz del repositorio, con el entorno virtual instalado:
 
 ```powershell
-# Solo reglas, sin IA ni coste
+# Solo reglas, sin IA ni coste, leyendo de los CSV o de Odoo
 .venv\Scripts\python -m demos.demo_01_verificacion_entradas.evaluacion
+.venv\Scripts\python -m demos.demo_01_verificacion_entradas.evaluacion --fuente odoo
 # Con IA (necesita ANTHROPIC_API_KEY en .env; con --proveedor groq, GROQ_API_KEY)
 .venv\Scripts\python -m demos.demo_01_verificacion_entradas.evaluacion_ia
 .venv\Scripts\python -m demos.demo_01_verificacion_entradas.evaluacion_ia --reservados --repeticiones 3

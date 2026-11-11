@@ -12,6 +12,20 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-11 · Demo 01 · Fase 4 (terminada)
+- **Qué hicimos:** comprobar que la clave de lectura llega a los 15 modelos necesarios; probar Pau si cambiar una cantidad en pantalla marca la línea como recogida; escribir el adaptador de Odoo de solo lectura; reconstruir el stock de antes con el historial de movimientos; restaurar la copia limpia, recargar y pasar el test de equivalencia.
+- **Resultado:** leer de Odoo da lo mismo que leer los CSV, y los 16 casos dan el mismo resultado; pasan los 22 tests de equivalencia contra Odoo y 170 tests sin conexión. Desde hoy se puede decir «probado con Odoo 20 Community» para la lectura de datos y las reglas.
+- **Decisiones:** D-015 a D-017 en `DECISIONES.md`.
+- **Errores y cómo se resolvieron:**
+  - Docker y Odoo estaban apagados: se arrancaron.
+  - El criterio previsto para distinguir entradas (`picked`) no sirve, porque Odoo no lo marca al editar una cantidad: se cambió a «toda recepción es entrada; la persona elige» (D-015).
+  - El test de equivalencia fallaba al ordenar objetos que Python no sabe comparar: se comparan por su JSON.
+  - La revisión de código no encontró forma de escribir en Odoo ni fugas de la clave, pero sí fallos que solo aparecerían en un Odoo real: lo archivado, las líneas de sección, la referencia de proveedor en la plantilla, recepciones de varios pedidos y la hora exacta en el stock de antes. Corregidos, cada uno con su test (ver D-017). Al leer lo archivado aparecieron ubicaciones archivadas de Odoo en la lista; ahora solo se listan las activas.
+- **Qué he aprendido:** Odoo no distingue una recepción contada de una copiada del pedido; es el mismo riesgo que en SAP Business One, y la razón de ser de la demo.
+- **A tener en cuenta:** la restauración borró la recepción a mano de `PC-DEMO-008`; Odoo vuelve a coincidir con los CSV. Las API keys de Odoo caducan el 2026-12-03.
+- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Siguiente paso:** plan de la Fase 5 (interfaz Streamlit y material de portfolio), pendiente de confirmar. Pendiente de Pau: revisar los textos de la redacción.
+
 ## 2026-11-10 · Demo 01 · Fase 3 (terminada)
 - **Qué hicimos:** escribir el cliente de LLM intercambiable (Groq y Anthropic); crear 19 albaranes ficticios en texto y PDF, 4 de ellos reservados; programar la extracción, el emparejamiento y la redacción con IA, cada uno rodeado de reglas; evaluar con Groq y con Claude Haiku 5.5; elegir Haiku 5.5 por defecto.
 - **Resultado:** con los dos proveedores, 0 discrepancias perdidas y 0 datos inventados en 84 albaranes cada uno. En los reservados, Haiku dio 0 falsos avisos y Groq 3. Pasan 155 tests. Coste total de las evaluaciones: unos 0,12 $.
