@@ -23,7 +23,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
   - La revisión de código no encontró forma de escribir en Odoo ni fugas de la clave, pero sí fallos que solo aparecerían en un Odoo real: lo archivado, las líneas de sección, la referencia de proveedor en la plantilla, recepciones de varios pedidos y la hora exacta en el stock de antes. Corregidos, cada uno con su test (ver D-017). Al leer lo archivado aparecieron ubicaciones archivadas de Odoo en la lista; ahora solo se listan las activas.
 - **Qué he aprendido:** Odoo no distingue una recepción contada de una copiada del pedido; es el mismo riesgo que en SAP Business One, y la razón de ser de la demo.
 - **A tener en cuenta:** la restauración borró la recepción a mano de `PC-DEMO-008`; Odoo vuelve a coincidir con los CSV. Las API keys de Odoo caducan el 2026-12-03.
-- **Tiempo invertido:** pendiente de que lo indique Pau.
+- **Tiempo invertido:** 33 min, de 18:28 a 19:01, confirmado por Pau. Mismo criterio: horas tomadas de la conversación.
 - **Siguiente paso:** plan de la Fase 5 (interfaz Streamlit y material de portfolio), pendiente de confirmar. Pendiente de Pau: revisar los textos de la redacción.
 
 ## 2026-11-10 · Demo 01 · Fase 3 (terminada)
