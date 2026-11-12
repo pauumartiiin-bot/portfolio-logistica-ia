@@ -51,6 +51,7 @@ portfolio-logistica-ia/
       casos/                 # albaranes de prueba + resultado esperado
       evaluacion.py
       README.md              # ficha de portfolio de la demo
+    demo_02_codificacion_pda/  # estructura por definir en su Fase 0
   docs/
     BITACORA.md
     DECISIONES.md
@@ -162,6 +163,69 @@ Métricas: discrepancias detectadas frente a esperadas (lo más importante es no
 
 Hitos orientativos (revisados el 3 nov por la ampliación): fases 0–3 hacia el 19 de noviembre de 2026; fases 4–5 hasta el 26 de noviembre.
 
+## Demo 02 · Codificación de material nuevo desde la PDA
+
+Vive en `demos/demo_02_codificacion_pda/`, sobre el mismo modelo común. La demo 01 está cerrada: sus tests tienen que seguir pasando en todo momento.
+
+### Caso real (anonimizado)
+Llega material nuevo con el EAN impreso en la etiqueta, pero sin codificar en el ERP y normalmente sin pedido de compra. Al pistolearlo con la PDA (que usa el propio ERP), el ERP no lo reconoce y no se puede dar entrada: se aparta, se avisa a la persona de compras para que lo codifique y se espera. Una vez codificado se puede entrar en stock aunque no tenga precio: queda guardado, pero no sale a la venta en tienda ni en web.
+
+**Objetivo:** que el almacén, desde la PDA, genere una **solicitud de codificación completa** al pistolear un EAN desconocido, y que compras la **valide desde una bandeja** sin bajar al almacén. Ni el almacén ni la herramienta crean datos maestros por su cuenta.
+
+### Circuito en cuatro estados
+| Estado | Quién actúa |
+|---|---|
+| 1. Solicitud de codificación (EAN pistoleado, foto de la etiqueta, cantidad y ubicación) | Almacén |
+| 2. Codificado (validado o rechazado, con motivo) | Compras |
+| 3. En stock, pero no a la venta | Almacén |
+| 4. Con precio, a la venta | Oficina (fuera del alcance; solo se muestra el estado) |
+
+Dos situaciones:
+- **A. El artículo existe en el ERP sin código de barras:** solo hay que asociar el EAN. Riesgo bajo.
+- **B. El artículo no existe:** hay que crear la ficha (datos maestros). Riesgo alto: la herramienta solo prepara un **borrador** para que compras lo complete y lo dé de alta.
+
+### Supuestos pendientes de confirmar con compras
+Apuntados como supuestos en `DECISIONES.md`. Si algo depende mucho de ellos, se avisa.
+1. La mayoría de casos son de tipo A.
+2. La etiqueta trae siempre el EAN impreso, más la referencia del proveedor, la descripción, la talla y el color.
+3. El precio no hace falta para entrar el stock; solo para vender.
+
+Sin respuesta todavía: cuántos artículos llegan sin codificar, cuánto tarda la codificación, si suelen existir sin código o hay que crearlos, y qué datos necesita compras.
+
+### Regla, IA y persona
+| Pieza | Qué hace |
+|---|---|
+| Regla (código) | Buscar el EAN en el ERP; validar el dígito de control; detectar un EAN ya asignado a otro artículo (duplicado); llevar el estado de cada solicitud; registrar quién hizo qué y cuándo |
+| IA | Leer la foto de la etiqueta (referencia del proveedor, descripción, talla, color, EAN) y proponer el artículo candidato (caso A) o un borrador de ficha (caso B), con nivel de confianza. Reutiliza el emparejamiento y las reglas de control de la demo 01: nada que no aparezca en la etiqueta, y el EAN leído tiene que coincidir con el pistoleado |
+| Persona | El almacén confirma la solicitud; compras valida, corrige o rechaza. Segregación de funciones: quien crea los datos maestros no mueve el stock |
+
+### Escritura en el ERP: dos niveles (propuesta, pendiente de decidir)
+Si se acepta, se apunta como decisión y la regla 3 se actualiza con esta excepción. Hasta entonces, la regla 3 sigue como está.
+- **Nivel 1 (por defecto), sin tocar el ERP:** las solicitudes se guardan fuera del ERP y, al validarlas, se genera un CSV para importar: uno en el formato de importación de Odoo y otro tipo plantilla del Data Transfer Workbench de SAP Business One (verificar el formato real antes de darlo por bueno).
+- **Nivel 2 (opcional, para enseñar la integración):** al pulsar «Validar», un usuario de Odoo con permisos mínimos escribe **solo** el código de barras del artículo. Nunca crea artículos ni toca precios ni stock. La pantalla del almacén no escribe nunca.
+
+### Casos de evaluación (mínimo)
+1. Tipo A con candidato claro.
+2. Tipo A con dos candidatos parecidos (talla o color).
+3. Tipo B.
+4. EAN duplicado (ya asignado a otro artículo).
+5. Dígito de control mal.
+6. EAN de la foto distinto del pistoleado.
+7. Etiqueta con un dato ilegible: debe salir «dudoso».
+8. Foto que no es una etiqueta.
+9. Solicitud rechazada por compras.
+10. Artículo validado que queda en stock y no a la venta.
+
+Con casos reservados que no se usen para ajustar, igual que en la demo 01.
+
+### Fases (una cada vez, con parada para probar)
+- **Fase 0 · Diseño y entorno.** Comprobar qué trae Odoo 20 Community de serie (código de barras del artículo y si exige que sea único, app de códigos de barras, cómo se marca un artículo como no vendible); qué modelo lee imágenes con buena relación de calidad y coste (Claude Haiku 5.5 por defecto; Groq solo si tiene un modelo de visión disponible); el stack de la pantalla de la PDA (la pistola funciona como un teclado: Streamlit o FastAPI con HTML sencillo); la renovación de las API keys de Odoo y si el nivel 2 necesita un usuario nuevo. Estructura de la carpeta y ampliaciones del modelo común (por ejemplo `SolicitudCodificacion`, `EtiquetaLeida`, `BorradorArticulo` y el estado).
+- **Fase 1 · Datos ficticios.** En Odoo y en CSV: artículos de tipo A sin código de barras, material de tipo B sin ficha, un EAN ya asignado a otro artículo, un EAN con el dígito de control mal. Fotos de etiquetas ficticias generadas por código (con EAN válidos), algunas torcidas, con poca luz o con un dato ilegible.
+- **Fase 2 · Reglas y estados, sin IA.** Búsqueda, validaciones, duplicados, máquina de estados, registro. Con tests.
+- **Fase 3 · IA.** Lectura de la etiqueta y propuesta de candidato o borrador. Evaluación con casos y con casos reservados.
+- **Fase 4 · Pantallas.** PDA (campo con foco para la pistola, foto, cantidad, ubicación) y bandeja de compras (validar, corregir, rechazar), más la salida del nivel 1 y, si se decide, el nivel 2.
+- **Fase 5 · Portfolio.** Ficha de la demo, capturas desde el móvil, guion del vídeo, borrador de propuesta de una página (problema, quién lo sufre, horas al mes, solución de primer nivel, qué necesita, riesgos) y logros.
+
 ## Estado actual
 - Demo 01 · Fase 0: terminada el 3 nov (Odoo 20 Community en local, JSON-2 comprobado). Alcance ampliado el 3 nov a verificación en cadena (pedido, albarán, entrada y stock).
 - Demo 01 · Fase 1: terminada el 4 nov (generador, CSV y verificación contra Odoo; recepción a mano hecha, así que `PC-DEMO-008` ya no coincide con los CSV).
@@ -169,4 +233,6 @@ Hitos orientativos (revisados el 3 nov por la ampliación): fases 0–3 hacia el
 - Demo 01 · Fase 3: terminada el 10 nov (extracción, emparejamiento y redacción con IA y reglas de control; Claude Haiku 5.5 por defecto y Groq como alternativa, decisión D-014).
 - Demo 01 · Fase 4: terminada el 11 nov (adaptador de Odoo de solo lectura; mismo resultado desde Odoo que desde CSV en los 16 casos; D-015 a D-017).
 - Demo 01 · Fase 5: terminada el 11 nov (pantalla Streamlit, ficha de la demo, capturas, borrador de propuesta y guion del vídeo; D-018).
-- Siguiente: grabar el vídeo y decidir qué se publica en GitHub (`CLAUDE.md`, correo de los commits). Las API keys de Odoo caducan el 3 dic.
+- Demo 01 · Pendiente: grabar el vídeo y decidir qué se publica en GitHub (`CLAUDE.md`, correo de los commits).
+- Demo 02 · Fase 0: empezada el 12 nov (diseño y comprobaciones; sin código todavía). Pendiente: respuestas de compras a los supuestos y decidir los dos niveles de escritura en el ERP (regla 3).
+- Las API keys de Odoo caducan el 3 dic.
