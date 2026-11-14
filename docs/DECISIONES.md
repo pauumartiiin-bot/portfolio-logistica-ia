@@ -177,3 +177,63 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Opciones:** preguntar siempre que el material pueda ser el origen; o preguntar solo cuando los documentos del proveedor no cuadran con lo pedido, y en el resto proponer antes un paso interno.
 - **Elección:** solo se pregunta al proveedor en pedido ↔ albarán. En albarán ↔ entrada, pedido ↔ entrada y entrada ↔ stock, las reglas añaden un primer paso concreto: revisar el material y la entrada, el almacén o los movimientos anteriores.
 - **Por qué:** es como se trabaja en almacén: el material ya está aquí y se comprueba antes de molestar fuera. Responde a la duda que Pau dejó abierta en la Fase 3. La propuso Claude tras la revisión de Pau, y se puede ajustar.
+
+## D-019 · Demo de la PDA: supuestos pendientes de confirmar con compras · 2026-11-12
+- **Estado: superada por D-022 (14 nov).** La demo de la PDA se canceló; estos supuestos ya no aplican. Se conserva como historial.
+- **Contexto:** la demo 02 (codificación de material nuevo desde la PDA) empieza sin las respuestas de la persona de compras. Son **supuestos**, no decisiones.
+- **Supuestos:**
+  1. La mayoría de casos son de tipo A: el artículo existe en el ERP sin código de barras.
+  2. La etiqueta trae siempre el EAN impreso, más la referencia del proveedor, la descripción, la talla y el color.
+  3. El precio no hace falta para entrar el stock; solo para vender.
+- **Qué depende de cada uno:**
+  - Del 1, el valor del nivel 2 (escribir solo el código de barras) y el reparto del esfuerzo: si la mayoría fueran de tipo B, lo importante sería el borrador de ficha y el CSV de alta, no asociar el EAN.
+  - Del 2, el emparejamiento: sin pedido de compra, la etiqueta es la única pista para proponer el artículo. Si solo trae EAN y referencia, el candidato sale de la referencia del proveedor y poco más.
+  - Del 3, el estado 3 («en stock, no a la venta»). Si compras exigiera el precio para codificar, el circuito tendría un paso más.
+- **Sin respuesta todavía:** cuántos artículos llegan sin codificar, cuánto tarda la codificación y qué datos necesita compras. Sin esas cifras, las «horas al mes» de la propuesta quedan como `[MÉTRICA?]`.
+
+## D-020 · Demo de la PDA: qué trae Odoo 20 Community para codificar · 2026-11-12
+- **Estado:** la demo de la PDA se canceló (D-022). Se conserva como referencia; lo de las API keys sigue vigente.
+- **Contexto:** no se construye lo que el ERP ya hace. Comprobado en la instalación local (código del módulo `product` y base de datos de prácticas), sin escribir nada.
+- **Lo que ya trae:**
+  - Campo «Código de barras» en la variante (`product.product.barcode`), texto libre.
+  - **Unicidad:** no es una restricción de la base de datos, sino una comprobación en código (`_check_barcode_uniqueness`) que salta al crear o modificar. Rechaza un código repetido en otra variante, en una plantilla con varias variantes o en un embalaje, dentro de la misma compañía.
+  - **No vendible:** casilla «Ventas» de la ficha (`product.template.sale_ok`). Los 8 modelos ficticios ya están con `sale_ok = False`, porque el generador los crea así.
+  - El precio de venta (`list_price`) nunca está vacío: Odoo pone 1,0 por defecto. «Sin precio» no existe como tal; lo que marca que no se vende es `sale_ok`.
+- **Lo que no trae:**
+  - App de códigos de barras para PDA: `stock_barcode` figura como no instalable (es de Enterprise). Solo está `barcodes`, la base de nomenclaturas.
+  - Circuito de solicitud y validación de un código desconocido: no existe.
+  - Permiso «solo modificar» sobre artículos: el único grupo de serie que escribe en `product.product` es «Productos: Crear», que también crea y borra. Odoo 20 guarda los permisos en `ir.access` (operaciones `r`, `crud`…); falta probar si un grupo propio con solo lectura y modificación funciona.
+- **Sin comprobar:** si Odoo valida el dígito de control del EAN al guardarlo. En el modelo de producto no se ve esa validación.
+- **Estado de los datos:** las 32 variantes tienen código de barras. La Fase 1 tendrá que crear artículos sin código (tipo A).
+- **API keys:** las dos caducan el 3 de diciembre de 2026 a las 00:00. Un usuario normal puede crear claves de hasta 90 días (`api_key_duration` del grupo de usuarios). No se prorrogan: se crea otra y se sustituye en `.env`. Con la clave caducada, el test de equivalencia falla (D-017).
+
+## D-021 · Demo de la PDA: modelo para leer la foto de la etiqueta · 2026-11-12
+- **Estado:** la demo de la PDA se canceló (D-022). Se conserva como referencia por si otra demo lee imágenes.
+- **Contexto:** hay que leer imágenes con coste mínimo (regla 7). Disponibilidad y precios comprobados hoy, no dados por hechos.
+- **Opciones:**
+
+  | | Claude Haiku 5.5 | Groq `qwen/qwen3.8-27b` |
+  |---|---|---|
+  | Lee imágenes | Sí (API de modelos: `image_input`) | Sí, hasta 3 por petición |
+  | Estado | Disponible | «Preview», solo para evaluación |
+  | Precio por millón de tokens (entrada / salida) | 0,10 $ / 0,50 $ | 0,80 $ / 4,00 $ |
+  | Salida JSON con esquema | Sí | Por comprobar |
+
+  El otro modelo de visión de Groq (`meta-models/muse-spark-open`) pide solicitar acceso. `openai/gpt-oss-120b`, el que usa la demo 01, no lee imágenes.
+- **Elección:** Claude Haiku 5.5 por defecto. Groq, solo como comparación opcional en la evaluación de la Fase 3.
+- **Por qué:** es unas ocho veces más barato por token, ya está integrado en `comun/llm.py` y no está en fase de pruebas.
+- **Coste estimado, sin medir:** menos de 0,001 $ por etiqueta y menos de 0,10 $ por evaluación completa. Se medirá en la Fase 3.
+- **Límite:** igual que en D-014, quien compara es un modelo de Anthropic; la decisión se apoya en precios y disponibilidad publicados, y la calidad se medirá con casos reservados.
+
+## D-022 · Demo 02 de la PDA cancelada: la función ya existe en la PDA; el problema es de adopción · 2026-11-14
+- **Contexto:** la demo 02 iba a permitir que el almacén pidiera la codificación de material nuevo desde la PDA. El 13 de noviembre Pau comprobó en el trabajo que **la PDA del ERP ya permite codificar productos**. El problema no era técnico, sino de uso: no se sabía o no se usa.
+- **Opciones:** seguir con la demo; cancelarla y tratarlo como una propuesta de proceso.
+- **Elección:** cancelada. Irá como propuesta de proceso (dar a conocer la función y acordar quién la usa), no como demo. Decisión de Pau.
+- **Por qué:** no se construye lo que el ERP ya trae (mismo criterio que D-006). Una herramienta nueva no arregla un problema de adopción.
+- **Qué queda de la Fase 0 del 12 de noviembre:**
+  - D-019 (supuestos) queda superada.
+  - D-020 y D-021 se conservan como referencia. De D-020 sigue vigente lo de las API keys: caducan el 3 de diciembre y se pueden crear de hasta 90 días.
+  - No se escribió código ni se instaló nada.
+  - La propuesta de dos niveles de escritura en el ERP decae: la regla 3 sigue sin excepciones.
+- **Lección:** la Fase 0 comprobó qué traía Odoo, pero no qué hacía ya la PDA del ERP real, que solo puede mirar Pau. Antes de diseñar una demo, la primera pregunta es si el sistema que se usa de verdad ya lo resuelve.
+- **Sustituta:** la demo 02 pasa a ser la conciliación de stock negativo, en `demos/demo_02_conciliacion_negativos/`.

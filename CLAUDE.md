@@ -51,7 +51,7 @@ portfolio-logistica-ia/
       casos/                 # albaranes de prueba + resultado esperado
       evaluacion.py
       README.md              # ficha de portfolio de la demo
-    demo_02_codificacion_pda/  # estructura por definir en su Fase 0
+    demo_02_conciliacion_negativos/  # estructura por definir en su Fase 0
   docs/
     BITACORA.md
     DECISIONES.md
@@ -163,68 +163,76 @@ Métricas: discrepancias detectadas frente a esperadas (lo más importante es no
 
 Hitos orientativos (revisados el 3 nov por la ampliación): fases 0–3 hacia el 19 de noviembre de 2026; fases 4–5 hasta el 26 de noviembre.
 
-## Demo 02 · Codificación de material nuevo desde la PDA
+## Demo 02 · Conciliación de stock negativo
 
-Vive en `demos/demo_02_codificacion_pda/`, sobre el mismo modelo común. La demo 01 está cerrada: sus tests tienen que seguir pasando en todo momento.
+Vive en `demos/demo_02_conciliacion_negativos/`, sobre el mismo modelo común. La demo 01 está cerrada: sus tests tienen que seguir pasando en todo momento. Sustituye a la demo de codificación desde la PDA, cancelada el 14 nov (D-022): la PDA del ERP ya permite codificar y el problema era de adopción.
 
 ### Caso real (anonimizado)
-Llega material nuevo con el EAN impreso en la etiqueta, pero sin codificar en el ERP y normalmente sin pedido de compra. Al pistolearlo con la PDA (que usa el propio ERP), el ERP no lo reconoce y no se puede dar entrada: se aparta, se avisa a la persona de compras para que lo codifique y se espera. Una vez codificado se puede entrar en stock aunque no tenga precio: queda guardado, pero no sale a la venta en tienda ni en web.
+Desde la oficina me pasan una **hoja de negativos**: artículos con stock negativo en el ERP, agrupados por tipo de producto (por ejemplo, 10 cascos o 10 chaquetas). Cada hoja trae entre 5 y 10 artículos con: código, descripción, stock teórico y stock actual. Yo cuento lo que hay en el **almacén**, en la **tienda** y en la zona de **devoluciones**, sumo el total, lo comparo con lo que marca el ERP y con los pedidos, y resuelvo cada caso. Tardo **entre 1 y 2 horas por hoja**. No hay inventarios ni recuentos periódicos: solo nos basamos en entradas y pedidos.
 
-**Objetivo:** que el almacén, desde la PDA, genere una **solicitud de codificación completa** al pistolear un EAN desconocido, y que compras la **valide desde una bandeja** sin bajar al almacén. Ni el almacén ni la herramienta crean datos maestros por su cuenta.
+**Objetivo:** que cada artículo llegue con su **historial ya preparado y una conciliación previa**, para que yo solo tenga que contar y confirmar, y que la oficina vea el resultado ordenado. Ya no partimos de «faltan 7, descubre qué ha pasado», sino de «faltan 7 y probablemente es esto; confírmalo».
 
-### Circuito en cuatro estados
-| Estado | Quién actúa |
-|---|---|
-| 1. Solicitud de codificación (EAN pistoleado, foto de la etiqueta, cantidad y ubicación) | Almacén |
-| 2. Codificado (validado o rechazado, con motivo) | Compras |
-| 3. En stock, pero no a la venta | Almacén |
-| 4. Con precio, a la venta | Oficina (fuera del alcance; solo se muestra el estado) |
+### Cómo funciona: dos momentos
+**Momento 1 · Antes del recuento (oficina).** Se carga la hoja de negativos y, por artículo:
+- **Historial de movimientos** desde el punto de partida: las entradas, línea a línea; las salidas, **agrupadas por canal** (web, tienda y traspasos a otros almacenes), con el detalle desplegable; y las devoluciones.
+- **Conciliación previa:** pedidos con cantidad pendiente de entrar, traspasos en tránsito y devoluciones de cliente sin registrar, y si eso explica el negativo. Ejemplo: stock −7 y el pedido PC-118 tiene 7 pendientes de entrar → «Explicado: −7 coincide con las 7 pendientes de PC-118; comprueba si llegaron y falta darles entrada».
+- **Hoja de recuento** para el almacén, por ubicación (almacén, tienda, devoluciones).
 
-Dos situaciones:
-- **A. El artículo existe en el ERP sin código de barras:** solo hay que asociar el EAN. Riesgo bajo.
-- **B. El artículo no existe:** hay que crear la ficha (datos maestros). Riesgo alto: la herramienta solo prepara un **borrador** para que compras lo complete y lo dé de alta.
+**Momento 2 · Después del recuento (almacén).** Introduzco lo que encuentro por ubicación y se concilia: físico total frente al ERP y frente a lo pendiente. Sale un **veredicto** por artículo:
+- **Explicado** (por pedido pendiente, traspaso, devolución sin registrar…).
+- **Parcialmente explicado** (con la parte que queda sin explicar).
+- **Patrón conocido** (por ejemplo, talla cruzada: −7 en M y +7 en L del mismo modelo, que en una hoja agrupada por tipo de producto se ve bien).
+- **Sin explicar:** el que de verdad necesita investigación.
 
-### Supuestos pendientes de confirmar con compras
-Apuntados como supuestos en `DECISIONES.md`. Si algo depende mucho de ellos, se avisa.
-1. La mayoría de casos son de tipo A.
-2. La etiqueta trae siempre el EAN impreso, más la referencia del proveedor, la descripción, la talla y el color.
-3. El precio no hace falta para entrar el stock; solo para vender.
+Con una **acción propuesta** (dar entrada a lo pendiente, registrar la devolución, revisar la talla, ajuste), que decido yo. La herramienta **nunca escribe en el ERP**: la regla 3 se mantiene sin excepciones.
 
-Sin respuesta todavía: cuántos artículos llegan sin codificar, cuánto tarda la codificación, si suelen existir sin código o hay que crearlos, y qué datos necesita compras.
+Mi recuento queda guardado como **punto de partida validado** del artículo y su causa alimenta el registro de descuadres: así la herramienta crea los recuentos de referencia que hoy no existen.
+
+### Punto de partida (regla propuesta, pendiente de decidir)
+Sin inventarios periódicos, sumar 12 meses de movimientos no cuadra si no se parte de un stock conocido.
+1. Si existe un recuento validado del artículo (de una revisión anterior), se parte de él.
+2. Si no, y el primer movimiento del artículo está dentro del periodo, se parte de 0 antes de su primera entrada (en una tienda de saldos, muchos artículos tienen una vida corta).
+3. Si no, el artículo se marca como «sin punto de partida fiable» y manda el recuento físico.
 
 ### Regla, IA y persona
 | Pieza | Qué hace |
 |---|---|
-| Regla (código) | Buscar el EAN en el ERP; validar el dígito de control; detectar un EAN ya asignado a otro artículo (duplicado); llevar el estado de cada solicitud; registrar quién hizo qué y cuándo |
-| IA | Leer la foto de la etiqueta (referencia del proveedor, descripción, talla, color, EAN) y proponer el artículo candidato (caso A) o un borrador de ficha (caso B), con nivel de confianza. Reutiliza el emparejamiento y las reglas de control de la demo 01: nada que no aparezca en la etiqueta, y el EAN leído tiene que coincidir con el pistoleado |
-| Persona | El almacén confirma la solicitud; compras valida, corrige o rechaza. Segregación de funciones: quien crea los datos maestros no mueve el stock |
+| Regla (casi todo) | Cargar la hoja de negativos; reunir los movimientos; agruparlos por canal; calcular el acumulado desde el punto de partida; cruzar con pedidos pendientes, traspasos y devoluciones; detectar tallas cruzadas dentro de la hoja; dar el veredicto y la acción propuesta; ordenar por gravedad |
+| IA (poco y acotado) | Proponer hipótesis ordenadas para los «sin explicar»; resumir cada artículo en una frase para la oficina; clasificar mi nota libre en una causa raíz. Mismo control que en la demo 01: solo puede citar movimientos que existan y las cifras las pone el código |
+| Persona | Contar por ubicación, confirmar el veredicto, decidir la acción y anotar la causa |
 
-### Escritura en el ERP: dos niveles (propuesta, pendiente de decidir)
-Si se acepta, se apunta como decisión y la regla 3 se actualiza con esta excepción. Hasta entonces, la regla 3 sigue como está.
-- **Nivel 1 (por defecto), sin tocar el ERP:** las solicitudes se guardan fuera del ERP y, al validarlas, se genera un CSV para importar: uno en el formato de importación de Odoo y otro tipo plantilla del Data Transfer Workbench de SAP Business One (verificar el formato real antes de darlo por bueno).
-- **Nivel 2 (opcional, para enseñar la integración):** al pulsar «Validar», un usuario de Odoo con permisos mínimos escribe **solo** el código de barras del artículo. Nunca crea artículos ni toca precios ni stock. La pantalla del almacén no escribe nunca.
+Que la IA ocupe poco es deliberado: lo que tiene regla fija va en código. Debe quedar explicado así en la ficha de la demo.
+
+### Supuestos pendientes de confirmar
+1. En la hoja, «stock actual» es lo que marca el ERP (el negativo) y «stock teórico» es otra cifra de referencia del ERP. Pau lo confirma antes de la Fase 2.
+2. Las salidas se pueden distinguir por canal (web, tienda, traspaso) en la exportación del ERP.
+3. El negativo aparece sobre todo porque una salida se registra antes de que se dé entrada al material.
 
 ### Casos de evaluación (mínimo)
-1. Tipo A con candidato claro.
-2. Tipo A con dos candidatos parecidos (talla o color).
-3. Tipo B.
-4. EAN duplicado (ya asignado a otro artículo).
-5. Dígito de control mal.
-6. EAN de la foto distinto del pistoleado.
-7. Etiqueta con un dato ilegible: debe salir «dudoso».
-8. Foto que no es una etiqueta.
-9. Solicitud rechazada por compras.
-10. Artículo validado que queda en stock y no a la venta.
+1. Explicado por pedido pendiente (el −7 con 7 pendientes).
+2. Parcialmente explicado (−7 con 4 pendientes).
+3. Explicado por traspaso en tránsito.
+4. Devolución de cliente física pero sin registrar (aparece en la zona de devoluciones).
+5. Material en la tienda sin traspaso registrado.
+6. Talla cruzada dentro de la misma hoja (−7 en M, +7 en L).
+7. Negativo que ya se resolvió solo (la entrada se dio después de la exportación).
+8. Sin explicar (faltan unidades sin ningún movimiento que lo justifique): debe salir «sin explicar», nunca una causa inventada.
+9. Sin punto de partida fiable (movimientos anteriores al periodo).
+10. Código de la hoja que no existe en el ERP.
+11. Recuento con un número absurdo (posible error al teclear): aviso, no conciliación.
+12. Varios artículos del mismo modelo con negativos en la misma hoja.
 
-Con casos reservados que no se usen para ajustar, igual que en la demo 01.
+Métricas: cuántos artículos quedan explicados antes del recuento y después; cero causas o movimientos inventados; tiempo por hoja frente a las 1–2 h de hoy; coste de la IA por hoja.
 
 ### Fases (una cada vez, con parada para probar)
-- **Fase 0 · Diseño y entorno.** Comprobar qué trae Odoo 20 Community de serie (código de barras del artículo y si exige que sea único, app de códigos de barras, cómo se marca un artículo como no vendible); qué modelo lee imágenes con buena relación de calidad y coste (Claude Haiku 5.5 por defecto; Groq solo si tiene un modelo de visión disponible); el stack de la pantalla de la PDA (la pistola funciona como un teclado: Streamlit o FastAPI con HTML sencillo); la renovación de las API keys de Odoo y si el nivel 2 necesita un usuario nuevo. Estructura de la carpeta y ampliaciones del modelo común (por ejemplo `SolicitudCodificacion`, `EtiquetaLeida`, `BorradorArticulo` y el estado).
-- **Fase 1 · Datos ficticios.** En Odoo y en CSV: artículos de tipo A sin código de barras, material de tipo B sin ficha, un EAN ya asignado a otro artículo, un EAN con el dígito de control mal. Fotos de etiquetas ficticias generadas por código (con EAN válidos), algunas torcidas, con poca luz o con un dato ilegible.
-- **Fase 2 · Reglas y estados, sin IA.** Búsqueda, validaciones, duplicados, máquina de estados, registro. Con tests.
-- **Fase 3 · IA.** Lectura de la etiqueta y propuesta de candidato o borrador. Evaluación con casos y con casos reservados.
-- **Fase 4 · Pantallas.** PDA (campo con foco para la pistola, foto, cantidad, ubicación) y bandeja de compras (validar, corregir, rechazar), más la salida del nivel 1 y, si se decide, el nivel 2.
-- **Fase 5 · Portfolio.** Ficha de la demo, capturas desde el móvil, guion del vídeo, borrador de propuesta de una página (problema, quién lo sufre, horas al mes, solución de primer nivel, qué necesita, riesgos) y logros.
+- **Fase 0 · Cierre de la PDA, diseño y comprobaciones.** Cerrar la demo de la PDA (D-022). Comprobar cómo representar en Odoo 20 Community, sin instalar más de lo necesario, las salidas por canal (tipos de operación propios dentro de Inventario, o Ventas y Punto de venta), los traspasos entre almacenes, las devoluciones de cliente y las ubicaciones de almacén, tienda y devoluciones; si Odoo permite stock negativo al validar una salida sin stock y cómo se ve; qué se reutiliza tal cual de la demo 01 (modelo común, adaptadores, `llm.py`, controles de la IA, componentes de la pantalla) y qué hay que ampliar. Renovar las API keys de Odoo, que caducan el 3 dic (hasta 90 días, según D-020).
+- **Fase 1 · Datos ficticios.** De 6 a 12 meses de movimientos de unos 20–30 artículos (cascos, chaquetas, pantalones) con salidas por canal, pedidos con pendientes, traspasos y devoluciones; 3 hojas de negativos agrupadas por tipo de producto; recuentos físicos ficticios por ubicación. En Odoo y en CSV.
+- **Fase 2 · Reglas, sin IA.** Historial agrupado, punto de partida, conciliación, veredictos, hoja de recuento. Con tests.
+- **Fase 3 · IA.** Hipótesis, resumen y clasificación de la causa, con casos reservados que no se usen para ajustar.
+- **Fase 4 · Adaptador de Odoo.** Mismo resultado que con el CSV (test de equivalencia).
+- **Fase 5 · Pantalla y portfolio.** Vista de oficina (momento 1), recuento cómodo desde el móvil (momento 2), resultado y registro; ficha de la demo, capturas, guion del vídeo, propuesta de una página y logros.
+
+Hitos orientativos: fases 0–3 hacia el 26 de noviembre de 2026, antes de la temporada alta; fases 4–5 en diciembre, al ritmo que permita.
 
 ## Estado actual
 - Demo 01 · Fase 0: terminada el 3 nov (Odoo 20 Community en local, JSON-2 comprobado). Alcance ampliado el 3 nov a verificación en cadena (pedido, albarán, entrada y stock).
@@ -234,5 +242,6 @@ Con casos reservados que no se usen para ajustar, igual que en la demo 01.
 - Demo 01 · Fase 4: terminada el 11 nov (adaptador de Odoo de solo lectura; mismo resultado desde Odoo que desde CSV en los 16 casos; D-015 a D-017).
 - Demo 01 · Fase 5: terminada el 11 nov (pantalla Streamlit, ficha de la demo, capturas, borrador de propuesta y guion del vídeo; D-018).
 - Demo 01 · Pendiente: grabar el vídeo y decidir qué se publica en GitHub (`CLAUDE.md`, correo de los commits).
-- Demo 02 · Fase 0: empezada el 12 nov (diseño y comprobaciones; sin código todavía). Pendiente: respuestas de compras a los supuestos y decidir los dos niveles de escritura en el ERP (regla 3).
-- Las API keys de Odoo caducan el 3 dic.
+- Demo de la PDA (codificación de material nuevo): cancelada el 14 nov (D-022). La PDA del ERP ya permite codificar; el problema es de adopción y va como propuesta de proceso. Solo hubo diseño y comprobaciones el 12 nov (D-019 a D-021); sin código. La regla 3 no cambia.
+- Demo 02 · Conciliación de stock negativo · Fase 0: empezada el 14 nov (diseño y comprobaciones; sin código todavía). Pendiente: confirmar los supuestos y decidir la regla del punto de partida.
+- Las API keys de Odoo caducan el 3 dic: renovarlas en la Fase 0 de la demo 02.
