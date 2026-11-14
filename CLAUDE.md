@@ -60,7 +60,7 @@ portfolio-logistica-ia/
     PROMPTS.md
   tests/
 ```
-Modelo común mínimo: `Proveedor`, `Articulo` (ref. interna, ref. proveedor, descripción, talla, color, EAN opcional), `PedidoCompra` + `LineaPedido`, `Albaran` + `LineaAlbaran` (documento del proveedor), `Entrada` + `LineaEntrada` (lo que registra la persona: artículo, cantidad, almacén o ubicación, estado borrador o contabilizada, pedido base si lo hay), `StockUbicacion` (artículo, almacén o ubicación, cantidad), `Discrepancia` (comparación que falla, tipo, línea, esperado, recibido, gravedad, origen posible, explicación), `Decision` (acción, nota, fecha).
+Modelo común mínimo: `Proveedor`, `Articulo` (ref. interna, ref. proveedor, descripción, talla, color, EAN opcional), `PedidoCompra` + `LineaPedido`, `Albaran` + `LineaAlbaran` (documento del proveedor), `Entrada` + `LineaEntrada` (lo que registra la persona: artículo, cantidad, almacén o ubicación, estado borrador o contabilizada, pedido base si lo hay), `StockUbicacion` (artículo, almacén o ubicación, cantidad), `Discrepancia` (comparación que falla, tipo, línea, esperado, recibido, gravedad, origen posible, explicación), `Decision` (acción, nota, fecha). Para la demo 02: `MovimientoStock` (fecha, artículo, almacén, tipo, cantidad con signo, documento, estado hecho o pendiente, canal si es una venta), `HojaNegativos` + `LineaHojaNegativos` (código, descripción, stock actual) y `Recuento` + `LineaRecuento` (código, zona física, cantidad).
 
 ## Stack
 - **Odoo Community**: la última versión estable con imagen oficial en Docker Hub (comprueba la etiqueta exacta antes de usarla; a noviembre de 2026 debería ser la 20.0). Módulos: Inventario y Compras. Idioma es_ES, moneda EUR. Base de datos propia **sin** los datos de demostración de Odoo: los cargamos nosotros.
@@ -168,13 +168,13 @@ Hitos orientativos (revisados el 3 nov por la ampliación): fases 0–3 hacia el
 Vive en `demos/demo_02_conciliacion_negativos/`, sobre el mismo modelo común. La demo 01 está cerrada: sus tests tienen que seguir pasando en todo momento. Sustituye a la demo de codificación desde la PDA, cancelada el 14 nov (D-022): la PDA del ERP ya permite codificar y el problema era de adopción.
 
 ### Caso real (anonimizado)
-Desde la oficina me pasan una **hoja de negativos**: artículos con stock negativo en el ERP, agrupados por tipo de producto (por ejemplo, 10 cascos o 10 chaquetas). Cada hoja trae entre 5 y 10 artículos con: código, descripción, stock teórico y stock actual. Yo cuento lo que hay en el **almacén**, en la **tienda** y en la zona de **devoluciones**, sumo el total, lo comparo con lo que marca el ERP y con los pedidos, y resuelvo cada caso. Tardo **entre 1 y 2 horas por hoja**. No hay inventarios ni recuentos periódicos: solo nos basamos en entradas y pedidos.
+Desde la oficina me pasan una **hoja de negativos**: artículos con stock negativo en el ERP, agrupados por tipo de producto (por ejemplo, 10 cascos o 10 chaquetas). Cada hoja trae entre 5 y 10 artículos con: código, descripción y stock actual (el negativo que marca el ERP). En el ERP, el almacén, la tienda y la zona de devoluciones son **zonas físicas de un solo almacén**: el stock es una única cifra, y la división por zona solo existe al contar. Los **traspasos** sí mueven el stock: son transferencias con almacenes de franquicias, que no son nuestros; restan cuando enviamos y suman cuando nos envían. Yo cuento lo que hay en el **almacén**, en la **tienda** y en la zona de **devoluciones**, sumo el total, lo comparo con lo que marca el ERP y con los pedidos, y resuelvo cada caso. Tardo **entre 1 y 2 horas por hoja**. No hay inventarios ni recuentos periódicos: solo nos basamos en entradas y pedidos.
 
 **Objetivo:** que cada artículo llegue con su **historial ya preparado y una conciliación previa**, para que yo solo tenga que contar y confirmar, y que la oficina vea el resultado ordenado. Ya no partimos de «faltan 7, descubre qué ha pasado», sino de «faltan 7 y probablemente es esto; confírmalo».
 
 ### Cómo funciona: dos momentos
 **Momento 1 · Antes del recuento (oficina).** Se carga la hoja de negativos y, por artículo:
-- **Historial de movimientos** desde el punto de partida: las entradas, línea a línea; las salidas, **agrupadas por canal** (web, tienda y traspasos a otros almacenes), con el detalle desplegable; y las devoluciones.
+- **Historial de movimientos** desde el punto de partida: las entradas, línea a línea; las salidas, **agrupadas por canal** (web, tienda y traspasos a almacenes de franquicias), con el detalle desplegable; y las devoluciones.
 - **Conciliación previa:** pedidos con cantidad pendiente de entrar, traspasos en tránsito y devoluciones de cliente sin registrar, y si eso explica el negativo. Ejemplo: stock −7 y el pedido PC-118 tiene 7 pendientes de entrar → «Explicado: −7 coincide con las 7 pendientes de PC-118; comprueba si llegaron y falta darles entrada».
 - **Hoja de recuento** para el almacén, por ubicación (almacén, tienda, devoluciones).
 
@@ -188,10 +188,10 @@ Con una **acción propuesta** (dar entrada a lo pendiente, registrar la devoluci
 
 Mi recuento queda guardado como **punto de partida validado** del artículo y su causa alimenta el registro de descuadres: así la herramienta crea los recuentos de referencia que hoy no existen.
 
-### Punto de partida (regla propuesta, pendiente de decidir)
+### Punto de partida (regla aceptada el 14 nov, D-024)
 Sin inventarios periódicos, sumar 12 meses de movimientos no cuadra si no se parte de un stock conocido.
 1. Si existe un recuento validado del artículo (de una revisión anterior), se parte de él.
-2. Si no, y el primer movimiento del artículo está dentro del periodo, se parte de 0 antes de su primera entrada (en una tienda de saldos, muchos artículos tienen una vida corta).
+2. Si no, y el primer movimiento del artículo está dentro del periodo **y es una entrada**, se parte de 0 antes de ella (en una tienda de saldos, muchos artículos tienen una vida corta). Si el primer movimiento es una salida, el artículo ya tenía stock antes y pasa a la regla 3.
 3. Si no, el artículo se marca como «sin punto de partida fiable» y manda el recuento físico.
 
 ### Regla, IA y persona
@@ -204,16 +204,17 @@ Sin inventarios periódicos, sumar 12 meses de movimientos no cuadra si no se pa
 Que la IA ocupe poco es deliberado: lo que tiene regla fija va en código. Debe quedar explicado así en la ficha de la demo.
 
 ### Supuestos pendientes de confirmar
-1. En la hoja, «stock actual» es lo que marca el ERP (el negativo) y «stock teórico» es otra cifra de referencia del ERP. Pau lo confirma antes de la Fase 2.
-2. Las salidas se pueden distinguir por canal (web, tienda, traspaso) en la exportación del ERP.
-3. El negativo aparece sobre todo porque una salida se registra antes de que se dé entrada al material.
+1. Las salidas se pueden distinguir por canal (web, tienda, traspaso) en la exportación del ERP. Si no, se agrupan por tipo de documento.
+2. El negativo aparece sobre todo porque una salida se registra antes de que se dé entrada al material.
+
+Confirmado por Pau el 14 nov (D-024): la hoja solo trae el stock actual (no hay «stock teórico»), y las tres zonas pertenecen a un solo almacén del ERP.
 
 ### Casos de evaluación (mínimo)
 1. Explicado por pedido pendiente (el −7 con 7 pendientes).
 2. Parcialmente explicado (−7 con 4 pendientes).
 3. Explicado por traspaso en tránsito.
 4. Devolución de cliente física pero sin registrar (aparece en la zona de devoluciones).
-5. Material en la tienda sin traspaso registrado.
+5. Material en la tienda sin traspaso registrado: llegó de un almacén de franquicia y el traspaso de entrada no se registró, así que está físicamente pero el ERP no lo ha sumado.
 6. Talla cruzada dentro de la misma hoja (−7 en M, +7 en L).
 7. Negativo que ya se resolvió solo (la entrada se dio después de la exportación).
 8. Sin explicar (faltan unidades sin ningún movimiento que lo justifique): debe salir «sin explicar», nunca una causa inventada.
@@ -243,5 +244,6 @@ Hitos orientativos: fases 0–3 hacia el 26 de noviembre de 2026, antes de la te
 - Demo 01 · Fase 5: terminada el 11 nov (pantalla Streamlit, ficha de la demo, capturas, borrador de propuesta y guion del vídeo; D-018).
 - Demo 01 · Pendiente: grabar el vídeo y decidir qué se publica en GitHub (`CLAUDE.md`, correo de los commits).
 - Demo de la PDA (codificación de material nuevo): cancelada el 14 nov (D-022). La PDA del ERP ya permite codificar; el problema es de adopción y va como propuesta de proceso. Solo hubo diseño y comprobaciones el 12 nov (D-019 a D-021); sin código. La regla 3 no cambia.
-- Demo 02 · Conciliación de stock negativo · Fase 0: empezada el 14 nov (diseño y comprobaciones; sin código todavía). Pendiente: confirmar los supuestos y decidir la regla del punto de partida.
-- Las API keys de Odoo caducan el 3 dic: renovarlas en la Fase 0 de la demo 02.
+- Demo 02 · Conciliación de stock negativo · Fase 0: terminada el 14 nov (comprobaciones en Odoo, D-023; decisiones de Pau, D-024; modelo común ampliado y carpeta de la demo, D-025). Sin instalar nada.
+- Siguiente: Fase 1 de la demo 02 (base de datos de Odoo aparte, datos ficticios con historial fechado y un almacén de franquicia para los traspasos).
+- Las API keys de Odoo caducan el 3 dic: renovarlas al empezar la Fase 1, cuando exista la base nueva (son por base de datos).

@@ -6,8 +6,9 @@ Las referencias entre objetos son por código (`ref_interna`, `numero`), nunca p
 
 from datetime import date
 from enum import StrEnum
+from typing import Annotated, Self
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, NaiveDatetime, model_validator
 
 
 class ModeloInmutable(BaseModel):
@@ -45,6 +46,41 @@ class AccionDecision(StrEnum):
     APARTAR = "apartar"
     DEVOLVER = "devolver"
     CONSULTAR_PROVEEDOR = "consultar_proveedor"
+
+
+CodigoObligatorio = Annotated[str, Field(min_length=1)]
+"""Un código vacío suele ser una celda en blanco de una exportación: se rechaza al leerla."""
+NumeroFinito = Annotated[float, Field(allow_inf_nan=False)]
+"""Sin `nan` ni infinitos: un solo `nan` estropearía cualquier suma del historial."""
+
+
+class TipoMovimiento(StrEnum):
+    ENTRADA_COMPRA = "entrada_compra"
+    SALIDA_VENTA = "salida_venta"
+    TRASPASO_ENTRADA = "traspaso_entrada"
+    TRASPASO_SALIDA = "traspaso_salida"
+    DEVOLUCION_CLIENTE = "devolucion_cliente"
+    AJUSTE = "ajuste"
+
+
+TIPOS_QUE_SUMAN = frozenset(
+    {TipoMovimiento.ENTRADA_COMPRA, TipoMovimiento.TRASPASO_ENTRADA, TipoMovimiento.DEVOLUCION_CLIENTE}
+)
+TIPOS_QUE_RESTAN = frozenset({TipoMovimiento.SALIDA_VENTA, TipoMovimiento.TRASPASO_SALIDA})
+
+
+class Canal(StrEnum):
+    """Por dónde sale una venta. Un traspaso no es un canal: es otro tipo de movimiento."""
+
+    WEB = "web"
+    TIENDA = "tienda"
+
+
+class EstadoMovimiento(StrEnum):
+    HECHO = "hecho"
+    """Ya cuenta en el stock del ERP."""
+    PENDIENTE = "pendiente"
+    """Documentado pero sin registrar: pedido por entrar, traspaso en tránsito, devolución sin validar."""
 
 
 class Proveedor(ModeloInmutable):
@@ -120,6 +156,69 @@ class StockUbicacion(ModeloInmutable):
     cantidad: float
 
 
+class MovimientoStock(ModeloInmutable):
+    """Una línea del historial de un artículo en un almacén del ERP.
+
+    `cantidad` lleva signo: positiva si entra en el almacén y negativa si sale, para poder sumar el historial.
+    Las fechas van sin zona horaria, y el modelo rechaza las que la traen: mezclarlas falla al ordenar.
+    """
+
+    fecha: NaiveDatetime
+    ref_interna: CodigoObligatorio
+    almacen: CodigoObligatorio
+    tipo: TipoMovimiento
+    cantidad: NumeroFinito
+    documento: CodigoObligatorio
+    estado: EstadoMovimiento = EstadoMovimiento.HECHO
+    canal: Canal | None = None
+    documento_base: str | None = None
+
+    @model_validator(mode="after")
+    def _comprobar_coherencia(self) -> Self:
+        if self.cantidad == 0:
+            raise ValueError("un movimiento no puede ser de cero unidades")
+        if self.tipo in TIPOS_QUE_SUMAN and self.cantidad < 0:
+            raise ValueError(f"un movimiento de tipo «{self.tipo}» tiene que sumar")
+        if self.tipo in TIPOS_QUE_RESTAN and self.cantidad > 0:
+            raise ValueError(f"un movimiento de tipo «{self.tipo}» tiene que restar")
+        if self.canal is not None and self.tipo != TipoMovimiento.SALIDA_VENTA:
+            raise ValueError("solo una venta tiene canal")
+        return self
+
+
+class LineaHojaNegativos(ModeloInmutable):
+    """`codigo` es lo que trae la hoja: puede no existir en el ERP, y eso lo decide la lógica."""
+
+    codigo: CodigoObligatorio
+    descripcion: str
+    stock_actual: NumeroFinito
+
+
+class HojaNegativos(ModeloInmutable):
+    """Lo que pasa la oficina: artículos con stock negativo de un almacén, agrupados por tipo de producto."""
+
+    nombre: str
+    almacen: str
+    fecha_exportacion: NaiveDatetime
+    lineas: tuple[LineaHojaNegativos, ...]
+
+
+class LineaRecuento(ModeloInmutable):
+    """`zona` es física (almacén, tienda, devoluciones): el ERP no la conoce, solo ve el total del almacén."""
+
+    codigo: CodigoObligatorio
+    zona: CodigoObligatorio
+    cantidad: NumeroFinito = Field(ge=0)
+
+
+class Recuento(ModeloInmutable):
+    """Lo que la persona ha contado para una hoja de negativos."""
+
+    hoja: str
+    fecha: NaiveDatetime
+    lineas: tuple[LineaRecuento, ...]
+
+
 class Discrepancia(ModeloInmutable):
     comparacion: Comparacion
     tipo: str
@@ -139,7 +238,10 @@ class Decision(ModeloInmutable):
 
 
 class DatosErp(ModeloInmutable):
-    """Lo que un adaptador entrega a la lógica, venga de CSV o de Odoo. `stock` es el stock actual."""
+    """Lo que un adaptador entrega a la lógica, venga de CSV o de Odoo. `stock` es el stock actual.
+
+    `movimientos` es el historial y lo pendiente; la demo 01 no lo usa y queda vacío.
+    """
 
     proveedores: tuple[Proveedor, ...]
     articulos: tuple[Articulo, ...]
@@ -147,3 +249,4 @@ class DatosErp(ModeloInmutable):
     pedidos: tuple[PedidoCompra, ...]
     entradas: tuple[Entrada, ...]
     stock: tuple[StockUbicacion, ...]
+    movimientos: tuple[MovimientoStock, ...] = ()

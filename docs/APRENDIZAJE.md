@@ -121,3 +121,33 @@ Librería de Python para hacer pantallas web sencillas. Vuelve a ejecutar el scr
 
 ### Comprobar que un test sirve
 Un test que nunca falla no protege. Se comprueba estropeando el código a propósito, por ejemplo cambiando una gravedad, y viendo si algún test falla. Aquí falló siempre al menos un caso.
+
+### Problema técnico frente a problema de adopción
+Antes de construir, se comprueba si el sistema que se usa de verdad ya lo hace. La PDA del ERP ya permitía codificar: faltaba que se supiera y se usara. Eso se arregla con un cambio de proceso, no con una herramienta (D-022).
+
+### Código de barras único en Odoo
+Odoo no deja repetir un código de barras en dos artículos de la misma compañía. No es una restricción de la base de datos: lo comprueba el código al guardar. El artículo deja de ser vendible desmarcando la casilla «Ventas» de la ficha.
+
+### Stock negativo
+Odoo Community no lo bloquea: si se valida una salida sin stock, la cantidad queda en negativo. Suele significar que la salida se registró antes que la entrada. En SAP Business One hay un ajuste para bloquearlo o permitirlo; el nombre exacto está por verificar.
+
+### Tipo de operación
+En Odoo, cada clase de movimiento (recepción, entrega, traslado interno) es un tipo de operación con su propia numeración. Se pueden crear tipos propios dentro de Inventario, por ejemplo «Ventas web», sin instalar Ventas. En SAP Business One lo más parecido es el tipo de documento; por verificar.
+
+### Traspaso en dos pasos y ubicación de tránsito
+Un traspaso entre almacenes se puede registrar como salida del origen a una ubicación de tránsito y recepción en el destino. Mientras no se recibe, el material está «en tránsito»: no cuenta en ningún almacén. En SAP Business One, solicitud de traslado y traslado de stock; por verificar.
+
+### Extracto de movimientos con signo
+Cada movimiento se guarda con signo: positivo si entra y negativo si sale. Así el stock de un día es la suma de todo lo anterior, como el saldo de una cuenta. Es lo que enseña el informe de auditoría de stock de SAP Business One.
+
+### Punto de partida
+Sumar movimientos solo da el stock real si se parte de una cifra conocida. Sin inventarios periódicos, esa cifra es un recuento validado o el cero de antes de la primera entrada del artículo. Si no hay ninguna de las dos, manda el recuento físico.
+
+### Movimiento pendiente
+Un pedido por entrar, un traspaso en tránsito y una devolución sin validar se tratan igual: movimientos documentados que aún no cuentan en el stock. Son los candidatos a explicar un negativo.
+
+### Validador de un modelo (pydantic)
+Función dentro del modelo que rechaza datos imposibles al crearlos, como una entrada que resta o un recuento negativo. El error salta donde entra el dato y no más tarde, en mitad de un cálculo.
+
+### Test primero (rojo y verde)
+Se escribe el test antes que el código y se comprueba que falla (rojo). Luego se escribe lo mínimo para que pase (verde). Así se sabe que el test detecta de verdad la falta del código.

@@ -237,3 +237,52 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - La propuesta de dos niveles de escritura en el ERP decae: la regla 3 sigue sin excepciones.
 - **Lección:** la Fase 0 comprobó qué traía Odoo, pero no qué hacía ya la PDA del ERP real, que solo puede mirar Pau. Antes de diseñar una demo, la primera pregunta es si el sistema que se usa de verdad ya lo resuelve.
 - **Sustituta:** la demo 02 pasa a ser la conciliación de stock negativo, en `demos/demo_02_conciliacion_negativos/`.
+
+## D-023 · Demo 02: cómo representar el caso en Odoo 20 Community · 2026-11-14
+- **Contexto:** la conciliación de stock negativo necesita salidas por canal, traspasos, devoluciones de cliente y stock negativo. Comprobado en la instalación local (código del módulo `stock` y base de prácticas), sin escribir nada. Lo marcado como recomendación está **pendiente de confirmar por Pau**.
+- **Comprobado:**
+  - **Canales sin instalar nada.** Ventas y Punto de venta no están instalados ni hacen falta: un tipo de operación propio de tipo entrega dentro de Inventario (por ejemplo «Ventas web» y «Ventas tienda») basta para distinguir el canal.
+  - **Traspasos.** La ubicación «Tránsito entre almacenes» existe, archivada. Un traspaso en dos pasos (salida del origen a tránsito y recepción en el destino) deja el material «en tránsito» mientras no se recibe. Un traslado interno directo no tiene ese estado intermedio.
+  - **Devoluciones de cliente.** Odoo las trae de serie: el botón «Devolver» de una entrega crea una recepción enlazada (`return_id`). Para cargar datos es más ligero un tipo de operación propio «Devoluciones de cliente».
+  - **Stock negativo.** El módulo no tiene ningún ajuste que lo bloquee, y el código compensa los negativos al dar entrada. Ya hay uno en la base: `IMP-L-NEG` con −3 en `WH/Stock`, creado con un ajuste de inventario para el caso 16 de la demo 01.
+  - **Fechas.** Odoo fecha cada movimiento en el momento de validarlo. Al escribir `date_done` en un albarán ya hecho, el código pasa esa fecha a sus movimientos.
+- **Sin comprobar (se prueba en la Fase 1):** validar de verdad una entrega sin stock y ver cómo queda en pantalla; si la fecha llega también a las líneas de movimiento; si el usuario de carga puede crear tipos de operación.
+- **Recomendaciones:**
+  - **Base de datos aparte para la demo 02**, en los mismos contenedores, restaurada desde la copia limpia. Cargar un año de movimientos en `motodemo` rompería el test de equivalencia de la demo 01, que exige que Odoo y los CSV coincidan.
+  - Solo Inventario y Compras. Canales y devoluciones con tipos de operación propios; traspasos en dos pasos por la ubicación de tránsito.
+- **Depende de una respuesta de Pau:** si en el ERP real el almacén, la tienda y la zona de devoluciones son almacenes distintos o zonas físicas de un solo almacén. De eso depende dónde vive el negativo y cómo se crean las ubicaciones.
+- **API keys:** se crean por base de datos. Con dos bases son cuatro claves (lectura y carga en cada una).
+
+## D-024 · Demo 02: respuestas de Pau y reglas acordadas · 2026-11-14
+- **Contexto:** la Fase 0 dejó tres preguntas abiertas (D-023 y los supuestos de `CLAUDE.md`). Pau las respondió el 14 de noviembre.
+- **Decisiones de Pau:**
+  - **Un solo almacén con tres zonas físicas.** El almacén, la tienda y devoluciones son zonas del mismo almacén del ERP: el stock es una única cifra. La división por zona la hace la persona al contar.
+  - **La hoja solo trae el stock actual.** El «stock teórico» fue un error al describirla; no existe.
+  - **Punto de partida:** acepta la regla, con el matiz de que partir de 0 solo vale si el primer movimiento del periodo es una entrada. Si es una salida, el artículo pasa a «sin punto de partida fiable».
+  - **Plan aprobado**, incluida la base de datos de Odoo aparte para la demo 02.
+- **Qué implica:**
+  - En Odoo, todo el stock de la demo vive en una sola ubicación del almacén. Las zonas no existen en el ERP: solo aparecen en la hoja de recuento y en lo que la persona introduce.
+  - El negativo es del almacén entero. Lo contado en cualquier zona suma al físico total.
+  - **Los traspasos son con almacenes de franquicias**, que no son de la tienda. Sí mueven el stock: restan cuando se envía y suman cuando se recibe. Entre zonas no hay traspaso, porque son el mismo almacén. Aclarado por Pau.
+  - El caso 5 («material en la tienda sin traspaso registrado») queda como material llegado de una franquicia cuyo traspaso de entrada no se registró: está físicamente, pero el ERP no lo ha sumado. Es la lectura de Claude a partir de la aclaración de Pau.
+  - En Odoo hará falta un segundo almacén que haga de franquicia, solo como origen y destino de los traspasos.
+- **Propuestas de Claude incluidas en el plan (se pueden ajustar):**
+  - Señalar la fecha y el movimiento con los que el acumulado pasa a negativo.
+  - Si varias explicaciones cuadran a la vez, enseñarlas todas y no elegir.
+
+## D-025 · Demo 02: ampliación del modelo común · 2026-11-14
+- **Contexto:** la conciliación necesita el historial de movimientos, la hoja de negativos y el recuento. La demo 01 usa el mismo modelo y no debe cambiar.
+- **Elección:**
+  - `MovimientoStock`, con **cantidad con signo** (positiva entra, negativa sale) y un estado: `hecho` (ya cuenta en el ERP) o `pendiente` (documentado pero sin registrar).
+  - `HojaNegativos` y `Recuento`, con el código tal como llega y la zona como texto.
+  - `DatosErp.movimientos`, vacío por defecto.
+- **Por qué:**
+  - Con signo, el acumulado es una suma, como en un extracto de movimientos. El modelo rechaza una entrada que reste o una salida que sume.
+  - **Un solo concepto para todo lo pendiente.** Un pedido por entrar, un traspaso en tránsito y una devolución sin validar son lo mismo para la conciliación: un movimiento que explicaría el negativo si se registrara.
+  - El canal es opcional en las ventas, porque aún no se sabe si la exportación del ERP lo distingue (supuesto 1). Un traspaso no es un canal, sino otro tipo de movimiento.
+  - La hoja guarda el código sin comprobarlo: que no exista en el ERP es un caso de evaluación, y lo decide la lógica.
+  - La zona es texto libre y no está en el ERP: cada almacén tiene las suyas.
+- **Lo que no está en el modelo todavía:** el punto de partida, el veredicto y la acción propuesta. Son resultados de las reglas y se definirán con ellas en la Fase 2.
+- **Tras la revisión de código:** el modelo rechaza también cantidades que no son un número (`nan`, infinitos), fechas con zona horaria y códigos vacíos. Un `nan` de una celda en blanco habría estropeado en silencio cualquier acumulado.
+- **Límite conocido:** el recuento apunta a su hoja solo por el nombre. Con un almacén basta; con varios almacenes y hojas del mismo nombre habría que añadir el almacén.
+- **Comprobado:** 26 tests nuevos; los 210 de la demo 01 siguen pasando (236 en total).

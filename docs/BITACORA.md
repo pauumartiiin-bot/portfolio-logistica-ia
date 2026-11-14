@@ -12,6 +12,33 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-14 · Demo 02 · Fase 0 (terminada) y cierre de la demo de la PDA
+- **Qué hicimos:**
+  - Cancelar la demo de la PDA: el 13 de noviembre Pau comprobó en el trabajo que la PDA del ERP ya permite codificar productos.
+  - Definir la nueva demo 02, conciliación de stock negativo, y sustituir la sección de `CLAUDE.md`.
+  - Comprobar en el Odoo local, sin escribir nada, cómo representar salidas por canal, traspasos, devoluciones y stock negativo.
+  - Ampliar el modelo común con el movimiento de stock, la hoja de negativos y el recuento, escribiendo antes los tests.
+  - Crear la carpeta de la demo con su ficha, marcada «en construcción».
+- **Resultado:** pasan 236 tests sin conexión: los 210 de la demo 01 y 26 nuevos del modelo. No se instaló nada.
+- **Decisiones:** D-022 (demo de la PDA cancelada), D-023 (cómo representar el caso en Odoo), D-024 (respuestas de Pau y reglas acordadas) y D-025 (ampliación del modelo común).
+- **Errores y cómo se resolvieron:**
+  - Pau describió la hoja con «stock teórico» y «stock actual»; solo existe el actual. Corregido en `CLAUDE.md` antes de escribir el modelo.
+  - El caso 5 no encajaba con zonas de un solo almacén. Pau aclaró que los traspasos son con almacenes de franquicias, y el caso quedó como material recibido de una franquicia sin traspaso registrado.
+  - La revisión de código encontró que una cantidad «no es un número», como la de una celda en blanco, pasaba la validación y habría estropeado cualquier suma. Ahora se rechaza, igual que las fechas con zona horaria y los códigos vacíos. Cada arreglo, con su test.
+- **Qué he aprendido:** antes de diseñar una demo hay que mirar si el sistema real ya lo resuelve; un negativo suele ser una salida registrada antes que su entrada; sumar movimientos solo sirve si se parte de una cifra conocida.
+- **Pendiente:** confirmar si la exportación del ERP distingue el canal de las salidas; renovar las API keys de Odoo antes del 3 de diciembre.
+- **Tiempo invertido:** 20 min, de 20:08 a 20:27. Criterio de Pau: horas tomadas de la conversación. No cuenta la comprobación de la PDA en el trabajo, el 13 de noviembre.
+- **Siguiente paso:** Fase 1 de la demo 02: base de datos de Odoo aparte, claves nuevas, datos ficticios con historial fechado, 3 hojas de negativos y recuentos.
+
+## 2026-11-12 · Demo de la PDA · Fase 0 (cancelada después, D-022)
+- **Qué hicimos:** añadir a `CLAUDE.md` la demo de codificación de material nuevo desde la PDA; comprobar en el Odoo local qué trae de serie (código de barras único, casilla «Ventas», app de códigos de barras solo en Enterprise); comprobar qué modelos leen imágenes y a qué precio; comparar Streamlit y FastAPI para la pantalla de la PDA.
+- **Resultado:** plan presentado y a la espera de confirmación. Sin código ni instalaciones.
+- **Decisiones:** D-019 (supuestos, superada por D-022), D-020 (qué trae Odoo para codificar) y D-021 (modelo para leer la etiqueta), conservadas como referencia.
+- **Errores y cómo se resolvieron:** la fase comprobó Odoo, pero no lo que ya hacía la PDA del ERP real. Pau lo comprobó al día siguiente y la demo se canceló antes de escribir código.
+- **Qué he aprendido:** en Odoo, la unicidad del código de barras la comprueba el código y no la base de datos; lo que marca que un artículo no se vende es una casilla, no la falta de precio; las API keys caducan y no se prorrogan.
+- **Tiempo invertido:** 7 min, de 19:21 a 19:28. Criterio de Pau: horas tomadas de la conversación (indicado el 14 de noviembre). No incluye la lectura posterior de la respuesta.
+- **Siguiente paso:** sustituida por la demo 02 de conciliación de stock negativo.
+
 ## 2026-11-11 · Demo 01 · Fase 5 (terminada)
 - **Qué hicimos:** instalar Streamlit; escribir la tabla de la cadena por variante con semáforo, el registro local de decisiones y la pantalla; probarla sin navegador; sacar capturas de los casos 2, 13 y 15; escribir la ficha de la demo, el borrador de propuesta de mejora y el guion del vídeo; revisar Pau los textos con IA en la pantalla.
 - **Resultado:** la demo 01 funciona de principio a fin como prototipo: CSV u Odoo en solo lectura, albaranes de ejemplo o leídos con IA, tabla de la cadena, avisos con explicación y registro de decisiones. Pasan 210 tests sin conexión, 23 de ellos de la pantalla, incluido registrar una decisión.
