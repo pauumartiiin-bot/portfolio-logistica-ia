@@ -315,7 +315,7 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Recomendación:** la opción 2.
 - **Para la demo 02:** de lo pendiente se leerá la cantidad pedida, no la reservada, para que la tarea no cambie el resultado.
 - **Hecho el 15 de noviembre, a petición de Pau:** la opción 1. La línea de `TEJ-38-NEG` vuelve a estar a 0, con el usuario de carga y la misma escritura del generador. Con Odoo en marcha pasan los 356 tests.
-- **Sigue pendiente:** la tarea de planificación está activa en las dos bases. Volverá a rellenar la línea la próxima vez que corra con Odoo encendido (la siguiente ejecución está prevista para el 15 de noviembre a las 21:45, hora de España). Para que el arreglo dure hay que desactivarla como administrador.
+- **Cerrado el 15 de noviembre:** Pau desactivó la tarea de planificación en `motodemo` y en `motodemo02`, como administrador. Comprobado en las dos bases; con Odoo en marcha pasan los 356 tests. Si se restaura una base desde la copia limpia, la tarea vuelve a estar activa y hay que desactivarla otra vez.
 
 ## D-028 · Demo 02: diseño del generador de datos ficticios · 2026-11-15
 - **Contexto:** la Fase 1 pide de 6 a 12 meses de movimientos, 3 hojas de negativos y recuentos, en Odoo y en CSV, con los 12 casos de evaluación. Plan aprobado por Pau.

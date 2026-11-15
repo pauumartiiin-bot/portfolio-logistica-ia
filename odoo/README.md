@@ -82,4 +82,4 @@ Invoke-Expression "$c start web"
 
 ### La tarea diaria de planificación
 
-Odoo ejecuta cada día «Procurement: run scheduler», que vuelve a reservar las líneas de las recepciones sin validar. En `motodemo` deshizo una línea que el generador de la demo 01 deja a 0 (D-027). En un entorno de prácticas sin reglas de reabastecimiento no aporta nada: se puede desactivar como administrador, con el modo desarrollador, en Ajustes → Técnico → Acciones planificadas.
+Odoo ejecuta cada día «Procurement: run scheduler», que vuelve a reservar las líneas de las recepciones sin validar. En `motodemo` deshizo una línea que el generador de la demo 01 deja a 0 (D-027). En un entorno de prácticas sin reglas de reabastecimiento no aporta nada: se desactiva como administrador, con el modo desarrollador, en Ajustes → Técnico → Acciones planificadas. Está desactivada en las dos bases desde el 15 de noviembre; al restaurar una base desde la copia limpia vuelve a estar activa.
