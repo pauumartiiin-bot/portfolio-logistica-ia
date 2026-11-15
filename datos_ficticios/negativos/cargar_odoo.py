@@ -75,10 +75,17 @@ def codigo_corto(prefijo: str | bool | None) -> str:
 def elegir_tipos(filas: list[dict]) -> tuple[int, int, dict[Canal, int]]:
     """De los tipos de operación del almacén, devuelve recepción, entrega de serie y uno por canal."""
     por_codigo = {codigo_corto(f["sequence_code"]): f["id"] for f in filas}
+    codigo_de_canal = set(CODIGOS_DE_CANAL.values())
     faltan = [f"«{NOMBRES_DE_CANAL[c]}» (prefijo {codigo})" for c, codigo in CODIGOS_DE_CANAL.items() if codigo not in por_codigo]
     if faltan:
         raise ValueError(f"Faltan tipos de operación: {', '.join(faltan)}. Créalos como administrador (ver odoo/README.md).")
-    recepciones = [f["id"] for f in filas if f["code"] == "incoming"]
+    codigo_de_operacion = {codigo_corto(f["sequence_code"]): f["code"] for f in filas}
+    mal_puestos = [
+        f"«{NOMBRES_DE_CANAL[c]}»" for c, codigo in CODIGOS_DE_CANAL.items() if codigo_de_operacion[codigo] != "outgoing"
+    ]
+    if mal_puestos:
+        raise ValueError(f"Estos tipos de operación tienen que ser de tipo Entrega: {', '.join(mal_puestos)}.")
+    recepciones = [f["id"] for f in filas if f["code"] == "incoming" and codigo_corto(f["sequence_code"]) not in codigo_de_canal]
     if not recepciones or CODIGO_ENTREGA_DE_SERIE not in por_codigo:
         raise ValueError("El almacén no tiene los tipos de operación de serie: recepciones y órdenes de entrega")
     return recepciones[0], por_codigo[CODIGO_ENTREGA_DE_SERIE], {c: por_codigo[codigo] for c, codigo in CODIGOS_DE_CANAL.items()}

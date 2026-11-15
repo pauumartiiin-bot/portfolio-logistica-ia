@@ -61,6 +61,16 @@ def test_el_cliente_rechaza_otro_servidor_y_no_repite_la_direccion_en_el_error(u
     assert "secreto" not in str(error.value)
 
 
+def test_un_tipo_de_canal_que_no_es_una_entrega_se_rechaza():
+    """Al crearlo a mano es fácil dejarlo como recepción, que es lo que Odoo propone."""
+    filas = [*TIPOS_DE_SERIE, {"id": 30, "code": "incoming", "sequence_code": "WEB"}, {"id": 40, "code": "outgoing", "sequence_code": "TPV"}]
+
+    with pytest.raises(ValueError, match="Ventas web") as error:
+        cargar_odoo.elegir_tipos(filas)
+    assert "Entrega" in str(error.value)
+    assert "Ventas tienda" not in str(error.value)
+
+
 def test_si_el_almacen_no_tiene_los_tipos_de_serie_se_dice():
     filas = [{"id": 30, "code": "outgoing", "sequence_code": "WEB"}, {"id": 40, "code": "outgoing", "sequence_code": "TPV"}]
 

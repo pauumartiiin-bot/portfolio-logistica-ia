@@ -338,6 +338,9 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - Las cantidades se escriben en los CSV sin perder decimales, y las fechas con segundos.
   - La verificación comprueba también el tipo de cada movimiento por sus ubicaciones y la fecha prevista de lo pendiente. El ensayo se repitió con estos cambios y coincide igual.
 - **Límites:**
-  - El ensayo se hizo con las ventas de los dos canales en el tipo de entrega de serie, porque faltan los tipos «Ventas web» y «Ventas tienda», que crea Pau. La carga real, con el canal, está por hacer.
+  - El ensayo se hizo con las ventas de los dos canales en el tipo de entrega de serie, porque faltaban los tipos «Ventas web» y «Ventas tienda». **Resuelto el mismo día:** Pau los creó y la carga real se hizo con el canal (ver abajo).
   - El lector de la demo 01 (`odoo_adapter`) sigue usando `localhost`; por eso sus tests con Odoo tardan alrededor de un minuto. No se ha tocado.
   - Los datos son ficticios y generados por nosotros: las historias son las que hemos imaginado, no las de un almacén real.
+- **Carga real, el 15 de noviembre:** 47 segundos. La verificación da «todo correcto»: 27 artículos, 21 pedidos, 422 movimientos hechos con su tipo y su fecha, 10 pendientes, 68 ventas en el tipo de operación de su canal y el stock de 22 artículos, negativos incluidos.
+  - Los dos tipos de canal se habían creado como recepción, que es lo que Odoo propone por defecto. El prefijo era correcto y el cargador los habría aceptado; ahora rechaza un tipo de canal que no sea una entrega. Se cambiaron a entrega con el usuario de carga, que sí puede modificarlos aunque no pueda crearlos.
+  - `motodemo02` usa las mismas claves que `motodemo`, repetidas en `.env` con las variables `..._NEGATIVOS`, porque es una copia. Caducan el 3 de diciembre en las dos bases.

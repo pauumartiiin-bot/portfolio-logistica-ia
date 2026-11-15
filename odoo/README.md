@@ -75,7 +75,7 @@ Invoke-Expression "$c start web"
 
 ### Puesta en marcha
 
-1. **Tipos de operación de canal.** Como administrador, en Inventario → Configuración → Tipos de operaciones → Nuevo, crear dos de tipo Entrega en el almacén central (`WH`): «Ventas web» con prefijo de secuencia `WEB` y «Ventas tienda» con prefijo `TPV`. El usuario de carga no puede crearlos (D-026). La carga los reconoce por el prefijo, venga como `WEB` o como `WH/WEB/`.
+1. **Tipos de operación de canal.** Como administrador, en Inventario → Configuración → Tipos de operaciones → Nuevo, crear dos en el almacén central (`WH`), cambiando el tipo a **Entrega** (Odoo propone Recepción): «Ventas web» con prefijo de secuencia `WEB` y «Ventas tienda» con prefijo `TPV`. El usuario de carga no puede crearlos (D-026). La carga los reconoce por el prefijo, venga como `WEB` o como `WH/WEB/`.
 2. **API keys.** Entrando en `motodemo02` con cada usuario: Mi perfil → Seguridad de la cuenta → Nueva clave API. Guardarlas en `.env` como `ODOO_API_KEY_LECTURA_NEGATIVOS` y `ODOO_API_KEY_CARGA_NEGATIVOS`, y poner `ODOO_DB_NEGATIVOS=motodemo02`.
 3. **Carga.** `.venv\Scripts\python -m datos_ficticios.negativos.cargar_odoo`. Tarda alrededor de un minuto y no carga dos veces.
 4. **Verificación.** `.venv\Scripts\python -m datos_ficticios.negativos.verificar_carga` debe terminar con «Resultado: todo correcto».

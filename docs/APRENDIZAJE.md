@@ -166,3 +166,6 @@ Odoo ejecuta tareas automáticas cada cierto tiempo. La de planificación vuelve
 
 ### Fecha de un movimiento en Odoo
 Odoo fecha el movimiento cuando se valida el albarán, no cuando ocurrió. Para cargar un historial hay que escribir después la fecha real en el albarán. En SAP Business One se elige la fecha de contabilización al crear el documento.
+
+### Recepción, entrega y traslado interno
+Cada tipo de operación de Odoo es de una de estas tres clases, y de ella salen sus ubicaciones por defecto: una recepción va de proveedores al stock y una entrega, del stock a clientes. Al crear un tipo a mano hay que elegir la clase: Odoo propone recepción.
