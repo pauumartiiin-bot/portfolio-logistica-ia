@@ -151,3 +151,18 @@ Función dentro del modelo que rechaza datos imposibles al crearlos, como una en
 
 ### Test primero (rojo y verde)
 Se escribe el test antes que el código y se comprueba que falla (rojo). Luego se escribe lo mínimo para que pase (verde). Así se sabe que el test detecta de verdad la falta del código.
+
+### Varias bases de datos en un mismo Odoo
+Un servidor de Odoo puede tener varias bases, cada una con sus datos, usuarios y API keys. La API elige la base con una cabecera. Sirve para tener dos demos sin que una estropee los datos de la otra.
+
+### Azar con semilla
+Un generador de números al azar que arranca siempre del mismo punto da siempre la misma secuencia. Los datos parecen aleatorios, pero son los mismos en cada ejecución y se pueden comprobar con tests.
+
+### Tarea planificada (cron) de Odoo
+Odoo ejecuta tareas automáticas cada cierto tiempo. La de planificación vuelve a reservar las líneas de las recepciones sin validar, y así rellenó una línea que se había dejado a 0. Lo que hace el sistema por su cuenta también cambia los datos.
+
+### `localhost` frente a `127.0.0.1`
+`localhost` es un nombre que puede apuntar a la dirección IPv4 (`127.0.0.1`) o a la IPv6. Si el servicio solo escucha en una, el equipo pierde tiempo probando la otra. Aquí costaba 2 segundos por llamada.
+
+### Fecha de un movimiento en Odoo
+Odoo fecha el movimiento cuando se valida el albarán, no cuando ocurrió. Para cargar un historial hay que escribir después la fecha real en el albarán. En SAP Business One se elige la fecha de contabilización al crear el documento.

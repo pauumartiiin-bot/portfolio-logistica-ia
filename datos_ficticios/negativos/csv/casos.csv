@@ -1,0 +1,14 @@
+﻿numero;titulo;hoja;codigos;causa_real
+1;Explicado por pedido pendiente;Cascos;CIN-M-NEG;Llegaron las 7 de PC-118 y se vendieron sin darles entrada.
+2;Parcialmente explicado;Cascos;CIN-L-NEG;"Llegaron las 4 de PC-119 sin entrada; las otras 3 vendidas no tienen documento."
+3;Explicado por traspaso en tránsito;Chaquetas;CHT-M-NEG;"La franquicia envió 5; se vendieron sin recibir el traspaso en el ERP."
+4;Devolución física sin registrar;Chaquetas;CHP-L-NEG;"Un cliente devolvió 3 sin registrar; 2 se revendieron y 1 sigue en devoluciones."
+5;Material en la tienda sin traspaso registrado;Chaquetas;CHT-L-NEG;"Una franquicia envió 6 sin traspaso; 4 se vendieron y 2 están en la tienda."
+6;Talla cruzada;Cascos;CJT-M-NEG;Llegaron 7 de la talla M y la entrada se registró en la L, que tiene 7 de más.
+7;Negativo que ya se resolvió solo;Chaquetas;CHT-S-NEG;La entrada de PC-121 se dio el 3 de noviembre, después de exportar la hoja.
+8;Sin explicar;Pantalones;PTT-M-NEG;Desconocida: se vendieron 3 de más y no hay ningún documento que lo justifique.
+9;Sin punto de partida fiable;Chaquetas;CHP-M-GRI;El stock venía de antes del periodo y no se sabe cuánto había.
+10;Código que no existe en el ERP;Cascos;CIN-XXL-NEG;La hoja trae un código que no está dado de alta.
+11;Recuento con un número absurdo;Pantalones;PTT-L-NEG;"Llegaron las 4 de PC-122 sin entrada y quedan 2; se teclearon 200."
+12;Varios artículos del mismo modelo;Cascos;CJT-S-NEG CJT-S-BLA;Llegó PC-120 con 2 y 3 unidades, y se vendieron sin darles entrada.
+13;Dos explicaciones posibles;Pantalones;PTT-S-NEG;"Se vendieron las 4 del traspaso; el pedido PC-125 aún no ha llegado."

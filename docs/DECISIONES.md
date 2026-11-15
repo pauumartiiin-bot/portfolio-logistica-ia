@@ -286,3 +286,56 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Tras la revisión de código:** el modelo rechaza también cantidades que no son un número (`nan`, infinitos), fechas con zona horaria y códigos vacíos. Un `nan` de una celda en blanco habría estropeado en silencio cualquier acumulado.
 - **Límite conocido:** el recuento apunta a su hoja solo por el nombre. Con un almacén basta; con varios almacenes y hojas del mismo nombre habría que añadir el almacén.
 - **Comprobado:** 26 tests nuevos; los 210 de la demo 01 siguen pasando (236 en total).
+
+## D-026 · Demo 02: base de datos aparte y pruebas técnicas de la Fase 1 · 2026-11-15
+- **Contexto:** D-023 dejó tres cosas sin comprobar porque probarlas habría alterado los datos de la demo 01. Pau confirmó además que la exportación de su ERP distingue el canal de las salidas (web o tienda).
+- **Hecho:** base `motodemo02` creada en los mismos contenedores, restaurada desde la copia limpia y con una copia del almacén de archivos. Tras las pruebas se volvió a restaurar: está sin datos ficticios.
+- **Probado de verdad en `motodemo02`, con el usuario de carga:**
+  - **Entrega sin stock:** se valida sin ningún aviso ni asistente y el stock queda en −7.
+  - **Entrada posterior:** al dar entrada a 7, el stock vuelve a 0 en un solo registro; Odoo compensa el negativo.
+  - **Fechas:** al escribir `date_done` en un albarán ya validado, la fecha pasa al movimiento y a sus líneas. El historial fechado se puede cargar.
+  - **Tránsito:** el usuario de carga puede activar la ubicación «Tránsito entre almacenes».
+  - **Tipos de operación:** el usuario de carga **no** puede crearlos; Odoo exige ser administrador porque cada tipo crea una secuencia de numeración.
+- **Elección:**
+  - Los dos tipos de operación de canal («Ventas web» y «Ventas tienda») los crea Pau a mano como administrador, igual que el almacén de la tienda en la demo 01 (D-008).
+  - El resto no necesita tipos propios: se distingue por las ubicaciones. De proveedor a stock es una entrada de compra; de cliente a stock, una devolución; de stock a tránsito, un traspaso de salida; de tránsito a stock, uno de entrada.
+  - **No hace falta un segundo almacén para la franquicia.** Solo interesa el extracto de nuestro almacén, y la otra mitad del traspaso es de un tercero.
+- **Supuesto confirmado:** el canal de las salidas viene en la exportación del ERP, así que el agrupado por canal no necesita plan alternativo.
+- **Queda en el contenedor:** una copia temporal de la copia limpia en `/tmp` de la base de datos (5 MB). No se pudo borrar desde aquí; desaparece al recrear el contenedor.
+
+## D-027 · Demo 01: el planificador de Odoo deshace una línea puesta a cero · 2026-11-15
+- **Contexto:** al pasar todos los tests con Odoo en marcha, fallan 2 de equivalencia de la demo 01 (las entradas y el caso 11). Sin Odoo, los 210 siguen pasando.
+- **Causa, comprobada en la base:** en la recepción en borrador `ENT-DEMO-003`, el generador deja a 0 la línea de `TEJ-38-NEG`, porque la persona registró la entrada en azul. El 12 de noviembre, al arrancar Odoo por primera vez tras la carga, la tarea diaria «Procurement: run scheduler» volvió a reservar esa línea y la dejó en 12, la cantidad pedida. La modificación consta a nombre de `__system__`.
+- **No es un fallo del código:** el test hizo su trabajo y detectó que Odoo ya no coincide con los CSV. Habría pasado igual la primera vez que se arrancara Odoo otro día.
+- **Lo que enseña:** refuerza D-015. Odoo no solo no distingue una línea contada de una copiada del pedido: además rellena por su cuenta una línea que la persona dejó a 0 en una recepción sin validar.
+- **Opciones (decide Pau; no se ha tocado nada):**
+  1. Volver a poner esa línea a 0 con el usuario de carga. Es la misma escritura que hace el generador, pero se deshará la próxima vez que corra la tarea.
+  2. Desactivar esa tarea en las dos bases de prácticas, como administrador, y después aplicar la opción 1. En este entorno no hay reglas de reabastecimiento, así que no aporta nada.
+  3. Cambiar cómo el generador representa la línea no recibida.
+- **Recomendación:** la opción 2.
+- **Para la demo 02:** de lo pendiente se leerá la cantidad pedida, no la reservada, para que la tarea no cambie el resultado.
+
+## D-028 · Demo 02: diseño del generador de datos ficticios · 2026-11-15
+- **Contexto:** la Fase 1 pide de 6 a 12 meses de movimientos, 3 hojas de negativos y recuentos, en Odoo y en CSV, con los 12 casos de evaluación. Plan aprobado por Pau.
+- **Elección:**
+  - **Una sola fuente:** `datos_ficticios/negativos/escenario.py`. De ahí salen los CSV y la carga en Odoo, como en la demo 01.
+  - **Azar con semilla fija** para las ventas corrientes: siempre salen los mismos datos y nunca se vende lo que no hay. **Las historias de los casos, a mano:** cada caso usa sus propios artículos, que llegan a cero el 10 de octubre, antes de que empiece su historia.
+  - **Tamaño:** 8 meses (marzo a octubre de 2026), 27 variantes de 6 modelos, 98 documentos y 432 movimientos. Tres hojas con 16 líneas, exportadas el 2 de noviembre.
+  - **Lo pendiente es un movimiento pendiente:** pedidos por entrar y traspasos en tránsito, sin archivos de pedidos aparte.
+  - **`movimientos.csv` solo trae el periodo**, como una exportación real; el stock sí incluye lo anterior. Así existe el caso «sin punto de partida».
+  - **El recuento trae una línea por artículo y zona, también a cero:** distingue «contado y no hay» de «no contado».
+  - **Un caso más, el 13:** un negativo con dos explicaciones posibles (pedido pendiente y traspaso en tránsito), para probar que la herramienta enseña las dos y no elige.
+- **Decidido sin respuesta de Pau:** el caso 4 (devolución sin registrar) no tiene ningún documento en el ERP, como dice su título; solo aparece al contar la zona de devoluciones. Si la oficina conociera la devolución antes de registrarla, se añadiría como movimiento pendiente.
+- **Ensayo de la carga en `motodemo02`:** tarda 50 segundos. La verificación coincide en los 27 artículos, los 21 pedidos con su fecha, los 422 movimientos hechos con su fecha, los 10 pendientes y el stock, negativos incluidos. Después se restauró la base: sigue sin datos.
+- **Dos hallazgos del ensayo:**
+  - Odoo 20 devuelve el prefijo de numeración entero (`WH/OUT/`), no solo `OUT`. La carga reconoce el tipo de operación por el último tramo.
+  - En este equipo, cada llamada a `localhost` tarda 2 segundos: Windows prueba antes la dirección IPv6, que Docker no publica, y Odoo cierra la conexión tras cada respuesta. El cliente del generador usa ahora `127.0.0.1`; la carga pasa de más de 20 minutos a 50 segundos.
+- **Tras la revisión de código:**
+  - **Cada cargador solo admite su base.** Al añadir la segunda base, el cargador de la demo 01 habría podido escribir en la de la demo 02 con solo cambiar una variable. Ahora el de la demo 01 rechaza `motodemo02` y el de la demo 02 rechaza `motodemo`.
+  - Si la carga falla a medias, dice en qué documento y avisa de que hay que restaurar la base antes de repetir.
+  - Las cantidades se escriben en los CSV sin perder decimales, y las fechas con segundos.
+  - La verificación comprueba también el tipo de cada movimiento por sus ubicaciones y la fecha prevista de lo pendiente. El ensayo se repitió con estos cambios y coincide igual.
+- **Límites:**
+  - El ensayo se hizo con las ventas de los dos canales en el tipo de entrega de serie, porque faltan los tipos «Ventas web» y «Ventas tienda», que crea Pau. La carga real, con el canal, está por hacer.
+  - El lector de la demo 01 (`odoo_adapter`) sigue usando `localhost`; por eso sus tests con Odoo tardan alrededor de un minuto. No se ha tocado.
+  - Los datos son ficticios y generados por nosotros: las historias son las que hemos imaginado, no las de un almacén real.

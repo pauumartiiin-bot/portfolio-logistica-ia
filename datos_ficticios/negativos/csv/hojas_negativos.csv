@@ -1,0 +1,17 @@
+﻿hoja;almacen;fecha_exportacion;codigo;descripcion;stock_actual
+Cascos;MotoDemo Central;2026-11-02 09:00:00;CIN-M-NEG;Casco integral Demo Ruta M Negro;-7
+Cascos;MotoDemo Central;2026-11-02 09:00:00;CIN-L-NEG;Casco integral Demo Ruta L Negro;-7
+Cascos;MotoDemo Central;2026-11-02 09:00:00;CJT-M-NEG;Casco jet Demo Urbano M Negro;-7
+Cascos;MotoDemo Central;2026-11-02 09:00:00;CJT-S-NEG;Casco jet Demo Urbano S Negro;-2
+Cascos;MotoDemo Central;2026-11-02 09:00:00;CJT-S-BLA;Casco jet Demo Urbano S Blanco;-3
+Cascos;MotoDemo Central;2026-11-02 09:00:00;CIN-XXL-NEG;Casco integral Demo Ruta XXL Negro;-1
+Chaquetas;MotoDemo Central;2026-11-02 09:00:00;CHT-M-NEG;Chaqueta textil Demo Viento M Negro;-5
+Chaquetas;MotoDemo Central;2026-11-02 09:00:00;CHP-L-NEG;Chaqueta piel Demo Clásica L Negro;-2
+Chaquetas;MotoDemo Central;2026-11-02 09:00:00;CHT-L-NEG;Chaqueta textil Demo Viento L Negro;-4
+Chaquetas;MotoDemo Central;2026-11-02 09:00:00;CHT-S-NEG;Chaqueta textil Demo Viento S Negro;-3
+Chaquetas;MotoDemo Central;2026-11-02 09:00:00;CHP-M-GRI;Chaqueta piel Demo Clásica M Gris;-1
+Pantalones;MotoDemo Central;2026-11-02 09:00:00;PTT-M-NEG;Pantalón textil Demo Viento M Negro;-3
+Pantalones;MotoDemo Central;2026-11-02 09:00:00;PTT-L-NEG;Pantalón textil Demo Viento L Negro;-2
+Pantalones;MotoDemo Central;2026-11-02 09:00:00;PTV-42-AZU;Pantalón vaquero Demo Ciudad 42 Azul;-6
+Pantalones;MotoDemo Central;2026-11-02 09:00:00;PTV-40-AZU;Pantalón vaquero Demo Ciudad 40 Azul;-2
+Pantalones;MotoDemo Central;2026-11-02 09:00:00;PTT-S-NEG;Pantalón textil Demo Viento S Negro;-4

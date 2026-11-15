@@ -5,18 +5,27 @@ Formato: punto y coma, UTF-8 (con o sin BOM), una fila por línea de documento. 
 """
 
 import csv
+from datetime import datetime
 from pathlib import Path
 
 from comun.modelo import (
     Articulo,
+    Canal,
     DatosErp,
     Entrada,
     EstadoEntrada,
+    EstadoMovimiento,
+    HojaNegativos,
     LineaEntrada,
+    LineaHojaNegativos,
     LineaPedido,
+    LineaRecuento,
+    MovimientoStock,
     PedidoCompra,
     Proveedor,
+    Recuento,
     StockUbicacion,
+    TipoMovimiento,
     Ubicacion,
 )
 
@@ -99,4 +108,82 @@ def leer(carpeta: Path) -> DatosErp:
         pedidos=_leer_pedidos(carpeta / "pedidos.csv"),
         entradas=_leer_entradas(carpeta / "entradas.csv"),
         stock=leer_stock(carpeta / "stock_final.csv"),
+    )
+
+
+def _leer_proveedores(ruta: Path) -> tuple[Proveedor, ...]:
+    return tuple(Proveedor(codigo=f["codigo"], nombre=f["nombre"]) for f in _filas(ruta))
+
+
+def _leer_ubicaciones(ruta: Path) -> tuple[Ubicacion, ...]:
+    return tuple(Ubicacion(codigo=f["codigo"], almacen=f["almacen"]) for f in _filas(ruta))
+
+
+def leer_movimientos(ruta: Path) -> tuple[MovimientoStock, ...]:
+    """Una fila por línea de documento, con la cantidad con signo: positiva si entra y negativa si sale."""
+    return tuple(
+        MovimientoStock(
+            fecha=datetime.fromisoformat(f["fecha"]),
+            ref_interna=f["ref_interna"],
+            almacen=f["almacen"],
+            tipo=TipoMovimiento(f["tipo"]),
+            cantidad=float(f["cantidad"]),
+            documento=f["documento"],
+            estado=EstadoMovimiento(f["estado"]),
+            canal=Canal(f["canal"]) if f["canal"] else None,
+            documento_base=_vacio_a_none(f["documento_base"]),
+        )
+        for f in _filas(ruta)
+    )
+
+
+def _unico(lineas: list[dict[str, str]], campo: str, documento: str) -> str:
+    """Dato de cabecera repetido en cada línea: si no es el mismo en todas, el archivo está mal y se dice."""
+    valores = {linea[campo] for linea in lineas}
+    if len(valores) != 1:
+        raise ValueError(f"«{documento}» trae varios valores de {campo}: {sorted(valores)}")
+    return valores.pop()
+
+
+def leer_hojas_negativos(ruta: Path) -> tuple[HojaNegativos, ...]:
+    return tuple(
+        HojaNegativos(
+            nombre=nombre,
+            almacen=_unico(lineas, "almacen", nombre),
+            fecha_exportacion=datetime.fromisoformat(_unico(lineas, "fecha_exportacion", nombre)),
+            lineas=tuple(
+                LineaHojaNegativos(codigo=l["codigo"], descripcion=l["descripcion"], stock_actual=float(l["stock_actual"]))
+                for l in lineas
+            ),
+        )
+        for nombre, lineas in _agrupar(_filas(ruta), "hoja").items()
+    )
+
+
+def leer_recuentos(ruta: Path) -> tuple[Recuento, ...]:
+    return tuple(
+        Recuento(
+            hoja=nombre,
+            fecha=datetime.fromisoformat(_unico(lineas, "fecha", nombre)),
+            lineas=tuple(
+                LineaRecuento(codigo=l["codigo"], zona=l["zona"], cantidad=float(l["cantidad"])) for l in lineas
+            ),
+        )
+        for nombre, lineas in _agrupar(_filas(ruta), "hoja").items()
+    )
+
+
+def leer_negativos(carpeta: Path) -> DatosErp:
+    """Lee la exportación de la demo 02: artículos, stock actual e historial de movimientos del periodo.
+
+    No trae pedidos ni entradas aparte: lo pendiente de entrar viene como movimiento en estado «pendiente».
+    """
+    return DatosErp(
+        proveedores=_leer_proveedores(carpeta / "proveedores.csv"),
+        articulos=_leer_articulos(carpeta / "articulos.csv"),
+        ubicaciones=_leer_ubicaciones(carpeta / "ubicaciones.csv"),
+        pedidos=(),
+        entradas=(),
+        stock=leer_stock(carpeta / "stock.csv"),
+        movimientos=leer_movimientos(carpeta / "movimientos.csv"),
     )

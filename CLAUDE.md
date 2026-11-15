@@ -43,6 +43,7 @@ portfolio-logistica-ia/
       odoo_adapter.py        # API JSON-2 de Odoo
     llm.py                   # proveedor de LLM intercambiable
   datos_ficticios/           # generador: carga en Odoo y exporta CSV
+    negativos/               # escenario de la demo 02: movimientos, hojas, recuentos, CSV y carga
   demos/
     demo_01_verificacion_entradas/
       logica.py              # reglas (sin IA)
@@ -51,7 +52,7 @@ portfolio-logistica-ia/
       casos/                 # albaranes de prueba + resultado esperado
       evaluacion.py
       README.md              # ficha de portfolio de la demo
-    demo_02_conciliacion_negativos/  # estructura por definir en su Fase 0
+    demo_02_conciliacion_negativos/  # de momento solo la ficha; reglas, IA y pantalla en sus fases
   docs/
     BITACORA.md
     DECISIONES.md
@@ -204,10 +205,9 @@ Sin inventarios periódicos, sumar 12 meses de movimientos no cuadra si no se pa
 Que la IA ocupe poco es deliberado: lo que tiene regla fija va en código. Debe quedar explicado así en la ficha de la demo.
 
 ### Supuestos pendientes de confirmar
-1. Las salidas se pueden distinguir por canal (web, tienda, traspaso) en la exportación del ERP. Si no, se agrupan por tipo de documento.
-2. El negativo aparece sobre todo porque una salida se registra antes de que se dé entrada al material.
+1. El negativo aparece sobre todo porque una salida se registra antes de que se dé entrada al material.
 
-Confirmado por Pau el 14 nov (D-024): la hoja solo trae el stock actual (no hay «stock teórico»), y las tres zonas pertenecen a un solo almacén del ERP.
+Confirmado por Pau: la hoja solo trae el stock actual (no hay «stock teórico») y las tres zonas pertenecen a un solo almacén del ERP (14 nov, D-024); la exportación del ERP distingue el canal de las salidas, web o tienda (15 nov, D-026).
 
 ### Casos de evaluación (mínimo)
 1. Explicado por pedido pendiente (el −7 con 7 pendientes).
@@ -245,5 +245,6 @@ Hitos orientativos: fases 0–3 hacia el 26 de noviembre de 2026, antes de la te
 - Demo 01 · Pendiente: grabar el vídeo y decidir qué se publica en GitHub (`CLAUDE.md`, correo de los commits).
 - Demo de la PDA (codificación de material nuevo): cancelada el 14 nov (D-022). La PDA del ERP ya permite codificar; el problema es de adopción y va como propuesta de proceso. Solo hubo diseño y comprobaciones el 12 nov (D-019 a D-021); sin código. La regla 3 no cambia.
 - Demo 02 · Conciliación de stock negativo · Fase 0: terminada el 14 nov (comprobaciones en Odoo, D-023; decisiones de Pau, D-024; modelo común ampliado y carpeta de la demo, D-025). Sin instalar nada.
-- Siguiente: Fase 1 de la demo 02 (base de datos de Odoo aparte, datos ficticios con historial fechado y un almacén de franquicia para los traspasos).
-- Las API keys de Odoo caducan el 3 dic: renovarlas al empezar la Fase 1, cuando exista la base nueva (son por base de datos).
+- Demo 02 · Fase 1: generador y CSV hechos el 15 nov (D-026 y D-028): escenario de 8 meses con los 12 casos y uno más, CSV en `datos_ficticios/negativos/csv/`, carga y verificación de Odoo ensayadas en `motodemo02` (45 s, todo coincide salvo el canal). **Falta la carga real**, que espera a Pau: crear a mano los tipos de operación «Ventas web» y «Ventas tienda», crear las claves de `motodemo02` y rellenar las tres variables nuevas de `.env` (pasos en `odoo/README.md`).
+- Demo 01 · Aviso: con Odoo en marcha fallan 2 tests de equivalencia porque el planificador de Odoo rellenó una línea puesta a 0 (D-027). Pendiente de que Pau elija cómo arreglarlo. Sin Odoo pasan todos.
+- Las API keys de Odoo caducan el 3 dic y son por base de datos: cuatro claves nuevas (lectura y carga en `motodemo` y en `motodemo02`).

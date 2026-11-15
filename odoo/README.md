@@ -46,3 +46,40 @@ Invoke-Expression "$c cp odoo/copias/motodemo-limpia.dump db:/tmp/motodemo-limpi
 Invoke-Expression "$c exec -T db sh -c 'dropdb -U `$POSTGRES_USER motodemo && createdb -U `$POSTGRES_USER motodemo && pg_restore -U `$POSTGRES_USER -d motodemo --no-owner /tmp/motodemo-limpia.dump'"
 Invoke-Expression "$c start web"
 ```
+
+## Base de la demo 02 (`motodemo02`)
+
+La demo 02 carga ocho meses de movimientos. En `motodemo` rompería el test de equivalencia de la demo 01, así que usa una base aparte en los mismos contenedores (D-026). Con dos bases, Odoo pregunta cuál abrir en `http://localhost:8069/web/database/selector`.
+
+### Crearla desde la copia limpia
+
+Desde la raíz del repositorio, en PowerShell, con los contenedores en marcha:
+
+```powershell
+$c = "docker compose --env-file .env -f odoo/docker-compose.yml"
+Invoke-Expression "$c cp odoo/copias/motodemo-limpia.dump db:/tmp/motodemo-limpia.dump"
+Invoke-Expression "$c exec -T db sh -c 'createdb -U `$POSTGRES_USER motodemo02 && pg_restore -U `$POSTGRES_USER -d motodemo02 --no-owner /tmp/motodemo-limpia.dump'"
+Invoke-Expression "$c exec -T web sh -c 'cp -r /var/lib/odoo/filestore/motodemo /var/lib/odoo/filestore/motodemo02'"
+```
+
+La primera línea copia la copia limpia dentro del contenedor, la segunda crea la base y la restaura, y la tercera copia los archivos de Odoo para la base nueva. La copia trae los almacenes, los usuarios y sus claves del 4 de noviembre.
+
+Para volver a dejarla limpia (**borra todo lo de `motodemo02`**, también los tipos de operación y las claves creados a mano):
+
+```powershell
+$c = "docker compose --env-file .env -f odoo/docker-compose.yml"
+Invoke-Expression "$c stop web"
+Invoke-Expression "$c exec -T db sh -c 'dropdb -U `$POSTGRES_USER motodemo02 && createdb -U `$POSTGRES_USER motodemo02 && pg_restore -U `$POSTGRES_USER -d motodemo02 --no-owner /tmp/motodemo-limpia.dump'"
+Invoke-Expression "$c start web"
+```
+
+### Puesta en marcha
+
+1. **Tipos de operación de canal.** Como administrador, en Inventario → Configuración → Tipos de operaciones → Nuevo, crear dos de tipo Entrega en el almacén central (`WH`): «Ventas web» con prefijo de secuencia `WEB` y «Ventas tienda» con prefijo `TPV`. El usuario de carga no puede crearlos (D-026). La carga los reconoce por el prefijo, venga como `WEB` o como `WH/WEB/`.
+2. **API keys.** Entrando en `motodemo02` con cada usuario: Mi perfil → Seguridad de la cuenta → Nueva clave API. Guardarlas en `.env` como `ODOO_API_KEY_LECTURA_NEGATIVOS` y `ODOO_API_KEY_CARGA_NEGATIVOS`, y poner `ODOO_DB_NEGATIVOS=motodemo02`.
+3. **Carga.** `.venv\Scripts\python -m datos_ficticios.negativos.cargar_odoo`. Tarda alrededor de un minuto y no carga dos veces.
+4. **Verificación.** `.venv\Scripts\python -m datos_ficticios.negativos.verificar_carga` debe terminar con «Resultado: todo correcto».
+
+### La tarea diaria de planificación
+
+Odoo ejecuta cada día «Procurement: run scheduler», que vuelve a reservar las líneas de las recepciones sin validar. En `motodemo` deshizo una línea que el generador de la demo 01 deja a 0 (D-027). En un entorno de prácticas sin reglas de reabastecimiento no aporta nada: se puede desactivar como administrador, con el modo desarrollador, en Ajustes → Técnico → Acciones planificadas.

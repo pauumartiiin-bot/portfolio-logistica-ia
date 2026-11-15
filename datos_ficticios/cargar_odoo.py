@@ -82,7 +82,7 @@ def crear_plantilla(odoo: ClienteOdoo, modelo: catalogo.Modelo, talla: tuple, co
     )
 
 
-def _variantes_por_valores(odoo: ClienteOdoo, id_plantilla: int) -> dict[frozenset, int]:
+def variantes_por_valores(odoo: ClienteOdoo, id_plantilla: int) -> dict[frozenset, int]:
     """Devuelve {(valores de atributo de la variante): id de product.product}."""
     variantes = odoo.buscar(
         "product.product", [["product_tmpl_id", "=", id_plantilla]], ["id", "product_template_attribute_value_ids"]
@@ -107,7 +107,7 @@ def crear_articulos(odoo: ClienteOdoo, id_proveedores: dict[str, int]) -> dict[s
     id_variantes = {}
     for modelo in catalogo.MODELOS:
         id_plantilla = crear_plantilla(odoo, modelo, atributo_talla, atributo_color)
-        variantes = _variantes_por_valores(odoo, id_plantilla)
+        variantes = variantes_por_valores(odoo, id_plantilla)
         for articulo in (a for a in articulos if a.descripcion == modelo.descripcion):
             id_variante = variantes[frozenset((articulo.talla, articulo.color))]
             odoo.modificar(

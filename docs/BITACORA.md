@@ -12,6 +12,26 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-15 · Demo 02 · Fase 1 (generador y CSV hechos; falta la carga real en Odoo)
+- **Qué hicimos:**
+  - Crear la base `motodemo02` en los mismos contenedores, desde la copia limpia.
+  - Probar en ella lo que faltaba: una entrega sin stock deja el stock en negativo sin avisar, la fecha de un albarán validado se puede cambiar y el usuario de carga no puede crear tipos de operación.
+  - Escribir el escenario ficticio: 8 meses, 27 variantes, 98 documentos y 432 movimientos, con los 12 casos de evaluación y uno más.
+  - Exportarlo a CSV y leerlo de vuelta con el adaptador.
+  - Escribir la carga en Odoo y su verificación, y ensayarlas dos veces contra `motodemo02`.
+- **Resultado:** pasan 334 tests sin conexión (los 210 de la demo 01 y 124 de la demo 02). El ensayo de la carga tarda 45 segundos y la verificación coincide en artículos, pedidos, movimientos con su tipo y su fecha, pendientes y stock. Solo falla el canal, porque faltan los dos tipos de operación que crea Pau. La base quedó restaurada, sin datos.
+- **Decisiones:** D-026 (base aparte y pruebas técnicas), D-027 (el planificador de Odoo y la demo 01) y D-028 (diseño del generador). Pau confirmó que la exportación de su ERP distingue el canal de las salidas.
+- **Errores y cómo se resolvieron:**
+  - Con Odoo en marcha fallan 2 tests de equivalencia de la demo 01: la tarea diaria de planificación rellenó una línea que el generador deja a 0. No es un fallo del código y no se ha tocado; espera la decisión de Pau (D-027).
+  - El primer ensayo de la carga iba a tardar más de 20 minutos. Cada llamada a `localhost` costaba 2 segundos; con `127.0.0.1` la carga tarda 45 segundos.
+  - Odoo devuelve el prefijo del tipo de operación entero (`WH/OUT/`), no `OUT`: la carga lo reconoce por el último tramo.
+  - La herramienta no dejó borrar un archivo temporal dentro del contenedor de la base de datos; quedan 5 MB que desaparecen al recrearlo.
+  - La revisión de código encontró que, al admitir la segunda base, el cargador de la demo 01 podía escribir en la de la demo 02. Ahora cada cargador solo admite la suya. También: aviso claro si la carga falla a medias, cantidades sin perder decimales y una verificación más estricta. Cada arreglo, con su test.
+- **Qué he aprendido:** lo que hace el sistema por su cuenta (una tarea planificada) también cambia los datos; antes de dar por lenta una herramienta hay que medir dónde se va el tiempo; un permiso que parece de sobra (crear tipos de operación) puede exigir ser administrador.
+- **Pendiente:** crear a mano en `motodemo02` los tipos «Ventas web» y «Ventas tienda» y las claves nuevas, rellenar las tres variables de `.env` y lanzar la carga y la verificación reales; decidir qué se hace con la demo 01 (D-027); confirmar si la oficina conoce una devolución antes de registrarla (caso 4).
+- **Tiempo invertido:** 58 min, de 17:31 a 18:29. Criterio de Pau: horas tomadas de la conversación. Incluye unos 10 minutos de espera por el primer ensayo de la carga.
+- **Siguiente paso:** carga real en Odoo y, después, Fase 2: reglas de la conciliación con los CSV.
+
 ## 2026-11-14 · Demo 02 · Fase 0 (terminada) y cierre de la demo de la PDA
 - **Qué hicimos:**
   - Cancelar la demo de la PDA: el 13 de noviembre Pau comprobó en el trabajo que la PDA del ERP ya permite codificar productos.
