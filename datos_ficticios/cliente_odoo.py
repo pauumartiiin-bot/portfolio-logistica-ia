@@ -11,6 +11,8 @@ from urllib.parse import urlparse
 import httpx
 from dotenv import load_dotenv
 
+from comun.adaptadores.odoo_adapter import direccion_directa
+
 BASE_DEMO_01 = "motodemo"
 BASE_DEMO_02 = "motodemo02"
 """Cada demo tiene su base en el Odoo local, y cada cargador solo admite la suya."""
@@ -33,19 +35,6 @@ def comprobar_destino(url: str, base_datos: str, base_admitida: str = BASE_DEMO_
         raise ValueError(f"Solo se admite un Odoo local, por http y sin usuario en la dirección, no {partes.hostname}")
     if base_datos != base_admitida:
         raise ValueError(f"Aquí solo se admite la base {base_admitida}, no {base_datos}")
-
-
-def direccion_directa(url: str) -> str:
-    """Cambia «localhost» por 127.0.0.1, que es donde Docker publica Odoo.
-
-    En Windows, «localhost» prueba antes la dirección IPv6 y espera unos dos segundos en cada llamada,
-    porque Odoo cierra la conexión tras cada respuesta. Con cientos de llamadas, la carga pasa de minutos a segundos.
-    """
-    partes = urlparse(url)
-    if partes.hostname != "localhost":
-        return url
-    puerto = f":{partes.port}" if partes.port else ""
-    return partes._replace(netloc=f"127.0.0.1{puerto}").geturl()
 
 
 def _leer_variable(nombre: str) -> str:

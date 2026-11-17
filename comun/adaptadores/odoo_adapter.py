@@ -6,19 +6,30 @@ clave del usuario de lectura (ver docs/DECISIONES.md, D-002 y D-015).
 Qué cuenta como «entrada»: toda recepción sin validar o validada. Odoo no permite saber si una recepción sin
 validar se ha contado: cambiar una cantidad en pantalla no marca la línea como recogida (`picked`), comprobado
 por Pau el 11 nov. Por eso qué recepción se revisa lo elige la persona (ver D-015).
+
+Para la demo 02, `leer_negativos` lee además el historial de movimientos de un almacén, como una exportación
+del ERP desde una fecha: el tipo de cada movimiento sale de dónde viene y adónde va el material, y el canal de
+una venta, de su tipo de operación (ver D-031). Si algo no se puede traducir sin riesgo de dar una cifra falsa
+(un movimiento de un tipo desconocido, una unidad distinta de la del artículo, un artículo que no se ve),
+la lectura se detiene con un aviso en vez de seguir: falla cerrada.
 """
 
 import os
 from collections import Counter, defaultdict
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
+from urllib.parse import urlparse
 
 import httpx
 from dotenv import load_dotenv
 
 from comun.modelo import (
     Articulo,
+    Canal,
     DatosErp,
+    EstadoMovimiento,
+    MovimientoStock,
     Entrada,
     EstadoEntrada,
     LineaEntrada,
@@ -26,6 +37,7 @@ from comun.modelo import (
     PedidoCompra,
     Proveedor,
     StockUbicacion,
+    TipoMovimiento,
     Ubicacion,
 )
 
@@ -36,6 +48,27 @@ ATRIBUTO_COLOR = "Color"
 ESTADOS_DE_ENTRADA = {"assigned": EstadoEntrada.BORRADOR, "done": EstadoEntrada.CONTABILIZADA}
 ESTADOS_DE_PEDIDO = ("purchase", "done")
 SEGUNDOS_DE_ESPERA = 60
+TIPO_SEGUN_UBICACIONES = {
+    ("supplier", "internal"): TipoMovimiento.ENTRADA_COMPRA,
+    ("customer", "internal"): TipoMovimiento.DEVOLUCION_CLIENTE,
+    ("internal", "customer"): TipoMovimiento.SALIDA_VENTA,
+    ("internal", "transit"): TipoMovimiento.TRASPASO_SALIDA,
+    ("transit", "internal"): TipoMovimiento.TRASPASO_ENTRADA,
+    ("inventory", "internal"): TipoMovimiento.AJUSTE,
+    ("internal", "inventory"): TipoMovimiento.AJUSTE,
+    ("internal", "supplier"): TipoMovimiento.DEVOLUCION_PROVEEDOR,
+}
+"""De dónde viene y adónde va el material dice qué movimiento es.
+
+Una ubicación interna de otro almacén, de otra compañía o sin almacén cuenta como tránsito. Entre dos zonas
+del mismo almacén (por ejemplo, la recepción en dos pasos) el stock del almacén no cambia y no se cuenta.
+"""
+FORMATO_FECHA_ODOO = "%Y-%m-%d %H:%M:%S"
+MAXIMO_EN_UN_AVISO = 5
+CANALES_POR_CODIGO = {"WEB": Canal.WEB, "TPV": Canal.TIENDA}
+"""Código corto del tipo de operación de cada canal de venta (se crean a mano en Odoo; ver odoo/README.md)."""
+ESTADOS_HECHOS = frozenset({"done"})
+ESTADOS_PENDIENTES = frozenset({"waiting", "confirmed", "partially_available", "assigned"})
 
 
 class ErrorOdoo(Exception):
@@ -46,20 +79,40 @@ class Lector(Protocol):
     def buscar(self, modelo: str, dominio: list, campos: list[str]) -> list[dict]: ...
 
 
+def direccion_directa(url: str) -> str:
+    """Cambia «localhost» por 127.0.0.1, que es donde Docker publica Odoo.
+
+    En Windows, «localhost» prueba antes la dirección IPv6 y espera unos dos segundos en cada llamada,
+    porque Odoo cierra la conexión tras cada respuesta. Con cientos de llamadas, pasa de minutos a segundos.
+    """
+    partes = urlparse(url)
+    if partes.hostname != "localhost":
+        return url
+    puerto = f":{partes.port}" if partes.port else ""
+    return partes._replace(netloc=f"127.0.0.1{puerto}").geturl()
+
+
+def codigo_corto(prefijo: str | bool | None) -> str:
+    """De «WH/OUT/» saca «OUT». Odoo devuelve el prefijo entero de la numeración, o False si no hay."""
+    return str(prefijo or "").strip("/").split("/")[-1].upper()
+
+
 class LectorOdoo:
     def __init__(self, url: str, base_datos: str, clave: str, http: httpx.Client | None = None) -> None:
         self._http = http or httpx.Client(
-            base_url=url,
+            base_url=direccion_directa(url),
             headers={"Authorization": f"bearer {clave}", "X-Odoo-Database": base_datos},
             timeout=SEGUNDOS_DE_ESPERA,
         )
 
     @classmethod
-    def desde_env(cls) -> "LectorOdoo":
+    def desde_env(cls, variable_base: str = "ODOO_DB", variable_clave: str = "ODOO_API_KEY_LECTURA") -> "LectorOdoo":
+        """Cada base tiene sus claves: la de la demo 02 usa ODOO_DB_NEGATIVOS y ODOO_API_KEY_LECTURA_NEGATIVOS."""
         load_dotenv(RAIZ_DEL_REPOSITORIO / ".env")
-        valores = [os.getenv(nombre, "").strip() for nombre in ("ODOO_URL", "ODOO_DB", "ODOO_API_KEY_LECTURA")]
+        nombres = ("ODOO_URL", variable_base, variable_clave)
+        valores = [os.getenv(nombre, "").strip() for nombre in nombres]
         if not all(valores):
-            raise ErrorOdoo("Faltan ODOO_URL, ODOO_DB u ODOO_API_KEY_LECTURA en .env")
+            raise ErrorOdoo(f"Faltan {', '.join(nombres)} en .env")
         return cls(*valores)
 
     def llamar(self, modelo: str, metodo: str, **argumentos: Any) -> Any:
@@ -295,3 +348,169 @@ def leer_stock_antes_de_entradas(lector: Lector) -> dict[str, tuple[StockUbicaci
         previas = [l for l in historial if l["date"] <= r["date_done"] and l["picking_id"] != r["id"]]
         antes[r["name"]] = _stock_segun_historial(previas, referencias, ubicaciones)
     return antes
+
+
+# --- Demo 02: historial de movimientos de un almacén
+
+
+def _fecha(valor: str) -> datetime:
+    return datetime.fromisoformat(valor)
+
+
+def _almacen(lector: Lector, codigo_almacen: str) -> dict:
+    almacenes = [a for a in lector.buscar("stock.warehouse", [["code", "=", codigo_almacen]], ["id", "name", "code"]) if a["code"] == codigo_almacen]
+    if len(almacenes) != 1:
+        raise ErrorOdoo(f"No hay un único almacén con código {codigo_almacen}")
+    return almacenes[0]
+
+
+def _usos(lector: Lector, id_almacen: int) -> dict[int, str]:
+    """Uso de cada ubicación visto desde el almacén: una ubicación interna de otro almacén cuenta como tránsito."""
+    usos = {}
+    for u in lector.buscar("stock.location", [], ["id", "usage", "warehouse_id"]):
+        if u["usage"] == "internal":
+            usos[u["id"]] = "internal" if u["warehouse_id"] == id_almacen else "transit"
+        else:
+            usos[u["id"]] = u["usage"]
+    return usos
+
+
+def _pedido_de_cada_linea(lector: Lector, ids_de_linea: set[int]) -> dict[int, str]:
+    if not ids_de_linea:
+        return {}
+    lineas = lector.buscar("purchase.order.line", [["id", "in", sorted(ids_de_linea)]], ["id", "order_id"])
+    ids_de_pedido = sorted({l["order_id"] for l in lineas if l["order_id"]})
+    pedidos = _por_id(lector.buscar("purchase.order", [["id", "in", ids_de_pedido]], ["id", "name"]), "name") if ids_de_pedido else {}
+    return {l["id"]: pedidos.get(l["order_id"]) for l in lineas}
+
+
+def _canales(lector: Lector, canales: dict[str, Canal]) -> dict[int, Canal]:
+    tipos = lector.buscar("stock.picking.type", [], ["id", "sequence_code"])
+    return {t["id"]: canales[codigo_corto(t["sequence_code"])] for t in tipos if codigo_corto(t["sequence_code"]) in canales}
+
+
+def _unidades(lector: Lector) -> dict[int, Any]:
+    return {v["id"]: v["uom_id"] for v in lector.buscar("product.product", [], ["id", "uom_id"])}
+
+
+def _cita(m: dict, contexto: dict) -> str:
+    albaran = contexto["albaranes"].get(m["picking_id"], {})
+    return albaran.get("name") or m["reference"] or f"movimiento {m['id']}"
+
+
+def _problema(m: dict, contexto: dict) -> str | None:
+    """Lo que impide traducir un movimiento sin riesgo de dar una cifra falsa. None si no hay problema."""
+    usos = contexto["usos"]
+    origen, destino = usos.get(m["location_id"]), usos.get(m["location_dest_id"])
+    if (origen == "internal") == (destino == "internal"):
+        return None  # entre zonas del mismo almacén, o fuera de él: no cambia su stock
+    if (origen, destino) not in TIPO_SEGUN_UBICACIONES:
+        return f"de {origen} a {destino}"
+    if m["product_id"] not in contexto["referencias"]:
+        return "artículo que la clave de lectura no ve"
+    if m["uom_id"] != contexto["unidades"].get(m["product_id"]):
+        return "en una unidad distinta de la del artículo"
+    return None
+
+
+def _movimiento(m: dict, contexto: dict) -> MovimientoStock | None:
+    """Un `stock.move` de Odoo en el modelo común, o None si no mueve el stock de este almacén."""
+    tipo = TIPO_SEGUN_UBICACIONES.get((contexto["usos"].get(m["location_id"]), contexto["usos"].get(m["location_dest_id"])))
+    if tipo is None:
+        return None
+    hecho = m["state"] in ESTADOS_HECHOS
+    unidades = m["quantity"] if hecho else m["product_uom_qty"]
+    if not unidades:
+        return None
+    albaran = contexto["albaranes"].get(m["picking_id"], {})
+    signo = 1 if contexto["usos"].get(m["location_dest_id"]) == "internal" else -1
+    tipo_de_operacion = albaran.get("picking_type_id") or m["picking_type_id"]
+    return MovimientoStock(
+        fecha=_fecha(m["date"] if hecho else albaran.get("scheduled_date") or m["date"]),
+        ref_interna=contexto["referencias"][m["product_id"]],
+        almacen=contexto["almacen"],
+        tipo=tipo,
+        cantidad=signo * unidades,
+        documento=_cita(m, contexto),
+        estado=EstadoMovimiento.HECHO if hecho else EstadoMovimiento.PENDIENTE,
+        canal=contexto["canales"].get(tipo_de_operacion) if tipo == TipoMovimiento.SALIDA_VENTA else None,
+        documento_base=contexto["pedidos"].get(m["purchase_line_id"]) if m["purchase_line_id"] else None,
+    )
+
+
+def dominio_de_movimientos(id_almacen: int, desde: datetime) -> list:
+    """Hechos desde la fecha y todo lo pendiente, que tocan una ubicación del almacén por un lado o por el otro."""
+    pendientes = sorted(ESTADOS_PENDIENTES)
+    return [
+        ["state", "in", sorted(ESTADOS_HECHOS | ESTADOS_PENDIENTES)],
+        "|", ["location_id.warehouse_id", "=", id_almacen], ["location_dest_id.warehouse_id", "=", id_almacen],
+        "|", ["state", "in", pendientes], ["date", ">=", desde.strftime(FORMATO_FECHA_ODOO)],
+    ]
+
+
+def _movimientos(lector: Lector, almacen: dict, referencias: dict[int, str], desde: datetime, canales: dict[str, Canal]) -> tuple[MovimientoStock, ...]:
+    campos = [
+        "id", "picking_id", "picking_type_id", "product_id", "uom_id", "product_uom_qty", "quantity",
+        "location_id", "location_dest_id", "date", "state", "purchase_line_id", "reference",
+    ]
+    filas = [
+        m
+        for m in lector.buscar("stock.move", dominio_de_movimientos(almacen["id"], desde), campos)
+        if m["state"] in ESTADOS_PENDIENTES or (m["state"] in ESTADOS_HECHOS and _fecha(m["date"]) >= desde)
+    ]
+    ids_de_albaran = sorted({m["picking_id"] for m in filas if m["picking_id"]})
+    contexto = {
+        "almacen": almacen["name"],
+        "usos": _usos(lector, almacen["id"]),
+        "referencias": referencias,
+        "unidades": _unidades(lector),
+        "albaranes": {
+            a["id"]: a
+            for a in (
+                lector.buscar("stock.picking", [["id", "in", ids_de_albaran]], ["id", "name", "picking_type_id", "scheduled_date"])
+                if ids_de_albaran
+                else []
+            )
+        },
+        "pedidos": _pedido_de_cada_linea(lector, {m["purchase_line_id"] for m in filas if m["purchase_line_id"]}),
+        "canales": _canales(lector, canales),
+    }
+    problemas = [(f"{_cita(m, contexto)}: {p}") for m in filas if (p := _problema(m, contexto))]
+    if problemas:
+        resto = f" y {len(problemas) - MAXIMO_EN_UN_AVISO} más" if len(problemas) > MAXIMO_EN_UN_AVISO else ""
+        raise ErrorOdoo(
+            "Hay movimientos que no se pueden traducir sin riesgo de dar una cifra falsa: "
+            f"{'; '.join(problemas[:MAXIMO_EN_UN_AVISO])}{resto}. Revisa D-031."
+        )
+    movimientos = (_movimiento(m, contexto) for m in filas)
+    return tuple(sorted((m for m in movimientos if m is not None), key=lambda m: (m.fecha, m.documento, m.ref_interna)))
+
+
+def leer_negativos(
+    lector: Lector, desde: datetime, codigo_almacen: str = "WH", canales: dict[str, Canal] = CANALES_POR_CODIGO
+) -> DatosErp:
+    """Lo que la demo 02 necesita de un almacén: artículos, stock actual y movimientos desde una fecha.
+
+    Como una exportación del ERP: no trae nada hecho antes de `desde`, ni pedidos ni entradas aparte. Lo pendiente
+    de registrar llega siempre, aunque esté previsto antes de `desde`, con la cantidad pedida y la fecha prevista.
+    Las fechas son las que guarda Odoo, en UTC (ver D-031).
+    """
+    almacen = _almacen(lector, codigo_almacen)
+    referencias = _referencias(lector)
+    ubicaciones = {i: u for i, u in _ubicaciones_internas(lector).items() if u["warehouse_id"] == almacen["id"]}
+    codigos_proveedor = _proveedores(lector)
+    return DatosErp(
+        proveedores=tuple(
+            Proveedor(codigo=f["ref"] or str(f["id"]), nombre=f["name"])
+            for f in lector.buscar("res.partner", [["supplier_rank", ">", 0]], ["id", "ref", "name"])
+        ),
+        articulos=_articulos(lector, codigos_proveedor),
+        ubicaciones=tuple(
+            Ubicacion(codigo=u["complete_name"], almacen=almacen["name"]) for u in ubicaciones.values() if u.get("active", True)
+        ),
+        pedidos=(),
+        entradas=(),
+        stock=_stock(lector, referencias, ubicaciones),
+        movimientos=_movimientos(lector, almacen, referencias, desde, canales),
+    )
+

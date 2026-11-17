@@ -15,6 +15,7 @@ from datetime import datetime
 
 import httpx
 
+from comun.adaptadores.odoo_adapter import codigo_corto
 from comun.modelo import Canal, EstadoMovimiento, TipoMovimiento
 from datos_ficticios import cargar_odoo as demo_01
 from datos_ficticios.cliente_odoo import BASE_DEMO_02, ClienteOdoo, ErrorOdoo
@@ -65,11 +66,6 @@ def agrupar_por_cantidad(movimientos: list[dict]) -> dict[float, list[int]]:
     for movimiento in movimientos:
         grupos.setdefault(movimiento["product_uom_qty"], []).append(movimiento["id"])
     return grupos
-
-
-def codigo_corto(prefijo: str | bool | None) -> str:
-    """De «WH/OUT/» saca «OUT». Odoo devuelve el prefijo entero de la numeración, o False si no hay."""
-    return str(prefijo or "").strip("/").split("/")[-1].upper()
 
 
 def elegir_tipos(filas: list[dict]) -> tuple[int, int, dict[Canal, int]]:

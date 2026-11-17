@@ -1,6 +1,6 @@
 # Demo 02 · Conciliación de stock negativo
 
-> **En construcción.** Fases 0 a 3 terminadas: datos ficticios cargados en Odoo 20 Community, reglas de la conciliación con CSV y la IA para hipótesis y causas. Faltan el adaptador de Odoo y la pantalla. Todos los datos son ficticios.
+> **En construcción.** Fases 0 a 4 terminadas: datos ficticios cargados en Odoo 20 Community, reglas de la conciliación, IA para hipótesis y causas, y lectura de Odoo en solo lectura con el mismo resultado que con CSV. Falta la pantalla. Todos los datos son ficticios.
 
 ## El problema
 
@@ -44,3 +44,5 @@ Desde la raíz del repositorio:
 ```
 
 Saca una tabla con la previsión antes de contar, el veredicto después, las unidades sin explicar y las acciones propuestas de cada línea, y termina con «Resultado: todo lo esperado».
+
+Con `--fuente odoo`, el stock y los movimientos se leen de Odoo 20 Community (base `motodemo02`, solo lectura) en lugar de los CSV, y el resultado es el mismo. Probado con Odoo 20 Community en local.

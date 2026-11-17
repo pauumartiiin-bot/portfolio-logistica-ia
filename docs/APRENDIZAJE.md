@@ -200,3 +200,15 @@ Si los casos reservados son copias de los de ajuste con otros números, aprobar 
 ### Sesgo de un modelo
 Una preferencia sistemática que no sale de los datos. Aquí, sin pistas, Haiku pone casi siempre «venta sin salida» primero. No es un error en un caso, sino una tendencia que hay que conocer al leer sus hipótesis.
 
+### Exportación desde una fecha
+Un ERP real no da toda la historia: da los movimientos de un periodo. Lo pendiente, en cambio, hay que pedirlo entero, porque un pedido atrasado de hace meses puede ser justo el que explica un negativo. En SAP Business One, un informe de movimientos de stock por fechas más los pedidos abiertos.
+
+### Movimiento de stock (`stock.move`) en Odoo
+La línea de un albarán: qué artículo, cuántas unidades, desde qué ubicación y hacia cuál. El tipo de movimiento se deduce de esas ubicaciones: de proveedor al stock es una compra, del stock al cliente, una venta. Equivale a las líneas de los documentos de inventario de SAP Business One (entradas, entregas, traslados).
+
+### Unidad de medida del movimiento
+En Odoo una compra puede ir en cajas mientras el stock va en unidades. Si se suman sin convertir, 2 cajas cuentan como 2 unidades. En SAP Business One, la unidad de compra y la de inventario del artículo, con su factor.
+
+### Fechas en UTC
+Odoo guarda las fechas en hora universal y las enseña en la hora de cada usuario. Leyendo por la API llegan en UTC: una venta a las 00:30 en Madrid figura del día anterior.
+

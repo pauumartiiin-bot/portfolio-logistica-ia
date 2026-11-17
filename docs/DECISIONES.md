@@ -410,3 +410,26 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - Sesgo hacia «venta sin salida» cuando no hay pistas.
   - El caso 5 no se puede deducir bien con lo que tiene la ficha.
   - Las hipótesis sirven para orientar a quien investiga, no como causa: la causa la confirma la persona.
+
+## D-031 · Demo 02: adaptador de Odoo para el historial de movimientos (Fase 4) · 2026-11-17
+- **Contexto:** la conciliación tiene que dar lo mismo leyendo de Odoo que de los CSV. Plan aprobado por Pau el 17 de noviembre.
+- **Elección:**
+  - **`leer_negativos`** en el adaptador común (`comun/adaptadores/odoo_adapter.py`), en solo lectura y con la clave del usuario de lectura de `motodemo02`. Lee artículos, proveedores, el stock del almacén y su historial de movimientos (`stock.move`).
+  - **Como una exportación del ERP:** los movimientos hechos, desde una fecha; lo pendiente, siempre, aunque esté previsto antes (un pedido atrasado es justo lo que puede explicar un negativo).
+  - **Fuera de Odoo:** la hoja de negativos y el recuento siguen saliendo del CSV, como en la realidad (los pasa la oficina y los teclea la persona).
+  - **Traducción:**
+    - **Tipo:** sale del uso de las ubicaciones de origen y destino. Una ubicación interna de otro almacén cuenta como tránsito. Entre dos zonas del mismo almacén no se cuenta: el stock del almacén no cambia (así, una recepción en dos pasos cuenta una sola vez).
+    - **Canal:** sale del tipo de operación de la venta.
+    - **Pendientes:** llevan la cantidad pedida y la fecha prevista.
+  - **Nuevo tipo de movimiento: devolución a proveedor.** Resta stock y en el historial sale como un grupo de salidas propio.
+  - **Falla cerrada:** la lectura se detiene con un aviso si encuentra algo que no puede traducir sin riesgo de dar una cifra falsa. Por ejemplo, un movimiento de un tipo desconocido (fabricación), una unidad distinta de la del artículo (compras por cajas) o un artículo que la clave no ve.
+  - **Consultas acotadas:** solo los movimientos del almacén y del periodo, y solo los albaranes y líneas de pedido que aparecen en ellos.
+  - **Lector por `127.0.0.1`:** los 22 tests de Odoo de la demo 01 bajan de unos 65 a unos 14 segundos, sin cambiar ningún resultado. `direccion_directa`, `codigo_corto` y la regla de las ubicaciones viven ahora en el adaptador común, y los usan el cargador y la verificación.
+- **Resultado:** contra `motodemo02`, Odoo y los CSV coinciden en proveedores, ubicaciones, artículos (con las variantes agrupadas igual), stock y los 431 movimientos del periodo, campo a campo. Las tres hojas dan el mismo resultado en los dos momentos, y la evaluación de la Fase 2 leyendo de Odoo da «todo lo esperado». Al estropear a propósito tres partes del adaptador, los tests detectan las tres.
+- **Tras la revisión de código** (ningún fallo crítico): se corrigieron los pendientes atrasados que se perdían, las devoluciones a proveedor que se descartaban en silencio, las compras en otra unidad que habrían contado mal y las consultas sin acotar. Cada arreglo, con su test.
+- **Límites** (documentados, no arreglados):
+  - **Fechas en UTC**, tal como las guarda Odoo. Una venta a las 00:30 de Madrid sale el día anterior. El escenario se cargó en UTC y se lee en UTC, así que el test de equivalencia no lo ve.
+  - **Una sola compañía.** Con varias, lo que la clave no ve detiene la lectura.
+  - **Unidades:** solo artículos que se mueven en su propia unidad; con otra, la lectura se detiene en vez de convertir.
+  - **Canal:** una venta con un tipo de operación sin canal configurado sale «sin canal».
+  - **Consultas sin paginar:** con cientos de miles de movimientos habría que leer por tramos.

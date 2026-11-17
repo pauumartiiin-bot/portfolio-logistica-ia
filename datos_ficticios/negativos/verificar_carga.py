@@ -9,6 +9,7 @@ from collections import defaultdict
 
 import httpx
 
+from comun.adaptadores.odoo_adapter import TIPO_SEGUN_UBICACIONES
 from comun.modelo import EstadoMovimiento, TipoMovimiento
 from datos_ficticios.cliente_odoo import BASE_DEMO_02, ClienteOdoo, ErrorOdoo
 from datos_ficticios.negativos import escenario
@@ -17,14 +18,6 @@ from datos_ficticios.verificar_carga import informar
 
 VARIABLE_CLAVE = "ODOO_API_KEY_LECTURA_NEGATIVOS"
 ESTADOS_SIN_VALIDAR = ("confirmed", "assigned", "waiting")
-TIPO_SEGUN_UBICACIONES = {
-    ("supplier", "internal"): TipoMovimiento.ENTRADA_COMPRA,
-    ("customer", "internal"): TipoMovimiento.DEVOLUCION_CLIENTE,
-    ("internal", "customer"): TipoMovimiento.SALIDA_VENTA,
-    ("internal", "transit"): TipoMovimiento.TRASPASO_SALIDA,
-    ("transit", "internal"): TipoMovimiento.TRASPASO_ENTRADA,
-}
-"""De dónde sale y adónde va el material dice qué movimiento es; así lo leerá también el adaptador."""
 TIPO_DESCONOCIDO = "desconocido"
 
 

@@ -12,6 +12,24 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-17 · Demo 02 · Fase 4 (terminada)
+- **Qué hicimos:**
+  - Añadir al adaptador común de Odoo la lectura del historial de movimientos de un almacén (`leer_negativos`), en solo lectura.
+  - Cambiar el lector a `127.0.0.1` y dejar en el adaptador común las piezas que repetían el cargador y la verificación.
+  - Permitir que la evaluación de la demo 02 lea de Odoo (`--fuente odoo`).
+  - Escribir los tests con Odoo simulado y el test de equivalencia contra `motodemo02`.
+  - Pasar una revisión de código y corregir lo que encontró.
+- **Resultado:**
+  - Odoo y los CSV coinciden campo a campo en artículos, stock y los 431 movimientos del periodo.
+  - Las tres hojas dan el mismo resultado en los dos momentos, y la evaluación leyendo de Odoo da «todo lo esperado».
+  - Pasan 530 tests con Odoo en marcha, en 14 segundos en lugar de los 65 de antes.
+- **Decisiones:** D-031 (adaptador de Odoo de la demo 02).
+- **Errores y cómo se resolvieron:** la revisión de código encontró que un pedido pendiente anterior a la fecha de corte se habría perdido, que una devolución a proveedor se descartaba en silencio y que una compra por cajas habría contado mal. Ahora se lee lo pendiente siempre, hay un tipo de movimiento para la devolución a proveedor y la lectura se detiene con un aviso ante lo que no puede traducir sin riesgo. Además, las consultas se acotaron al almacén y al periodo.
+- **Qué he aprendido:** el tipo de movimiento en Odoo se deduce de las ubicaciones; una exportación de un periodo tiene que traer igualmente lo pendiente; ante un dato que no se puede traducir bien, es mejor parar que dar una cifra falsa.
+- **Pendiente:** confirmar el caso 4 con la oficina; crear las cuatro API keys nuevas antes del 3 de diciembre.
+- **Tiempo invertido:** 12 min, de 21:52 a 22:03. Criterio de Pau: horas tomadas de la conversación.
+- **Siguiente paso:** Fase 5: pantalla de oficina, recuento desde el móvil, ficha, capturas, guion del vídeo, propuesta y logros.
+
 ## 2026-11-17 · Demo 02 · Fase 3 (terminada)
 - **Qué hicimos:**
   - Validar Pau las gravedades de la Fase 2 y aprobar el plan de la IA, con el catálogo de causas y el resumen sin IA.

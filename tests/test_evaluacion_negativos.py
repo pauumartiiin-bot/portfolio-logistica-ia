@@ -43,7 +43,7 @@ def test_la_evaluacion_detecta_un_esperado_que_no_se_cumple(tmp_path):
 
 
 def test_main_termina_bien_y_ensena_las_metricas(capsys):
-    assert evaluacion.main() == 0
+    assert evaluacion.main([]) == 0
     salida = capsys.readouterr().out
     assert "Explicados antes del recuento: 8 de 15" in salida
     assert "Resultado: todo lo esperado" in salida

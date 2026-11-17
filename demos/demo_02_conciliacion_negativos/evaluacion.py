@@ -7,14 +7,21 @@ hacen lo previsto, no su acierto con hojas reales.
 
 Uso, desde la raíz del repositorio:
     .venv\\Scripts\\python -m demos.demo_02_conciliacion_negativos.evaluacion
+    .venv\\Scripts\\python -m demos.demo_02_conciliacion_negativos.evaluacion --fuente odoo
+
+Con `--fuente odoo`, los artículos, el stock y los movimientos se leen de la base de la demo 02 en solo lectura;
+la hoja de negativos y el recuento siguen saliendo del CSV, como en la realidad (los pasa la oficina y los teclea
+la persona).
 """
 
+import argparse
 import json
 import sys
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
-from comun.adaptadores import csv_adapter
+from comun.adaptadores import csv_adapter, odoo_adapter
 from comun.modelo import DatosErp, EstadoMovimiento, ModeloInmutable
 from demos.demo_02_conciliacion_negativos.conciliacion import (
     Accion,
@@ -28,6 +35,10 @@ from demos.demo_02_conciliacion_negativos.conciliacion import (
 
 CARPETA_CSV = Path(__file__).parents[2] / "datos_ficticios" / "negativos" / "csv"
 ARCHIVO_ESPERADOS = Path(__file__).parent / "casos" / "esperados.json"
+VARIABLE_BASE_ODOO = "ODOO_DB_NEGATIVOS"
+VARIABLE_CLAVE_ODOO = "ODOO_API_KEY_LECTURA_NEGATIVOS"
+PERIODO_DESDE = datetime(2026, 3, 1)
+"""El primer día que trae la exportación del ERP del escenario (datos_ficticios/negativos)."""
 EXPLICADOS_ANTES = {Prevision.EXPLICADO, Prevision.YA_RESUELTO}
 EXPLICADOS_DESPUES = {Veredicto.EXPLICADO, Veredicto.PATRON_CONOCIDO, Veredicto.YA_RESUELTO}
 
@@ -79,9 +90,17 @@ def leer_esperados(ruta: Path = ARCHIVO_ESPERADOS) -> dict[str, Esperado]:
     return {codigo: Esperado.model_validate(valor) for codigo, valor in json.loads(ruta.read_text(encoding="utf-8")).items()}
 
 
-def conciliar_escenario(carpeta: Path = CARPETA_CSV) -> tuple[DatosErp, tuple[ConciliacionArticulo, ...], tuple[ConciliacionArticulo, ...]]:
-    """Las tres hojas, antes y después del recuento, leyendo solo los CSV."""
-    datos = csv_adapter.leer_negativos(carpeta)
+def leer_de_odoo(lector: odoo_adapter.Lector | None = None) -> DatosErp:
+    """Los datos del ERP de la base de la demo 02, desde el primer día del periodo del escenario."""
+    lector = lector or odoo_adapter.LectorOdoo.desde_env(VARIABLE_BASE_ODOO, VARIABLE_CLAVE_ODOO)
+    return odoo_adapter.leer_negativos(lector, PERIODO_DESDE)
+
+
+def conciliar_escenario(
+    carpeta: Path = CARPETA_CSV, datos: DatosErp | None = None
+) -> tuple[DatosErp, tuple[ConciliacionArticulo, ...], tuple[ConciliacionArticulo, ...]]:
+    """Las tres hojas, antes y después del recuento. Sin `datos`, el ERP también se lee de los CSV."""
+    datos = datos or csv_adapter.leer_negativos(carpeta)
     hojas = csv_adapter.leer_hojas_negativos(carpeta / "hojas_negativos.csv")
     recuentos = {r.hoja: r for r in csv_adapter.leer_recuentos(carpeta / "recuentos.csv")}
     previos = tuple(r for hoja in hojas for r in conciliar_hoja(hoja, datos))
@@ -142,8 +161,8 @@ def citas_inexistentes(resultados: tuple[ConciliacionArticulo, ...], datos: Dato
     return tuple(citas)
 
 
-def evaluar(carpeta: Path = CARPETA_CSV, esperados: Path = ARCHIVO_ESPERADOS) -> Informe:
-    datos, previos, finales = conciliar_escenario(carpeta)
+def evaluar(carpeta: Path = CARPETA_CSV, esperados: Path = ARCHIVO_ESPERADOS, datos: DatosErp | None = None) -> Informe:
+    datos, previos, finales = conciliar_escenario(carpeta, datos)
     por_codigo_previo = {r.codigo: r for r in previos}
     por_codigo_final = {r.codigo: r for r in finales}
     fallos: list[Fallo] = []
@@ -191,8 +210,11 @@ def _imprimir(informe: Informe) -> None:
     print("Resultado: todo lo esperado" if informe.correcto else "Resultado: hay diferencias")
 
 
-def main() -> int:
-    informe = evaluar()
+def main(argumentos: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--fuente", choices=("csv", "odoo"), default="csv", help="de dónde leer los datos del ERP")
+    opciones = parser.parse_args(argumentos)
+    informe = evaluar(datos=leer_de_odoo() if opciones.fuente == "odoo" else None)
     _imprimir(informe)
     return 0 if informe.correcto else 1
 

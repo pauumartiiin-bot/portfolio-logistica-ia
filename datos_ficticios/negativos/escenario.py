@@ -461,8 +461,12 @@ def movimientos() -> tuple[MovimientoStock, ...]:
 
 
 def movimientos_del_periodo() -> tuple[MovimientoStock, ...]:
-    """Lo que saldría en una exportación del ERP: nada anterior al primer día del periodo."""
-    return tuple(m for m in movimientos() if m.fecha >= PERIODO_DESDE)
+    """Lo que saldría en una exportación del ERP: nada hecho antes del primer día del periodo.
+
+    Lo pendiente sale siempre, aunque su fecha prevista sea anterior: un pedido atrasado es justo lo que puede
+    explicar un negativo.
+    """
+    return tuple(m for m in movimientos() if m.fecha >= PERIODO_DESDE or m.estado == PENDIENTE)
 
 
 def stock_en(fecha: datetime) -> dict[str, float]:

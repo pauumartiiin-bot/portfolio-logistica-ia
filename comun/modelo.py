@@ -61,13 +61,14 @@ class TipoMovimiento(StrEnum):
     TRASPASO_ENTRADA = "traspaso_entrada"
     TRASPASO_SALIDA = "traspaso_salida"
     DEVOLUCION_CLIENTE = "devolucion_cliente"
+    DEVOLUCION_PROVEEDOR = "devolucion_proveedor"
     AJUSTE = "ajuste"
 
 
 TIPOS_QUE_SUMAN = frozenset(
     {TipoMovimiento.ENTRADA_COMPRA, TipoMovimiento.TRASPASO_ENTRADA, TipoMovimiento.DEVOLUCION_CLIENTE}
 )
-TIPOS_QUE_RESTAN = frozenset({TipoMovimiento.SALIDA_VENTA, TipoMovimiento.TRASPASO_SALIDA})
+TIPOS_QUE_RESTAN = frozenset({TipoMovimiento.SALIDA_VENTA, TipoMovimiento.TRASPASO_SALIDA, TipoMovimiento.DEVOLUCION_PROVEEDOR})
 
 
 class Canal(StrEnum):

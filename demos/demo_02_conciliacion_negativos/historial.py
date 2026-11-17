@@ -24,8 +24,12 @@ TOLERANCIA = 1e-9
 TIPOS_DE_ENTRADA = frozenset({TipoMovimiento.ENTRADA_COMPRA, TipoMovimiento.TRASPASO_ENTRADA})
 """Lo que vale como primera entrada. Una devolución no: si se devuelve algo, antes se vendió."""
 GRUPO_TRASPASOS = "traspasos"
+GRUPO_DEVOLUCIONES_A_PROVEEDOR = "devoluciones a proveedor"
 GRUPO_SIN_CANAL = "sin canal"
-ORDEN_DE_GRUPOS = (Canal.WEB.value, Canal.TIENDA.value, GRUPO_TRASPASOS, GRUPO_SIN_CANAL)
+ORDEN_DE_GRUPOS = (Canal.WEB.value, Canal.TIENDA.value, GRUPO_TRASPASOS, GRUPO_DEVOLUCIONES_A_PROVEEDOR, GRUPO_SIN_CANAL)
+TIPOS_DE_SALIDA = frozenset(
+    {TipoMovimiento.SALIDA_VENTA, TipoMovimiento.TRASPASO_SALIDA, TipoMovimiento.DEVOLUCION_PROVEEDOR}
+)
 TIPOS_DE_REGULARIZACION = frozenset({TipoMovimiento.AJUSTE, TipoMovimiento.DEVOLUCION_CLIENTE})
 
 
@@ -102,6 +106,8 @@ def punto_de_partida(hechos: tuple[MovimientoStock, ...], referencia: RecuentoDe
 def _grupo(movimiento: MovimientoStock) -> str:
     if movimiento.tipo == TipoMovimiento.TRASPASO_SALIDA:
         return GRUPO_TRASPASOS
+    if movimiento.tipo == TipoMovimiento.DEVOLUCION_PROVEEDOR:
+        return GRUPO_DEVOLUCIONES_A_PROVEEDOR
     return movimiento.canal.value if movimiento.canal else GRUPO_SIN_CANAL
 
 
@@ -167,7 +173,7 @@ def construir_historial(
         movimientos=hechos,
         entradas=tuple(m for m in hechos if m.tipo in TIPOS_DE_ENTRADA),
         devoluciones=tuple(m for m in hechos if m.tipo == TipoMovimiento.DEVOLUCION_CLIENTE),
-        salidas=agrupar_salidas(m for m in hechos if m.tipo in (TipoMovimiento.SALIDA_VENTA, TipoMovimiento.TRASPASO_SALIDA)),
+        salidas=agrupar_salidas(m for m in hechos if m.tipo in TIPOS_DE_SALIDA),
         ajustes=tuple(m for m in hechos if m.tipo == TipoMovimiento.AJUSTE),
         pendientes=pendientes,
         regularizaciones=regularizaciones,
