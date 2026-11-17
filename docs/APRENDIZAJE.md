@@ -169,3 +169,21 @@ Odoo fecha el movimiento cuando se valida el albarán, no cuando ocurrió. Para 
 
 ### Recepción, entrega y traslado interno
 Cada tipo de operación de Odoo es de una de estas tres clases, y de ella salen sus ubicaciones por defecto: una recepción va de proveedores al stock y una entrega, del stock a clientes. Al crear un tipo a mano hay que elegir la clase: Odoo propone recepción.
+
+### Recuento ciego
+Quien cuenta no ve cuánto dice el sistema, para que la cifra no le influya: si espera 7, tiende a encontrar 7. En SAP Business One, el recuento de inventario puede ocultar la cantidad en stock al que cuenta; por verificar el nombre exacto del ajuste.
+
+### Conciliar
+Explicar con documentos por qué dos cifras que deberían coincidir no coinciden (aquí, lo contado y el stock del ERP). Lo que no se explica no se corrige a ciegas: se investiga o, al final, se ajusta. En SAP Business One el cierre de un recuento genera la regularización del inventario.
+
+### Combinaciones que suman una cantidad
+Para saber qué documentos pendientes explican 7 unidades, se prueban todas las combinaciones y se quedan las que suman justo 7. Si hay dos, las dos son igual de válidas y decide la persona. Con 12 documentos son 4.095 combinaciones: para el ordenador, nada.
+
+### Documento frente a patrón
+Una explicación con documento (el pedido PC-118 tiene 7 pendientes) se puede comprobar en el ERP. Un patrón (−7 en la M y +7 en la L del mismo modelo) es una hipótesis que sale de los números y la confirma quien conoce el almacén.
+
+### Prueba de mutaciones
+Estropear a propósito una regla y comprobar que algún test falla. Si no falla ninguno, ese test no protegía nada. En la Fase 2 de la demo 02 se estropearon nueve reglas y los tests detectaron las nueve.
+
+### Regularización
+El movimiento con el que se corrige en el ERP lo que ha salido en un recuento: dar entrada a lo que faltaba, registrar una devolución o un ajuste. No es material que entra o sale: ya estaba contado. En SAP Business One, la contabilización del recuento de inventario genera la regularización; por verificar el nombre exacto del documento.

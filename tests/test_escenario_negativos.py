@@ -260,3 +260,14 @@ def test_estan_los_doce_casos_minimos_y_el_de_las_dos_explicaciones():
     for caso in casos:
         assert set(caso.codigos) <= lineas_por_hoja[caso.hoja], caso.numero
         assert set(caso.codigos) <= catalogo, caso.numero
+
+
+def test_lo_contado_ademas_de_la_hoja_cuadra_con_el_erp_salvo_la_talla_cruzada():
+    """Esos artículos se cuentan para descartar cruces: solo CJT-L-NEG tiene unidades de más en el ERP."""
+    actual = {s.ref_interna: s.cantidad for s in escenario.stock_actual()}
+    contado = defaultdict(float)
+    for linea in (l for r in escenario.recuentos() for l in r.lineas):
+        contado[linea.codigo] += linea.cantidad
+
+    ademas = {c for codigos in escenario.CONTADOS_ADEMAS.values() for c in codigos}
+    assert {c for c in ademas if contado[c] != actual[c]} == {"CJT-L-NEG"}

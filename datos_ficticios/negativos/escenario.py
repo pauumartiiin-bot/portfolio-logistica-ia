@@ -213,13 +213,26 @@ FECHAS_DE_RECUENTO = {
     "Chaquetas": datetime(2026, 11, 4, 11),
     "Pantalones": datetime(2026, 11, 4, 12),
 }
-CONTADOS_ADEMAS = {"Cascos": ("CJT-L-NEG",)}
-"""Artículos que la persona cuenta aunque no estén en la hoja: la otra talla de un posible cruce."""
+CONTADOS_ADEMAS = {
+    "Cascos": ("CJT-M-BLA", "CJT-L-NEG"),
+    "Chaquetas": ("CHP-L-GRI", "CHP-XL-NEG", "CHP-XL-GRI"),
+    "Pantalones": ("PTT-XL-NEG", "PTV-44-AZU"),
+}
+"""Artículos que la persona cuenta aunque no estén en la hoja: las otras tallas y colores del mismo modelo
+con stock en el ERP, que pide la hoja de recuento por si hay un cruce."""
 FISICO = {
     ("CHP-L-NEG", "devoluciones"): 1,
     ("CHT-L-NEG", "tienda"): 2,
     ("CHT-S-NEG", "almacén"): 2,
     ("PTT-L-NEG", "almacén"): 2,
+    # Contados además de la hoja: todos cuadran con el ERP, salvo CJT-L-NEG, que es la otra mitad del caso 6
+    ("CJT-M-BLA", "almacén"): 1,
+    ("CHP-L-GRI", "almacén"): 4,
+    ("CHP-L-GRI", "tienda"): 2,
+    ("CHP-XL-NEG", "almacén"): 5,
+    ("CHP-XL-GRI", "almacén"): 5,
+    ("PTT-XL-NEG", "almacén"): 1,
+    ("PTV-44-AZU", "almacén"): 5,
 }
 """Lo que hay de verdad en cada zona; lo que no aparece aquí es cero."""
 ERRORES_AL_TECLEAR = {("PTT-L-NEG", "almacén"): 200}

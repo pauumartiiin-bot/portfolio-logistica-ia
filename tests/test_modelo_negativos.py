@@ -169,3 +169,10 @@ def test_los_datos_sin_movimientos_son_iguales_a_los_de_antes():
 
     assert DatosErp(**partes) == DatosErp(**partes, movimientos=())
     assert set(DatosErp(**partes).model_dump()) - {"movimientos"} == set(partes)
+
+
+def test_una_hoja_con_un_codigo_repetido_se_rechaza():
+    linea = LineaHojaNegativos(codigo="CAS-M-NEG", descripcion="Casco", stock_actual=-7)
+
+    with pytest.raises(ValidationError, match="CAS-M-NEG"):
+        HojaNegativos(nombre="Cascos", almacen="WH", fecha_exportacion=FECHA, lineas=(linea, linea))

@@ -5,6 +5,7 @@ Las referencias entre objetos son por código (`ref_interna`, `numero`), nunca p
 """
 
 from datetime import date
+from collections import Counter
 from enum import StrEnum
 from typing import Annotated, Self
 
@@ -201,6 +202,14 @@ class HojaNegativos(ModeloInmutable):
     almacen: str
     fecha_exportacion: NaiveDatetime
     lineas: tuple[LineaHojaNegativos, ...]
+
+    @model_validator(mode="after")
+    def _sin_codigos_repetidos(self) -> Self:
+        veces = Counter(linea.codigo for linea in self.lineas)
+        repetidos = sorted(codigo for codigo, n in veces.items() if n > 1)
+        if repetidos:
+            raise ValueError(f"La hoja «{self.nombre}» repite códigos: {', '.join(repetidos)}")
+        return self
 
 
 class LineaRecuento(ModeloInmutable):

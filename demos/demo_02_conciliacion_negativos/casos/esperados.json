@@ -1,0 +1,264 @@
+{
+  "CIN-M-NEG": {
+    "caso": 1,
+    "descripcion": "Explicado por pedido pendiente",
+    "antes": "explicado",
+    "despues": "explicado",
+    "acciones": [
+      "dar_entrada"
+    ],
+    "opciones_antes": [
+      [
+        "PC-118"
+      ]
+    ],
+    "opciones": [
+      [
+        "PC-118"
+      ]
+    ],
+    "sin_explicar": 0
+  },
+  "CIN-L-NEG": {
+    "caso": 2,
+    "descripcion": "Parcialmente explicado",
+    "antes": "parcial",
+    "despues": "parcial",
+    "acciones": [
+      "dar_entrada",
+      "investigar"
+    ],
+    "opciones_antes": [
+      [
+        "PC-119"
+      ]
+    ],
+    "opciones": [
+      [
+        "PC-119"
+      ]
+    ],
+    "sin_explicar": 3
+  },
+  "CJT-M-NEG": {
+    "caso": 6,
+    "descripcion": "Talla cruzada con CJT-L-NEG",
+    "antes": "sin_documentos",
+    "despues": "patron_conocido",
+    "acciones": [
+      "revisar_variante"
+    ],
+    "patrones": [
+      {
+        "origen": "variante_cruzada",
+        "unidades": 7,
+        "variante": "CJT-L-NEG"
+      }
+    ],
+    "sin_explicar": 0
+  },
+  "CJT-S-NEG": {
+    "caso": 12,
+    "descripcion": "Mismo modelo que CJT-S-BLA, explicado por PC-120",
+    "antes": "explicado",
+    "despues": "explicado",
+    "acciones": [
+      "dar_entrada"
+    ],
+    "opciones_antes": [
+      [
+        "PC-120"
+      ]
+    ],
+    "opciones": [
+      [
+        "PC-120"
+      ]
+    ],
+    "sin_explicar": 0
+  },
+  "CJT-S-BLA": {
+    "caso": 12,
+    "descripcion": "Mismo modelo que CJT-S-NEG, explicado por PC-120",
+    "antes": "explicado",
+    "despues": "explicado",
+    "acciones": [
+      "dar_entrada"
+    ],
+    "opciones_antes": [
+      [
+        "PC-120"
+      ]
+    ],
+    "opciones": [
+      [
+        "PC-120"
+      ]
+    ],
+    "sin_explicar": 0
+  },
+  "CIN-XXL-NEG": {
+    "caso": 10,
+    "descripcion": "Código que no existe en el ERP",
+    "antes": "codigo_desconocido",
+    "despues": "codigo_desconocido",
+    "acciones": [
+      "revisar_codigo"
+    ]
+  },
+  "CHT-M-NEG": {
+    "caso": 3,
+    "descripcion": "Explicado por traspaso en tránsito",
+    "antes": "explicado",
+    "despues": "explicado",
+    "acciones": [
+      "recibir_traspaso"
+    ],
+    "opciones_antes": [
+      [
+        "TRE/00002"
+      ]
+    ],
+    "opciones": [
+      [
+        "TRE/00002"
+      ]
+    ],
+    "sin_explicar": 0
+  },
+  "CHP-L-NEG": {
+    "caso": 4,
+    "descripcion": "Devolución física sin registrar: 1 en devoluciones, quedan 2",
+    "antes": "sin_documentos",
+    "despues": "patron_conocido",
+    "acciones": [
+      "registrar_devolucion",
+      "investigar"
+    ],
+    "patrones": [
+      {
+        "origen": "devolucion_sin_registrar",
+        "unidades": 1
+      }
+    ],
+    "sin_explicar": 2
+  },
+  "CHT-L-NEG": {
+    "caso": 5,
+    "descripcion": "Material de franquicia en la tienda sin traspaso: la regla no lo sabe",
+    "antes": "sin_documentos",
+    "despues": "sin_explicar",
+    "acciones": [
+      "investigar"
+    ],
+    "sin_explicar": 6
+  },
+  "CHT-S-NEG": {
+    "caso": 7,
+    "descripcion": "Ya resuelto: la entrada se dio después de exportar",
+    "antes": "ya_resuelto",
+    "despues": "ya_resuelto",
+    "acciones": [
+      "ninguna"
+    ],
+    "sin_explicar": 0
+  },
+  "CHP-M-GRI": {
+    "caso": 9,
+    "descripcion": "Sin punto de partida fiable",
+    "antes": "sin_documentos",
+    "despues": "sin_explicar",
+    "acciones": [
+      "investigar"
+    ],
+    "sin_explicar": 1,
+    "sin_punto_de_partida": true
+  },
+  "PTT-M-NEG": {
+    "caso": 8,
+    "descripcion": "Sin explicar",
+    "antes": "sin_documentos",
+    "despues": "sin_explicar",
+    "acciones": [
+      "investigar"
+    ],
+    "sin_explicar": 3
+  },
+  "PTT-L-NEG": {
+    "caso": 11,
+    "descripcion": "Recuento absurdo (200)",
+    "antes": "por_contar",
+    "despues": "recuento_dudoso",
+    "acciones": [
+      "repetir_recuento"
+    ],
+    "fisico_esperado": 2
+  },
+  "PTV-42-AZU": {
+    "caso": null,
+    "descripcion": "Explicado por pedido pendiente",
+    "antes": "explicado",
+    "despues": "explicado",
+    "acciones": [
+      "dar_entrada"
+    ],
+    "opciones_antes": [
+      [
+        "PC-123"
+      ]
+    ],
+    "opciones": [
+      [
+        "PC-123"
+      ]
+    ],
+    "sin_explicar": 0
+  },
+  "PTV-40-AZU": {
+    "caso": null,
+    "descripcion": "Explicado por pedido pendiente",
+    "antes": "explicado",
+    "despues": "explicado",
+    "acciones": [
+      "dar_entrada"
+    ],
+    "opciones_antes": [
+      [
+        "PC-124"
+      ]
+    ],
+    "opciones": [
+      [
+        "PC-124"
+      ]
+    ],
+    "sin_explicar": 0
+  },
+  "PTT-S-NEG": {
+    "caso": 13,
+    "descripcion": "Dos explicaciones posibles: no se elige",
+    "antes": "explicado",
+    "despues": "explicado",
+    "acciones": [
+      "dar_entrada",
+      "recibir_traspaso"
+    ],
+    "opciones_antes": [
+      [
+        "PC-125"
+      ],
+      [
+        "TRE/00003"
+      ]
+    ],
+    "opciones": [
+      [
+        "PC-125"
+      ],
+      [
+        "TRE/00003"
+      ]
+    ],
+    "sin_explicar": 0
+  }
+}

@@ -14,6 +14,9 @@ Cascos;2026-11-04 10:00:00;CJT-S-NEG;devoluciones;0
 Cascos;2026-11-04 10:00:00;CJT-S-BLA;almacén;0
 Cascos;2026-11-04 10:00:00;CJT-S-BLA;tienda;0
 Cascos;2026-11-04 10:00:00;CJT-S-BLA;devoluciones;0
+Cascos;2026-11-04 10:00:00;CJT-M-BLA;almacén;1
+Cascos;2026-11-04 10:00:00;CJT-M-BLA;tienda;0
+Cascos;2026-11-04 10:00:00;CJT-M-BLA;devoluciones;0
 Cascos;2026-11-04 10:00:00;CJT-L-NEG;almacén;0
 Cascos;2026-11-04 10:00:00;CJT-L-NEG;tienda;0
 Cascos;2026-11-04 10:00:00;CJT-L-NEG;devoluciones;0
@@ -32,6 +35,15 @@ Chaquetas;2026-11-04 11:00:00;CHT-S-NEG;devoluciones;0
 Chaquetas;2026-11-04 11:00:00;CHP-M-GRI;almacén;0
 Chaquetas;2026-11-04 11:00:00;CHP-M-GRI;tienda;0
 Chaquetas;2026-11-04 11:00:00;CHP-M-GRI;devoluciones;0
+Chaquetas;2026-11-04 11:00:00;CHP-L-GRI;almacén;4
+Chaquetas;2026-11-04 11:00:00;CHP-L-GRI;tienda;2
+Chaquetas;2026-11-04 11:00:00;CHP-L-GRI;devoluciones;0
+Chaquetas;2026-11-04 11:00:00;CHP-XL-NEG;almacén;5
+Chaquetas;2026-11-04 11:00:00;CHP-XL-NEG;tienda;0
+Chaquetas;2026-11-04 11:00:00;CHP-XL-NEG;devoluciones;0
+Chaquetas;2026-11-04 11:00:00;CHP-XL-GRI;almacén;5
+Chaquetas;2026-11-04 11:00:00;CHP-XL-GRI;tienda;0
+Chaquetas;2026-11-04 11:00:00;CHP-XL-GRI;devoluciones;0
 Pantalones;2026-11-04 12:00:00;PTT-M-NEG;almacén;0
 Pantalones;2026-11-04 12:00:00;PTT-M-NEG;tienda;0
 Pantalones;2026-11-04 12:00:00;PTT-M-NEG;devoluciones;0
@@ -47,3 +59,9 @@ Pantalones;2026-11-04 12:00:00;PTV-40-AZU;devoluciones;0
 Pantalones;2026-11-04 12:00:00;PTT-S-NEG;almacén;0
 Pantalones;2026-11-04 12:00:00;PTT-S-NEG;tienda;0
 Pantalones;2026-11-04 12:00:00;PTT-S-NEG;devoluciones;0
+Pantalones;2026-11-04 12:00:00;PTT-XL-NEG;almacén;1
+Pantalones;2026-11-04 12:00:00;PTT-XL-NEG;tienda;0
+Pantalones;2026-11-04 12:00:00;PTT-XL-NEG;devoluciones;0
+Pantalones;2026-11-04 12:00:00;PTV-44-AZU;almacén;5
+Pantalones;2026-11-04 12:00:00;PTV-44-AZU;tienda;0
+Pantalones;2026-11-04 12:00:00;PTV-44-AZU;devoluciones;0

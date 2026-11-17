@@ -1,6 +1,6 @@
 # Demo 02 · Conciliación de stock negativo
 
-> **En construcción.** Fase 0 (diseño) terminada; todavía no hay reglas, IA ni pantalla. Todos los datos serán ficticios.
+> **En construcción.** Fases 0 a 2 terminadas: datos ficticios cargados en Odoo 20 Community y reglas de la conciliación con CSV, sin IA. Faltan la IA, el adaptador de Odoo y la pantalla. Todos los datos son ficticios.
 
 ## El problema
 
@@ -17,13 +17,27 @@ La persona cuenta, confirma y decide. La herramienta **nunca escribe en el ERP**
 
 Casi todo es **regla**: reunir movimientos, acumular, cruzar y dar el veredicto tiene regla fija y va en código. La **IA** queda para lo que no la tiene: proponer hipótesis en los «sin explicar», resumir cada artículo en una frase y clasificar la nota libre en una causa. Que la IA ocupe poco es deliberado.
 
-## Estructura prevista
+## Estructura
 
-| Archivo | Capa | Fase |
-|---|---|---|
-| `logica.py` | Lógica: historial, punto de partida, conciliación y veredictos | 2 |
-| `ia.py` | IA: hipótesis, resumen y causa, con reglas de control | 3 |
-| `evaluacion.py`, `casos/`, `casos_reservados/` | Evaluación | 2 y 3 |
-| `app.py` | Diseño: vista de oficina y recuento desde el móvil | 5 |
+| Archivo | Capa | Qué hace | Fase |
+|---|---|---|---|
+| `historial.py` | Lógica | Punto de partida e historial de cada artículo: entradas, salidas por canal, devoluciones y cuándo pasó a negativo | 2 |
+| `conciliacion.py` | Lógica | Previsión antes de contar y veredicto después: documentos pendientes, variante cruzada, devoluciones, recuento dudoso | 2 |
+| `cruces.py` | Lógica | Variantes cruzadas: solo se adjudican cuando no hay duda de a quién pertenecen las unidades | 2 |
+| `recuento.py` | Lógica | Hoja de recuento ciega, por zona, y lo contado que no casa con nada | 2 |
+| `registro.py` | Lógica | Recuentos validados: el punto de partida de la próxima revisión | 2 |
+| `evaluacion.py`, `casos/esperados.json` | Evaluación | Las tres hojas del escenario contra el resultado esperado de cada línea | 2 |
+| `ia.py` | IA | Hipótesis para lo «sin explicar», resumen y causa, con reglas de control | 3 |
+| `app.py` | Diseño | Vista de oficina y recuento desde el móvil | 5 |
 
-El modelo de datos (movimientos, hoja de negativos y recuento) está en `comun/modelo.py`, compartido con la demo 01.
+El modelo de datos (movimientos, hoja de negativos y recuento) está en `comun/modelo.py`, compartido con la demo 01. Los datos ficticios salen de `datos_ficticios/negativos/`.
+
+## Cómo probarlo
+
+Desde la raíz del repositorio:
+
+```powershell
+.venv\Scripts\python -m demos.demo_02_conciliacion_negativos.evaluacion
+```
+
+Saca una tabla con la previsión antes de contar, el veredicto después, las unidades sin explicar y las acciones propuestas de cada línea, y termina con «Resultado: todo lo esperado».

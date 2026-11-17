@@ -52,7 +52,7 @@ portfolio-logistica-ia/
       casos/                 # albaranes de prueba + resultado esperado
       evaluacion.py
       README.md              # ficha de portfolio de la demo
-    demo_02_conciliacion_negativos/  # de momento solo la ficha; reglas, IA y pantalla en sus fases
+    demo_02_conciliacion_negativos/  # historial, conciliacion, cruces, recuento y registro (reglas), evaluacion, casos/
   docs/
     BITACORA.md
     DECISIONES.md
@@ -247,5 +247,6 @@ Hitos orientativos: fases 0–3 hacia el 26 de noviembre de 2026, antes de la te
 - Demo 02 · Conciliación de stock negativo · Fase 0: terminada el 14 nov (comprobaciones en Odoo, D-023; decisiones de Pau, D-024; modelo común ampliado y carpeta de la demo, D-025). Sin instalar nada.
 - Demo 02 · Fase 1: terminada el 15 nov (D-026 y D-028). Escenario de 8 meses con los 12 casos y uno más, CSV en `datos_ficticios/negativos/csv/` y carga real en `motodemo02`: 47 s, y la verificación coincide en todo (artículos, pedidos, 422 movimientos con su tipo y su fecha, pendientes, 68 ventas por canal y stock). `motodemo02` usa de momento las mismas claves que `motodemo`.
 - Demo 01 · Aviso resuelto el 15 nov (D-027): el planificador diario de Odoo rellenaba una línea que el generador deja a 0 y fallaban 2 tests de equivalencia. La línea se volvió a poner a 0 y Pau desactivó la tarea «Procurement: run scheduler» en las dos bases. Al restaurar una base desde la copia limpia, la tarea vuelve a estar activa.
-- Siguiente: Fase 2 de la demo 02 (reglas de la conciliación con los CSV, sin IA). Antes, confirmar con Pau el caso 4 (si la oficina conoce una devolución antes de registrarla).
+- Demo 02 · Fase 2: terminada el 17 nov (D-029). Reglas de la conciliación con CSV, sin IA: previsión antes de contar, veredicto después, variantes cruzadas sin elegir, recuento dudoso, hoja de recuento ciega y registro de recuentos validados. Las 16 líneas de las tres hojas dan lo esperado, sin citas inventadas; explicados 8 de 15 antes del recuento y 9 después. Gravedades propuestas, pendientes de que Pau las valide.
+- Siguiente: Fase 3 de la demo 02 (IA: hipótesis para lo «sin explicar», resumen y causa, con casos reservados). Sigue abierto el caso 4: si la oficina conoce una devolución antes de registrarla.
 - Las API keys de Odoo caducan el 3 dic y son por base de datos: cuatro claves nuevas (lectura y carga en `motodemo` y en `motodemo02`); al crear las de `motodemo02`, sustituir las dos variables `..._NEGATIVOS` de `.env`.

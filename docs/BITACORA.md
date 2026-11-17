@@ -12,6 +12,24 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-17 · Demo 02 · Fase 2 (terminada)
+- **Qué hicimos:**
+  - Escribir primero los tests con el veredicto que Pau validó para cada línea de las tres hojas, y comprobar que fallaban.
+  - Escribir las reglas, sin IA: punto de partida e historial, previsión antes de contar, veredicto después, variantes cruzadas, hoja de recuento ciega y registro de recuentos validados.
+  - Añadir al recuento ficticio las otras tallas y colores que pide contar la hoja de recuento.
+  - Escribir la evaluación de las tres hojas contra `casos/esperados.json`.
+  - Pasar una revisión de código y corregir lo que encontró.
+- **Resultado:** las 16 líneas dan exactamente lo esperado, sin ningún documento ni variante inventados. Explicados antes del recuento: 8 de 15; después: 9 de 15. Pasan 424 tests sin conexión. Al estropear a propósito nueve reglas, los tests detectan las nueve.
+- **Decisiones:** D-029 (reglas de la conciliación). Las gravedades son una propuesta, pendiente de que Pau la valide.
+- **Errores y cómo se resolvieron:**
+  - La revisión de código encontró dos fallos importantes en las variantes cruzadas: unas mismas unidades de más podían explicar dos cosas a la vez, y cuando dos artículos las pedían se las quedaba el primero por orden alfabético. Ahora un cruce solo se adjudica si no hay duda; si la hay, se avisa a los dos.
+  - También encontró que la corrección del ERP tras validar un recuento se habría sumado dos veces en la siguiente revisión, y cinco riesgos menores (avisos que faltaban, líneas contadas que se perdían, mayúsculas en la zona, códigos repetidos, tope de pendientes). Todos corregidos con su test.
+  - Un test nuevo fallaba porque estaba mal planteado (había 331 combinaciones que sumaban lo mismo); se rehízo para que midiera lo que decía.
+- **Qué he aprendido:** la diferencia entre una explicación con documento y un patrón que hay que confirmar; que la herramienta tiene que negarse a elegir cuando dos causas cuadran igual; el recuento ciego; y que un test diseñado a la vez que la regla solo prueba que la regla hace lo previsto.
+- **Pendiente:** validar las gravedades; confirmar si la oficina conoce una devolución antes de registrarla (caso 4); crear las cuatro API keys nuevas antes del 3 de diciembre.
+- **Tiempo invertido:** 27 min, de 18:52 a 19:18. Criterio de Pau: horas tomadas de la conversación.
+- **Siguiente paso:** Fase 3: IA para las hipótesis de lo «sin explicar», el resumen para la oficina y la causa, con casos reservados.
+
 ## 2026-11-15 · Demo 02 · Fase 1 (terminada)
 - **Qué hicimos:**
   - Crear la base `motodemo02` en los mismos contenedores, desde la copia limpia.

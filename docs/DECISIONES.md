@@ -344,3 +344,47 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Carga real, el 15 de noviembre:** 47 segundos. La verificación da «todo correcto»: 27 artículos, 21 pedidos, 422 movimientos hechos con su tipo y su fecha, 10 pendientes, 68 ventas en el tipo de operación de su canal y el stock de 22 artículos, negativos incluidos.
   - Los dos tipos de canal se habían creado como recepción, que es lo que Odoo propone por defecto. El prefijo era correcto y el cargador los habría aceptado; ahora rechaza un tipo de canal que no sea una entrega. Se cambiaron a entrega con el usuario de carga, que sí puede modificarlos aunque no pueda crearlos.
   - `motodemo02` usa las mismas claves que `motodemo`, repetidas en `.env` con las variables `..._NEGATIVOS`, porque es una copia. Caducan el 3 de diciembre en las dos bases.
+
+## D-029 · Demo 02: reglas de la conciliación (Fase 2) · 2026-11-17
+- **Contexto:** la Fase 2 convierte en código, sin IA, lo que Pau hace a mano con cada hoja de negativos. Plan y veredicto esperado de cada caso aprobados por Pau el 15 de noviembre; construido el 17.
+- **Antes de contar (momento 1), cinco previsiones:**
+  - **Explicado:** una combinación de documentos pendientes suma exactamente el negativo.
+  - **Parcial:** lo pendiente no llega al negativo.
+  - **Por contar:** lo pendiente lo supera. Se dice cuánto debería quedar si llegó todo; en el caso 11, 2 unidades.
+  - **Sin documentos** y **ya resuelto** (el ERP ya no está en negativo porque se registró algo después de exportar la hoja).
+  - Además, **código desconocido**.
+- **Después de contar (momento 2):**
+  - **Lo que hay que explicar** es lo contado menos el stock del ERP *ahora*, no el de la hoja. Con −7 en el ERP y 0 contados, faltan 7 entradas.
+  - **Orden de las explicaciones:**
+    1. Documentos pendientes que suman exacto o, si no llegan, lo más posible.
+    2. Una variante cruzada: otra talla o color del mismo modelo, contada, con unidades de más en el ERP que no explica ningún documento suyo. Solo se adjudica si no hay duda de a quién pertenecen esas unidades (ver abajo).
+    3. Material en la zona de devoluciones: una devolución de cliente sin registrar.
+    - Lo que queda es «sin explicar».
+  - **Nunca se elige:** si varias combinaciones de documentos explican lo mismo, se enseñan todas (caso 13). Con las variantes cruzadas, igual: si las mismas unidades de más podrían ser de dos artículos, no se adjudican a ninguno y se avisa a los dos para revisarlos juntos. Se adjudica una pareja exacta sin rival, o un reparto que solo se puede hacer de una manera.
+  - **Recuento dudoso:** se ha contado más que el punto de partida más todo lo que ha entrado o está por entrar. No se concilia y se pide repetir. Sin punto de partida fiable no hay cota, así que no se marca.
+  - **Documento frente a patrón:** «explicado» y «parcial» se apoyan en documentos del ERP. «Patrón conocido» es una hipótesis que sale de los números (la variante cruzada) o de dónde está el material (la zona de devoluciones), y la confirma la persona.
+- **Acciones propuestas:** dar entrada, recibir el traspaso, registrar la devolución, revisar la variante, investigar, repetir el recuento, revisar el código o ninguna. Siempre las hace la persona en el ERP: la regla 3 no cambia.
+- **Gravedad y orden — propuesta de Claude, pendiente de que Pau la valide (como D-010):**
+  - **Grave:** quedan unidades sin explicar, o el recuento es dudoso.
+  - **Aviso:** está explicado pero hay algo que hacer en el ERP; o el código no existe; o falta contarlo.
+  - **Informativa:** ya está resuelto.
+  - Se ordena de lo más grave a lo resuelto y, dentro de cada grupo, por modelo, para que las variantes salgan juntas.
+- **Hoja de recuento ciega:** no enseña el stock del ERP, para que la cifra no influya en quien cuenta. Pide los artículos de la hoja y las otras tallas y colores del mismo modelo que el ERP da con stock, porque son las que destapan un cruce. Un código desconocido no se pide.
+- **Cambio en el escenario de la Fase 1:** el recuento ficticio cuenta ahora esos artículos de más (6 nuevos, que cuadran con el ERP salvo la talla cruzada del caso 6). Solo cambia `recuentos.csv`; Odoo no guarda recuentos.
+- **Registro de recuentos validados:** un archivo local en `registros/`, fuera de Git, con lo contado por zona, el veredicto, la acción decidida y la causa. El último de cada artículo es su punto de partida en la próxima revisión (D-024, regla 1). No se valida un recuento dudoso, lo no contado ni un código desconocido; con varias explicaciones, la persona dice cuál confirmó.
+  - **Sin contar dos veces:** el registro guarda los documentos de la explicación confirmada y lo que queda por corregir sin documento. En la siguiente revisión, cuando la persona da entrada a esos documentos o registra el ajuste o la devolución, el historial los enseña como «regularización» y no los suma: ese material ya estaba contado.
+- **Tras la revisión de código** (ningún fallo crítico; dos importantes y seis medios, todos reproducidos con datos y corregidos con su test):
+  - Una variante con unidades de más que ya explicaba una salida pendiente suya se ofrecía igualmente a otra: las mismas unidades contaban dos veces.
+  - Si dos artículos pedían las mismas unidades de más, el primero por orden alfabético se las quedaba. Ahora no se elige (ver arriba).
+  - Un pendiente mayor que la diferencia solo se avisaba si no había otra explicación parcial; ahora siempre.
+  - La corrección del ERP tras validar un recuento se sumaba dos veces en la siguiente revisión (ver «Sin contar dos veces»).
+  - Lo contado de un código que no casa con nada se perdía en silencio: ahora se enseña aparte. La zona de devoluciones se reconoce aunque cambien mayúsculas o espacios. Una hoja con códigos repetidos se rechaza al leerla.
+  - Con más de 12 documentos pendientes se combinaban los más antiguos; ahora, los más recientes, que son los más probables.
+  - La evaluación comprueba ahora que cada documento citado es de ese mismo artículo y con sus mismas unidades, y que cada variante es del mismo modelo.
+- **Resultado:** las 16 líneas de las tres hojas dan exactamente lo esperado, sin ningún documento ni variante inventados. Explicados antes del recuento: 8 de 15; después: 9 de 15. Al estropear a propósito nueve reglas, los tests detectan las nueve.
+- **Límites:**
+  - Los casos se diseñaron junto con las reglas: la evaluación mide que hacen lo previsto, no su acierto con hojas reales.
+  - **Caso 5:** el material de una franquicia sin traspaso no tiene ningún rastro en el ERP, así que la regla lo deja como «sin explicar» con las unidades de la tienda a la vista. La hipótesis la propondrá la IA en la Fase 3.
+  - **Caso 4:** se atribuye a una devolución sin registrar lo que hay en la zona de devoluciones, aunque alguna unidad pudiera tener ya su devolución registrada. Por eso es un patrón que confirma la persona y no un «explicado».
+  - Un pendiente mayor que la diferencia no se usa (no se sabe qué parte llegó); se avisa.
+  - Las regularizaciones de un recuento validado se reconocen por sus documentos o por ser ajustes o devoluciones del mismo signo y hasta lo que quedaba por corregir. Un ajuste no relacionado, del mismo signo y justo después, se tomaría por regularización.
