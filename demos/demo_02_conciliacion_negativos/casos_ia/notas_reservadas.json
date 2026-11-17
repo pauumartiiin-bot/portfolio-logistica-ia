@@ -1,0 +1,42 @@
+[
+ {
+  "nota": "Encontradas 4 en una caja del pedido que nadie entró.",
+  "esperada": "entrada_sin_registrar"
+ },
+ {
+  "nota": "Vinieron de la franquicia Demo Este sin documento.",
+  "esperada": "traspaso_sin_registrar"
+ },
+ {
+  "nota": "Devolución de un cliente web revendida sin dar de alta la devolución.",
+  "esperada": "devolucion_sin_registrar"
+ },
+ {
+  "nota": "Registraron las azules como negras.",
+  "esperada": "variante_cruzada"
+ },
+ {
+  "nota": "Pedido web cancelado después de restar el stock.",
+  "esperada": "venta_sin_salida"
+ },
+ {
+  "nota": "Error mío al contar: había otra caja detrás.",
+  "esperada": "error_de_recuento"
+ },
+ {
+  "nota": "Se perdió en el traslado entre zonas.",
+  "esperada": "merma"
+ },
+ {
+  "nota": "Pendiente de hablar con la oficina.",
+  "esperada": null
+ },
+ {
+  "nota": "Ni idea, lo dejo para el lunes.",
+  "esperada": null
+ },
+ {
+  "nota": "Se regalaron dos en un sorteo y no se registró.",
+  "esperada": "otra"
+ }
+]

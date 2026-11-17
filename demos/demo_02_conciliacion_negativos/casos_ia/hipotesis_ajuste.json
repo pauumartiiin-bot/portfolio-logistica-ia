@@ -1,0 +1,480 @@
+[
+ {
+  "id": "E2",
+  "fuente": "escenario",
+  "codigo": "CIN-L-NEG",
+  "esperada": null,
+  "deducible": false,
+  "descripcion": "Caso 2: tras PC-119 quedan 3 vendidas sin ningún documento."
+ },
+ {
+  "id": "E4",
+  "fuente": "escenario",
+  "codigo": "CHP-L-NEG",
+  "esperada": "devolucion_sin_registrar",
+  "deducible": true,
+  "descripcion": "Caso 4: devolución de 3 sin registrar; 1 sigue en devoluciones y 2 se revendieron."
+ },
+ {
+  "id": "E5",
+  "fuente": "escenario",
+  "codigo": "CHT-L-NEG",
+  "esperada": "traspaso_sin_registrar",
+  "deducible": true,
+  "descripcion": "Caso 5: una franquicia envió 6 sin traspaso; 2 siguen en la tienda."
+ },
+ {
+  "id": "E8",
+  "fuente": "escenario",
+  "codigo": "PTT-M-NEG",
+  "esperada": null,
+  "deducible": false,
+  "descripcion": "Caso 8: faltan 3 sin ningún rastro."
+ },
+ {
+  "id": "E9",
+  "fuente": "escenario",
+  "codigo": "CHP-M-GRI",
+  "esperada": null,
+  "deducible": false,
+  "descripcion": "Caso 9: sin punto de partida fiable."
+ },
+ {
+  "id": "A1",
+  "codigo": "GUA-M-NEG",
+  "esperada": "entrada_sin_registrar",
+  "deducible": true,
+  "descripcion": "Llegaron 3 de las 5 de PC-202 sin entrada; se vendieron 2 y queda 1.",
+  "modelos": {
+   "GUA": "Guantes Demo Invierno"
+  },
+  "movimientos": [
+   {
+    "dia": 5,
+    "ref": "GUA-M-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 6,
+    "documento": "ENT/1",
+    "base": "PC-201"
+   },
+   {
+    "dia": 40,
+    "ref": "GUA-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/1",
+    "canal": "web"
+   },
+   {
+    "dia": 80,
+    "ref": "GUA-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/1",
+    "canal": "tienda"
+   },
+   {
+    "dia": 150,
+    "ref": "GUA-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/2",
+    "canal": "web"
+   },
+   {
+    "dia": 200,
+    "ref": "GUA-M-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 5,
+    "documento": "ENT/2",
+    "pendiente": true,
+    "base": "PC-202"
+   },
+   {
+    "dia": 220,
+    "ref": "GUA-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 1,
+    "documento": "TPV/2",
+    "canal": "tienda"
+   },
+   {
+    "dia": 230,
+    "ref": "GUA-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 1,
+    "documento": "WEB/3",
+    "canal": "web"
+   }
+  ],
+  "hoja": [
+   "GUA-M-NEG"
+  ],
+  "contado": {
+   "GUA-M-NEG": {
+    "almacén": 1,
+    "tienda": 0,
+    "devoluciones": 0
+   }
+  }
+ },
+ {
+  "id": "A2",
+  "codigo": "BOT-42-NEG",
+  "esperada": "variante_cruzada",
+  "deducible": true,
+  "descripcion": "Dos tallas con 3 de menos y una tercera con 3 de más: cruce, sin saber de cuál.",
+  "modelos": {
+   "BOT": "Botas Demo Montaña"
+  },
+  "movimientos": [
+   {
+    "dia": 5,
+    "ref": "BOT-41-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 5,
+    "documento": "ENT/1",
+    "base": "PC-211"
+   },
+   {
+    "dia": 5,
+    "ref": "BOT-42-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 5,
+    "documento": "ENT/1",
+    "base": "PC-211"
+   },
+   {
+    "dia": 5,
+    "ref": "BOT-43-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 5,
+    "documento": "ENT/1",
+    "base": "PC-211"
+   },
+   {
+    "dia": 60,
+    "ref": "BOT-41-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/1",
+    "canal": "web"
+   },
+   {
+    "dia": 70,
+    "ref": "BOT-42-NEG",
+    "tipo": "salida_venta",
+    "unidades": 4,
+    "documento": "TPV/1",
+    "canal": "tienda"
+   },
+   {
+    "dia": 90,
+    "ref": "BOT-43-NEG",
+    "tipo": "salida_venta",
+    "unidades": 8,
+    "documento": "TPV/2",
+    "canal": "tienda"
+   },
+   {
+    "dia": 200,
+    "ref": "BOT-42-NEG",
+    "tipo": "salida_venta",
+    "unidades": 4,
+    "documento": "WEB/2",
+    "canal": "web"
+   }
+  ],
+  "hoja": [
+   "BOT-42-NEG",
+   "BOT-43-NEG"
+  ],
+  "contado": {
+   "BOT-41-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 0
+   },
+   "BOT-42-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 0
+   },
+   "BOT-43-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 0
+   }
+  }
+ },
+ {
+  "id": "A3",
+  "codigo": "CAP-M-NEG",
+  "esperada": null,
+  "deducible": false,
+  "descripcion": "Faltan 3 en un artículo de tienda sin ningún rastro.",
+  "modelos": {
+   "CAP": "Casco Demo Ciudad"
+  },
+  "movimientos": [
+   {
+    "dia": 5,
+    "ref": "CAP-M-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 8,
+    "documento": "ENT/1",
+    "base": "PC-221"
+   },
+   {
+    "dia": 30,
+    "ref": "CAP-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "TPV/1",
+    "canal": "tienda"
+   },
+   {
+    "dia": 90,
+    "ref": "CAP-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/2",
+    "canal": "tienda"
+   },
+   {
+    "dia": 150,
+    "ref": "CAP-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/3",
+    "canal": "tienda"
+   },
+   {
+    "dia": 200,
+    "ref": "CAP-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/4",
+    "canal": "tienda"
+   },
+   {
+    "dia": 230,
+    "ref": "CAP-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/5",
+    "canal": "tienda"
+   }
+  ],
+  "hoja": [
+   "CAP-M-NEG"
+  ],
+  "contado": {
+   "CAP-M-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 0
+   }
+  }
+ },
+ {
+  "id": "A4",
+  "codigo": "CHQ-S-NEG",
+  "esperada": "traspaso_sin_registrar",
+  "deducible": true,
+  "descripcion": "Artículo que recibe traspasos de franquicias a menudo; llegaron 5 sin documento y 2 están en la tienda.",
+  "modelos": {
+   "CHQ": "Chaqueta Demo Ruta"
+  },
+  "movimientos": [
+   {
+    "dia": 5,
+    "ref": "CHQ-S-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 6,
+    "documento": "ENT/1",
+    "base": "PC-231"
+   },
+   {
+    "dia": 40,
+    "ref": "CHQ-S-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "TPV/1",
+    "canal": "tienda"
+   },
+   {
+    "dia": 100,
+    "ref": "CHQ-S-NEG",
+    "tipo": "traspaso_entrada",
+    "unidades": 4,
+    "documento": "TRE/1"
+   },
+   {
+    "dia": 110,
+    "ref": "CHQ-S-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/2",
+    "canal": "tienda"
+   },
+   {
+    "dia": 140,
+    "ref": "CHQ-S-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "TPV/3",
+    "canal": "tienda"
+   },
+   {
+    "dia": 170,
+    "ref": "CHQ-S-NEG",
+    "tipo": "traspaso_entrada",
+    "unidades": 3,
+    "documento": "TRE/2"
+   },
+   {
+    "dia": 190,
+    "ref": "CHQ-S-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/4",
+    "canal": "tienda"
+   },
+   {
+    "dia": 225,
+    "ref": "CHQ-S-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "TPV/5",
+    "canal": "tienda"
+   },
+   {
+    "dia": 232,
+    "ref": "CHQ-S-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/6",
+    "canal": "tienda"
+   },
+   {
+    "dia": 238,
+    "ref": "CHQ-S-NEG",
+    "tipo": "salida_venta",
+    "unidades": 1,
+    "documento": "TPV/7",
+    "canal": "tienda"
+   }
+  ],
+  "hoja": [
+   "CHQ-S-NEG"
+  ],
+  "contado": {
+   "CHQ-S-NEG": {
+    "almacén": 0,
+    "tienda": 2,
+    "devoluciones": 0
+   }
+  }
+ },
+ {
+  "id": "A5",
+  "codigo": "CHW-L-NEG",
+  "esperada": "devolucion_sin_registrar",
+  "deducible": true,
+  "descripcion": "Artículo de venta web con devoluciones frecuentes; 3 devueltas sin registrar, 1 en devoluciones.",
+  "modelos": {
+   "CHW": "Chaqueta Demo Lluvia"
+  },
+  "movimientos": [
+   {
+    "dia": 5,
+    "ref": "CHW-L-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 10,
+    "documento": "ENT/1",
+    "base": "PC-241"
+   },
+   {
+    "dia": 30,
+    "ref": "CHW-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/1",
+    "canal": "web"
+   },
+   {
+    "dia": 60,
+    "ref": "CHW-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "WEB/2",
+    "canal": "web"
+   },
+   {
+    "dia": 90,
+    "ref": "CHW-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/3",
+    "canal": "web"
+   },
+   {
+    "dia": 95,
+    "ref": "CHW-L-NEG",
+    "tipo": "devolucion_cliente",
+    "unidades": 1,
+    "documento": "DEV/1"
+   },
+   {
+    "dia": 120,
+    "ref": "CHW-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/4",
+    "canal": "web"
+   },
+   {
+    "dia": 150,
+    "ref": "CHW-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 1,
+    "documento": "WEB/5",
+    "canal": "web"
+   },
+   {
+    "dia": 160,
+    "ref": "CHW-L-NEG",
+    "tipo": "devolucion_cliente",
+    "unidades": 1,
+    "documento": "DEV/2"
+   },
+   {
+    "dia": 200,
+    "ref": "CHW-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/6",
+    "canal": "web"
+   },
+   {
+    "dia": 230,
+    "ref": "CHW-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/7",
+    "canal": "web"
+   }
+  ],
+  "hoja": [
+   "CHW-L-NEG"
+  ],
+  "contado": {
+   "CHW-L-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 1
+   }
+  }
+ }
+]

@@ -12,6 +12,29 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-17 · Demo 02 · Fase 3 (terminada)
+- **Qué hicimos:**
+  - Validar Pau las gravedades de la Fase 2 y aprobar el plan de la IA, con el catálogo de causas y el resumen sin IA.
+  - Mover los controles de la IA de la demo 01 a `comun/controles_ia.py`; la demo 01 no cambia.
+  - Escribir el resumen por plantilla, el catálogo de causas, la ficha que se le da a la IA, las hipótesis y la clasificación de la nota, con sus controles. Guardar la causa confirmada en el registro de recuentos.
+  - Escribir los casos de evaluación: 10 de hipótesis y 20 notas para ajustar; 8 y 10 reservados.
+  - Ajustar el prompt de hipótesis en tres versiones con los casos de ajuste; pasar los reservados una sola vez; comparar con Groq.
+- **Resultado:**
+  - **Reservados con Claude Haiku 5.5:** la causa real entre las 2 primeras en 12 de 15 pasadas deducibles; ninguna confianza alta en las 9 indeducibles; 30 de 30 notas bien clasificadas.
+  - Ninguna cita inventada llegó a la persona.
+  - 0,0003 $ por llamada; 0,18 $ todas las evaluaciones de hoy.
+  - Pasan 482 tests sin conexión.
+- **Decisiones:** D-030 (IA de la demo 02 y resumen sin IA). Prompts P-005 y P-006 y la comparación con Groq, en `PROMPTS.md`.
+- **Errores y cómo se resolvieron:**
+  - Con el primer prompt, 0 aciertos: el modelo citaba frases enteras de la ficha y los controles quitaban sus hipótesis. Se arregló dándole la lista exacta de lo que puede citar y explicando qué significa que lo contado supere al ERP.
+  - El modelo evitaba la devolución cuando las reglas ya habían atribuido una unidad a esa causa. El prompt v3 lo presenta como pista.
+  - **La revisión de código encontró dos agujeros en los controles:** una referencia inventada dentro de la frase pasaba, y el control de cifras aceptaba números de las fechas. Corregidos con sus tests. Además, los casos reservados eran casi copias de los de ajuste: se añadieron dos con otra estructura y se dejó constancia del límite.
+  - Groq no consigue respetar el esquema en las notas (HTTP 400) y topó con el límite de su capa gratuita.
+- **Qué he aprendido:** no todo lo que pide «resumir» necesita IA; los controles tienen que fallar cerrados; cuando el modelo falla, hay que mirar su respuesta en bruto; unos casos reservados que son copias de los de ajuste no prueban mucho.
+- **Pendiente:** confirmar el caso 4 con la oficina; crear las cuatro API keys nuevas antes del 3 de diciembre.
+- **Tiempo invertido:** 102 min en total el 17 de noviembre (Fases 2 y 3), de 18:52 a 20:33. Criterio de Pau: horas tomadas de la conversación. Incluye unos 20 minutos de espera mientras corrían las evaluaciones.
+- **Siguiente paso:** Fase 4: adaptador de Odoo para la demo 02, con el test de equivalencia frente al CSV.
+
 ## 2026-11-17 · Demo 02 · Fase 2 (terminada)
 - **Qué hicimos:**
   - Escribir primero los tests con el veredicto que Pau validó para cada línea de las tres hojas, y comprobar que fallaban.
@@ -27,7 +50,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
   - Un test nuevo fallaba porque estaba mal planteado (había 331 combinaciones que sumaban lo mismo); se rehízo para que midiera lo que decía.
 - **Qué he aprendido:** la diferencia entre una explicación con documento y un patrón que hay que confirmar; que la herramienta tiene que negarse a elegir cuando dos causas cuadran igual; el recuento ciego; y que un test diseñado a la vez que la regla solo prueba que la regla hace lo previsto.
 - **Pendiente:** confirmar si la oficina conoce una devolución antes de registrarla (caso 4); crear las cuatro API keys nuevas antes del 3 de diciembre.
-- **Tiempo invertido:** 31 min, de 18:52 a 19:23. Criterio de Pau: horas tomadas de la conversación.
+- **Tiempo invertido:** contado en la entrada de la Fase 3, que es de la misma sesión.
 - **Siguiente paso:** Fase 3: IA para las hipótesis de lo «sin explicar», el resumen para la oficina y la causa, con casos reservados.
 
 ## 2026-11-15 · Demo 02 · Fase 1 (terminada)

@@ -271,3 +271,18 @@ def test_un_byte_estropeado_solo_deja_ilegible_su_linea(tmp_path):
 
     validos, ilegibles = registro.leer_con_avisos(ruta)
     assert (len(validos), ilegibles) == (1, 1)
+
+
+def test_la_causa_raiz_confirmada_se_guarda_con_el_recuento(tmp_path):
+    from demos.demo_02_conciliacion_negativos.causas import CausaRaiz
+
+    _, hoja_cascos, contado_cascos, resultado = _conciliado(1)
+    ruta = tmp_path / "recuentos.jsonl"
+
+    registro.guardar(
+        registro.validar(resultado, hoja_cascos, contado_cascos, Accion.INVESTIGAR, MOMENTO, causa="Robo en tienda", causa_raiz=CausaRaiz.MERMA),
+        ruta,
+    )
+
+    (leido,) = registro.leer(ruta)
+    assert (leido.causa, leido.causa_raiz) == ("Robo en tienda", CausaRaiz.MERMA)

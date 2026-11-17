@@ -1,0 +1,2197 @@
+{
+ "resumen": {
+  "hipotesis": {
+   "pasadas": 30,
+   "errores": 0,
+   "deducibles_acertadas": "13 de 18",
+   "no_deducibles_sin_confianza_alta": "12 de 12",
+   "hipotesis_quitadas_por_los_controles": 0,
+   "textos_quitados_por_los_controles": 9,
+   "altas_rebajadas_por_los_controles": 0
+  },
+  "notas": {
+   "pasadas": 60,
+   "errores": 0,
+   "causa_correcta": "48 de 48",
+   "dudosa_cuando_toca": "12 de 12",
+   "causa_inventada_en_nota_dudosa": 0
+  },
+  "coste_usd": 0.02939,
+  "segundos_por_llamada": 2.77,
+  "coste_por_llamada_usd": 0.000327
+ },
+ "hipotesis": [
+  {
+   "id": "E2",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/00008",
+      "PC-107",
+      "PC-119"
+     ],
+     "explicacion": "Tras descontar el pendiente ENT/00016 (+4), el ERP sigue 3 unidades por debajo del contado (0), lo que apunta a material recibido de un proveedor sin dar entrada, quizá en la entrega de PC-107 o en otra posterior."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/00034",
+      "WEB/00035",
+      "TPV/00032"
+     ],
+     "explicacion": "El ERP podría tener registradas salidas que no llegaron a salir, como ventas web o de tienda recientes de 2 unidades, para explicar las 3 unidades de diferencia sin explicar."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2228,
+    "tokens_salida": 1817,
+    "segundos": 9.761797699989984,
+    "coste_usd": 0.0011313
+   }
+  },
+  {
+   "id": "E2",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/00008",
+      "PC-107",
+      "ENT/00016",
+      "PC-119"
+     ],
+     "explicacion": "Quedan 3 unidades contadas de más tras la entrada pendiente de PC-119 (+4); podría haber llegado material de un proveedor sin darle entrada, como las 4 de PC-119 o las 4 de ENT/00008 de PC-107."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/00035",
+      "TPV/00033",
+      "WEB/00034",
+      "TPV/00032"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Con contado 0 y 3 unidades sin explicar, un fallo de recuento en cualquiera de las zonas (almacén, tienda o devoluciones) es posible, pero no hay indicios concretos en la ficha."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "Las salidas recientes de web y tienda suman 23 unidades frente a 16 de entrada; una venta registrada que no llegó a salir físicamente explicaría las 3 unidades que faltan en el ERP."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2228,
+    "tokens_salida": 1916,
+    "segundos": 10.475516100006644,
+    "coste_usd": 0.0011807999999999999
+   }
+  },
+  {
+   "id": "E2",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/00034",
+      "WEB/00035",
+      "TPV/00032"
+     ],
+     "explicacion": "Quedan 3 unidades sin explicar y no hay material en ninguna zona, así que el ERP puede tener salidas registradas que no ocurrieron; revisar si WEB/00034 o WEB/00035 (-2 cada una) o TPV/00032 (-2) se anularon o no salieron."
+    },
+    {
+     "causa": "merma",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "tienda",
+      "devoluciones"
+     ],
+     "explicacion": "Si las 3 unidades sin explicar se perdieron o se rompieron, no quedaría rastro en ninguna zona; no hay indicios concretos en la ficha que lo confirmen."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "tienda",
+      "devoluciones"
+     ],
+     "explicacion": "El recuento marca 0 en las tres zonas; si alguna unidad se contó mal en una zona, la diferencia de 3 podría deberse a eso."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2228,
+    "tokens_salida": 1128,
+    "segundos": 5.919802999997046,
+    "coste_usd": 0.0007867999999999999
+   }
+  },
+  {
+   "id": "E4",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "TPV/00032",
+      "TPV/00033",
+      "WEB/00021"
+     ],
+     "explicacion": "Quedan 2 unidades contadas de más sin explicar; podría haber ventas registradas en tienda o web (las últimas son TPV/00032 y TPV/00033) que no llegaron a salir físicamente."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/00011",
+      "PC-110"
+     ],
+     "explicacion": "Podría haber llegado material del proveedor PC-110 sin darle entrada completa, ya que la última entrada registrada es ENT/00011 de 6 unidades."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "devoluciones"
+     ],
+     "explicacion": "Podría haber llegado material de una franquicia sin documento; no hay indicios concretos más allá de las 2 unidades contadas de más sin explicar."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2157,
+    "tokens_salida": 1052,
+    "segundos": 5.482591600011801,
+    "coste_usd": 0.0007417000000000001
+   }
+  },
+  {
+   "id": "E4",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "TPV/00025",
+      "WEB/00014",
+      "tienda",
+      "almacén"
+     ],
+     "explicacion": "Quedan 2 unidades sin explicar con el stock físico en almacén y tienda a 0 frente a -2 en el ERP; una venta registrada de 2 unidades (TPV/00025) o la venta web WEB/00014 (-2) podría no haber salido realmente."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/00011",
+      "PC-110",
+      "almacén"
+     ],
+     "explicacion": "Podría haber llegado material de PC-110 que no se registró como entrada, aunque la entrada ENT/00011 de +6 ya está en el ERP y no hay indicios concretos de que falte otra."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "tienda"
+     ],
+     "explicacion": "El recuento de almacén y tienda (0 unidades) podría estar mal, ya que no hay indicios concretos que lo apoyen."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2157,
+    "tokens_salida": 1208,
+    "segundos": 6.4999404000118375,
+    "coste_usd": 0.0008197
+   }
+  },
+  {
+   "id": "E4",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "devolucion_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "devoluciones",
+      "CHP-L-NEG"
+     ],
+     "explicacion": "Quedan 2 unidades sin explicar por encima del ERP y no hay ninguna devolución de cliente registrada; si los clientes devolvieron más unidades de las que se registraron, la causa sería la misma que la ya explicada."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/00019",
+      "WEB/00021"
+     ],
+     "explicacion": "Las salidas por web (4 unidades en 3 documentos) podrían incluir alguna venta anulada o que no llegó a salir, lo que dejaría el ERP con unidades que siguen en el almacén."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/00011",
+      "PC-110"
+     ],
+     "explicacion": "Podría haber llegado material de un proveedor después de la última entrada registrada (ENT/00011, 18/06/2026) sin que se le diera entrada."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2157,
+    "tokens_salida": 1450,
+    "segundos": 7.1866110999835655,
+    "coste_usd": 0.0009407
+   }
+  },
+  {
+   "id": "E5",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/00004",
+      "ENT/00010",
+      "PC-103",
+      "PC-109",
+      "tienda"
+     ],
+     "explicacion": "Lo contado (2) supera al ERP (-4) en 6 unidades, y están en tienda; puede haber llegado material de un proveedor sin darle entrada, ya que no hay devoluciones de cliente registradas que lo expliquen."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/00027",
+      "WEB/00029",
+      "WEB/00030"
+     ],
+     "explicacion": "El ERP registra 9 unidades de salida por web en 7 documentos; si alguna venta se anuló o no salió físicamente, el ERP tendría menos stock del real, aunque la ficha no lo confirma."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "tienda"
+     ],
+     "explicacion": "Podría haber llegado material de una franquicia sin documento de traspaso, pero la ficha no muestra ningún traspaso ni movimiento con franquicias para este artículo."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2190,
+    "tokens_salida": 1178,
+    "segundos": 6.082333300000755,
+    "coste_usd": 0.000808
+   }
+  },
+  {
+   "id": "E5",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "TPV/00032",
+      "TPV/00033",
+      "tienda"
+     ],
+     "explicacion": "El ERP tiene 6 unidades menos de las contadas y la mayoría de lo contado (2) está en tienda, donde se registraron salidas de TPV recientes (TPV/00032 y TPV/00033, 2 unidades cada una); alguna de esas ventas podría no haber llegado a salir."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/00010",
+      "PC-109"
+     ],
+     "explicacion": "Es posible que haya llegado material de un proveedor sin darle entrada, ya que la última entrada registrada es ENT/00010 de PC-109 (+4) y el ERP no recoge las 6 unidades que sobran en el recuento."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "tienda"
+     ],
+     "explicacion": "Podría haber llegado material de una franquicia o salido hacia ella sin documento, aunque la ficha no muestra ningún traspaso y las 2 unidades contadas están en tienda."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2190,
+    "tokens_salida": 1041,
+    "segundos": 5.52122049999889,
+    "coste_usd": 0.0007395
+   }
+  },
+  {
+   "id": "E5",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "tienda",
+      "CHT-L-NEG"
+     ],
+     "explicacion": "Hay 2 unidades contadas en tienda y ninguna en almacén ni devoluciones, y el ERP marca -4; las 6 unidades de diferencia podrían ser material recibido de una franquicia sin documento de traspaso."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/00010",
+      "PC-109",
+      "tienda"
+     ],
+     "explicacion": "Podría haber llegado material de un proveedor en una entrada no dada de alta, ya que la única entrada registrada tras la de marzo es ENT/00010 (+4) y la diferencia sin explicar es de 6 unidades."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "TPV/00032",
+      "TPV/00033",
+      "WEB/00027"
+     ],
+     "explicacion": "Algunas salidas registradas, como TPV/00032 y TPV/00033 (-2 cada una), podrían corresponder a ventas anuladas que no llegaron a salir físicamente, lo que explicaría parte de las 6 unidades."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2190,
+    "tokens_salida": 1216,
+    "segundos": 6.187705299991649,
+    "coste_usd": 0.000827
+   }
+  },
+  {
+   "id": "E8",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/00009",
+      "WEB/00020",
+      "WEB/00021",
+      "WEB/00029",
+      "WEB/00035",
+      "TPV/00021",
+      "TPV/00023",
+      "TPV/00028",
+      "TPV/00032",
+      "TPV/00033"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/00012",
+      "PC-111",
+      "ENT/00006",
+      "PC-105"
+     ],
+     "explicacion": "Podría haber llegado material de un proveedor sin darle entrada, pero la ficha no muestra ninguna recepción pendiente de registrar y el contado de 0 en almacén, tienda y devoluciones no permite localizarla."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "tienda",
+      "devoluciones"
+     ],
+     "explicacion": "Podría haber llegado material de una franquicia sin documento que lo registre, aunque la ficha no contiene ningún traspaso y las tres zonas están a 0."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "El ERP registra 19 unidades de salida (11 web y 8 tienda) y el contado es 0 con 3 unidades de diferencia positiva, así que alguna de esas ventas podría haberse registrado sin salida real; la ficha no señala cuál."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2189,
+    "tokens_salida": 1131,
+    "segundos": 5.892768000019714,
+    "coste_usd": 0.0007844
+   }
+  },
+  {
+   "id": "E8",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/00029",
+      "WEB/00035",
+      "TPV/00032",
+      "TPV/00033"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/00012",
+      "PC-111"
+     ],
+     "explicacion": "Podría haber llegado material de un proveedor sin darle entrada, por ejemplo tras la última entrada de PC-111 del 19/06/2026, aunque la ficha no muestra un indicio concreto."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "tienda",
+      "devoluciones"
+     ],
+     "explicacion": "El contado es 0 en las tres zonas y la diferencia es de 3 unidades; un error de recuento es posible, pero no hay indicios concretos que lo apoyen."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "El ERP registra 19 unidades de salida (11 web y 8 tienda) frente a 16 de entrada, pero hay 3 unidades contadas de más; alguna de las ventas registradas en web o tienda podría no haber llegado a salir."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2189,
+    "tokens_salida": 1393,
+    "segundos": 7.013225300004706,
+    "coste_usd": 0.0009154
+   }
+  },
+  {
+   "id": "E8",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/00035",
+      "TPV/00033",
+      "WEB/00029",
+      "TPV/00032"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/00012",
+      "PC-111",
+      "almacén"
+     ],
+     "explicacion": "Hay 3 unidades físicas más de las que el ERP tiene, lo que podría deberse a material de un proveedor que llegó sin entrada, aunque la ficha no muestra ningún indicio concreto de ello."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "El contado de 0 unidades en las tres zonas podría ser un error de recuento, sin indicios concretos en la ficha."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "El ERP descuenta 19 unidades en salidas y el contado queda en 0 frente a -3 en el ERP, así que alguna de las ventas registradas (web o tienda) podría no haber llegado a salir; conviene revisar los documentos más recientes."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2189,
+    "tokens_salida": 1225,
+    "segundos": 6.794922500004759,
+    "coste_usd": 0.0008313999999999999
+   }
+  },
+  {
+   "id": "E9",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/00013",
+      "TPV/00017"
+     ],
+     "explicacion": "El ERP tiene -1 y se han contado 0, así que sobra una salida registrada; una de las ventas web o de tienda (las más recientes son WEB/00013 y TPV/00017) pudo anularse o no llegar a salir."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "tienda",
+      "devoluciones"
+     ],
+     "explicacion": "No hay ninguna entrada registrada en el periodo y el punto de partida no es fiable, así que pudo llegar material de proveedor sin darle entrada; el recuento de 0 en las tres zonas no indica en cuál debería estar."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2102,
+    "tokens_salida": 896,
+    "segundos": 4.885218999988865,
+    "coste_usd": 0.0006582000000000001
+   }
+  },
+  {
+   "id": "E9",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "TPV/00017",
+      "WEB/00013"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén"
+     ],
+     "explicacion": "No hay entradas ni devoluciones registradas y se cuentan 0 unidades en el almacén, tienda y devoluciones, por lo que podría haber llegado material que no se dio de alta, aunque la ficha no lo confirma."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "La diferencia de 1 unidad es pequeña y no hay indicios concretos de un error de conteo, pero un recuento incorrecto sigue siendo posible."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "El ERP tiene 1 unidad menos que el recuento de 0 y la ficha no muestra entradas, así que una de las 7 salidas registradas (3 web y 4 tienda) podría no haber salido realmente; las más recientes son las candidatas a comprobar."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2102,
+    "tokens_salida": 1016,
+    "segundos": 5.496372599998722,
+    "coste_usd": 0.0007182
+   }
+  },
+  {
+   "id": "E9",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "CHP-M-GRI"
+     ],
+     "explicacion": "No hay ninguna entrada registrada y el punto de partida no es fiable, así que pudo llegar material de proveedor sin darle entrada; la ficha no lo confirma."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/00013",
+      "TPV/00017"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "El recuento a 0 en almacén, tienda y devoluciones deja la diferencia de 1 sin explicar; un fallo de conteo es posible, pero no hay indicios concretos."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "Alguna de las 7 salidas registradas (3 web y 4 tienda) podría no haber salido realmente; la ficha no permite identificar cuál."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2102,
+    "tokens_salida": 1024,
+    "segundos": 5.457065499998862,
+    "coste_usd": 0.0007222000000000001
+   }
+  },
+  {
+   "id": "A1",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "entrada_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/2",
+      "PC-202",
+      "almacén"
+     ],
+     "explicacion": "Hay 3 unidades más de las que marca el ERP y está pendiente ENT/2 de PC-202 por +5; es posible que solo llegara una parte de esa entrada y se contó en almacén."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén"
+     ],
+     "explicacion": "Podría haber llegado material de una franquicia sin documento, ya que las 3 unidades de diferencia están en almacén y no hay devoluciones registradas."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "El recuento de 1 unidad podría contener un error, aunque la ficha no muestra indicios concretos."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2082,
+    "tokens_salida": 990,
+    "segundos": 5.413790199992945,
+    "coste_usd": 0.0007032000000000001
+   }
+  },
+  {
+   "id": "A1",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "entrada_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/2",
+      "PC-202",
+      "almacén"
+     ],
+     "explicacion": "Hay una entrada de PC-202 de +5 pendiente de registrar y el material contado está en almacén; si solo llegaron 3 unidades de esa entrada, cuadraría la diferencia de 3."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "GUA-M-NEG"
+     ],
+     "explicacion": "Contar 1 unidad frente a un stock de -2 podría deberse a un error de recuento, aunque no hay indicios concretos en la ficha."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2082,
+    "tokens_salida": 234,
+    "segundos": 1.9197519000153989,
+    "coste_usd": 0.00032520000000000004
+   }
+  },
+  {
+   "id": "A1",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "entrada_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/2",
+      "PC-202",
+      "almacén"
+     ],
+     "explicacion": "Hay una entrada de PC-202 (+5) pendiente de registrar y la diferencia es +3 con 1 unidad contada en almacén; podría haber llegado solo una parte de ese pedido, como avisan las reglas."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/3",
+      "WEB/2",
+      "WEB/1",
+      "TPV/2"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "GUA-M-NEG"
+     ],
+     "explicacion": "Con solo 1 unidad contada y sin ajustes ni devoluciones registradas, un recuento mal hecho podría explicar parte de la diferencia de +3, aunque no hay indicios concretos."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "Las salidas registradas en web y tienda suman 8 unidades; si alguna venta no llegó a salir físicamente, el ERP tendría menos stock del real, lo que encajaría con la diferencia positiva de +3."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2082,
+    "tokens_salida": 821,
+    "segundos": 4.298714599979576,
+    "coste_usd": 0.0006187
+   }
+  },
+  {
+   "id": "A2",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "variante_cruzada",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "variante_cruzada",
+     "confianza": "media",
+     "evidencias": [
+      "BOT-41-NEG",
+      "BOT-43-NEG"
+     ],
+     "explicacion": "Hay 3 unidades de más contadas frente al ERP, y las reglas apuntan a que podrían corresponder a una salida registrada en otra variante (BOT-41-NEG o BOT-43-NEG); conviene revisarlos juntos."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "PC-211",
+      "ENT/1"
+     ],
+     "explicacion": "Podría haber llegado material de PC-211 sin dar entrada, de modo que el ERP tiene 3 unidades menos de las que realmente entraron, aunque la entrada ENT/1 de +5 ya está registrada."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/2",
+      "TPV/1"
+     ],
+     "explicacion": "Podría haberse registrado alguna de las salidas de web (WEB/2, -4) o de tienda (TPV/1, -4) sin que el material saliera realmente, lo que explicaría las 3 unidades de diferencia."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2026,
+    "tokens_salida": 1273,
+    "segundos": 6.697372499998892,
+    "coste_usd": 0.0008391000000000001
+   }
+  },
+  {
+   "id": "A2",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "variante_cruzada",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "variante_cruzada",
+     "confianza": "media",
+     "evidencias": [
+      "BOT-41-NEG",
+      "BOT-43-NEG"
+     ],
+     "explicacion": "Hay 3 unidades contadas de más frente al ERP y el aviso de las reglas apunta a una posible variante cruzada con BOT-41-NEG; conviene revisar BOT-41-NEG y BOT-43-NEG juntos antes de decidir."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/2",
+      "TPV/1"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1",
+      "PC-211"
+     ],
+     "explicacion": "Se registró una sola entrada de 5 unidades (ENT/1 de PC-211); si llegó material de proveedor sin darle entrada, podría explicar parte de las 3 unidades de más contadas."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "El ERP registra 8 salidas (4 por web en WEB/2 y 4 por tienda en TPV/1) frente a 5 de entrada; si alguna venta se anuló o no salió, las 3 unidades sin explicar quedarían justificadas."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2026,
+    "tokens_salida": 1080,
+    "segundos": 5.330255599983502,
+    "coste_usd": 0.0007426
+   }
+  },
+  {
+   "id": "A2",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "variante_cruzada",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "variante_cruzada",
+     "confianza": "media",
+     "evidencias": [
+      "BOT-41-NEG",
+      "BOT-43-NEG"
+     ],
+     "explicacion": "Hay 3 unidades de diferencia en BOT-42-NEG y el aviso de las reglas señala que podrían corresponder a una salida registrada en otra talla o color del mismo modelo; conviene revisarlo junto con BOT-41-NEG y BOT-43-NEG."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/2",
+      "TPV/1"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "devolucion_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "devoluciones"
+     ],
+     "explicacion": "No hay devoluciones de cliente registradas y la zona de devoluciones está a 0, así que solo sería posible si un cliente devolvió material que no se registró; no hay indicios claros."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "Las salidas registradas suman 8 unidades (4 por web en WEB/2 y 4 por tienda en TPV/1); si alguna venta se anuló o no salió físicamente, el ERP tendría unidades de menos, por lo que conviene comprobar WEB/2."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2026,
+    "tokens_salida": 1661,
+    "segundos": 8.669428099994548,
+    "coste_usd": 0.0010331
+   }
+  },
+  {
+   "id": "A3",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "TPV/1",
+      "tienda"
+     ],
+     "explicacion": "La diferencia sin explicar es 3 y coincide con la venta TPV/1 de 3 unidades registrada en tienda el 31/03/2026; si esa venta no llegó a salir, el ERP tendría 3 unidades de menos."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1",
+      "PC-221",
+      "almacén"
+     ],
+     "explicacion": "Podría haber llegado material de un proveedor sin darle entrada, ya que la única entrada registrada es ENT/1 de PC-221 por 8 unidades, pero la ficha no muestra indicios concretos de esa llegada."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "devoluciones",
+      "tienda"
+     ],
+     "explicacion": "El recuento dio 0 en las tres zonas; un error al contar es posible, aunque la ficha no aporta indicios concretos de que se haya contado mal."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1991,
+    "tokens_salida": 874,
+    "segundos": 4.614846300013596,
+    "coste_usd": 0.0006361
+   }
+  },
+  {
+   "id": "A3",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "TPV/1",
+      "tienda"
+     ],
+     "explicacion": "La diferencia sin explicar es de 3 unidades, igual que la salida TPV/1 (31/03/2026, -3) registrada en tienda; si esa venta no llegó a salir, el ERP tendría 3 unidades de menos."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1",
+      "PC-221"
+     ],
+     "explicacion": "Podría haber llegado material de PC-221 sin registrar, pero el recuento es 0 en todas las zonas, así que no hay indicios de esas unidades físicas."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "devoluciones",
+      "tienda"
+     ],
+     "explicacion": "Un recuento mal hecho en alguna zona podría explicar la diferencia de 3 unidades, aunque la ficha no contiene indicios concretos."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1991,
+    "tokens_salida": 1092,
+    "segundos": 6.173542100004852,
+    "coste_usd": 0.0007451000000000001
+   }
+  },
+  {
+   "id": "A3",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "TPV/1",
+      "tienda"
+     ],
+     "explicacion": "La diferencia es de 3 unidades y coincide con la salida de TPV/1 (-3) registrada en tienda; si esa venta no llegó a salir, el ERP tendría 3 unidades menos de las reales."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1",
+      "PC-221",
+      "almacén"
+     ],
+     "explicacion": "Podría haber llegado material de proveedor sin darle entrada, aunque la ficha no muestra ninguna llegada reciente ni stock en almacén que lo respalde."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1991,
+    "tokens_salida": 930,
+    "segundos": 5.519764800003031,
+    "coste_usd": 0.0006641
+   }
+  },
+  {
+   "id": "A4",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "TRE/1",
+      "TRE/2",
+      "tienda"
+     ],
+     "explicacion": "Hay 5 unidades contadas de más respecto al ERP y están en tienda, donde ya hay traspasos registrados (TRE/1 +4 y TRE/2 +3); es posible que haya llegado otro envío de franquicia sin documento."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "TPV/5",
+      "TPV/6",
+      "TPV/7",
+      "tienda"
+     ],
+     "explicacion": "Las ventas de tienda registradas en TPV/5, TPV/6 y TPV/7 (-3, -2 y -1) podrían corresponder a unidades que no llegaron a salir, lo que explicaría que el ERP tenga menos de lo contado."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1",
+      "PC-231",
+      "tienda"
+     ],
+     "explicacion": "Podría haber llegado material de un proveedor sin darle entrada; la única entrada registrada es ENT/1 de PC-231 con +6 y no hay otras entradas de proveedor en la ficha."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2042,
+    "tokens_salida": 977,
+    "segundos": 5.017953200003831,
+    "coste_usd": 0.0006927000000000001
+   }
+  },
+  {
+   "id": "A4",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "TRE/1",
+      "TRE/2",
+      "tienda"
+     ],
+     "explicacion": "Hay 5 unidades contadas en tienda que el ERP no tiene; el artículo recibe traspasos de franquicias (TRE/1 y TRE/2), así que material de un traspaso podría haber llegado o salido sin documento."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "TPV/3",
+      "TPV/4",
+      "TPV/5",
+      "TPV/6",
+      "TPV/7",
+      "tienda"
+     ],
+     "explicacion": "El ERP registra 16 unidades vendidas en tienda en 7 documentos; alguna venta podría haberse anulado o no haber llegado a salir, lo que dejaría las 5 unidades sin explicar en la tienda."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "PC-231",
+      "ENT/1",
+      "tienda"
+     ],
+     "explicacion": "Podría haber llegado material de un proveedor sin darle entrada, aunque la ficha no muestra ninguna recepción pendiente y la única entrada registrada es ENT/1."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2042,
+    "tokens_salida": 943,
+    "segundos": 4.677036899985978,
+    "coste_usd": 0.0006757
+   }
+  },
+  {
+   "id": "A4",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "TRE/1",
+      "TRE/2",
+      "tienda"
+     ],
+     "explicacion": "Hay 2 unidades contadas frente a -3 en el ERP, con 5 de diferencia sin explicar; el material está en tienda y el artículo recibe traspasos según su historial, así que pudo llegar de una franquicia sin documento."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1",
+      "PC-231",
+      "tienda"
+     ],
+     "explicacion": "Podría haber llegado material de un proveedor sin dar entrada, lo que explicaría las 5 unidades de más contadas en tienda; no hay indicios concretos que lo confirmen."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "tienda"
+     ],
+     "explicacion": "El recuento de tienda de 2 unidades podría contener un error, aunque la ficha no aporta indicios concretos."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2042,
+    "tokens_salida": 1140,
+    "segundos": 5.662485299981199,
+    "coste_usd": 0.0007742000000000001
+   }
+  },
+  {
+   "id": "A5",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/6",
+      "WEB/7"
+     ],
+     "explicacion": "Quedan 2 unidades contadas de más sin explicar; dos ventas web de -2 cada una (WEB/6 y WEB/7) podrían no haber llegado a salir físicamente, lo que dejaría el ERP con salidas de más."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1",
+      "PC-241"
+     ],
+     "explicacion": "Si las 2 unidades sobrantes llegaron de un proveedor, no consta en la ficha ninguna entrada posterior a ENT/1 de PC-241, así que sería una entrada no registrada."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2050,
+    "tokens_salida": 935,
+    "segundos": 5.317310599988559,
+    "coste_usd": 0.0006725
+   }
+  },
+  {
+   "id": "A5",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "devolucion_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "DEV/1",
+      "DEV/2",
+      "devoluciones"
+     ],
+     "explicacion": "Quedan 2 unidades sin explicar con el ERP por debajo del recuento, y este artículo ya tiene devoluciones de cliente registradas (DEV/1 y DEV/2); otra devolución no registrada encajaría con el material que hay en devoluciones."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/6",
+      "WEB/7"
+     ],
+     "explicacion": "Las ventas web recientes WEB/6 (-2) y WEB/7 (-2) podrían constar en el ERP sin que la mercancía saliera realmente, lo que dejaría el ERP más bajo que el stock físico."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1",
+      "PC-241"
+     ],
+     "explicacion": "Podría haber llegado material de PC-241 sin darle entrada, aunque en almacén y tienda no hay unidades contadas, así que es la hipótesis menos apoyada por la ficha."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2050,
+    "tokens_salida": 1084,
+    "segundos": 5.6250260999950115,
+    "coste_usd": 0.000747
+   }
+  },
+  {
+   "id": "A5",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "devolucion_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "devoluciones",
+      "DEV/1",
+      "DEV/2"
+     ],
+     "explicacion": "Quedan 2 unidades sin explicar y la zona de devoluciones tiene 1 unidad contada; puede haber más devoluciones de cliente no registradas, como la que ya explican las reglas."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/6",
+      "WEB/7"
+     ],
+     "explicacion": "El ERP registra 14 unidades vendidas por web y el contado es 1; si alguna venta reciente (WEB/6 o WEB/7, -2 cada una) no llegó a salir, el ERP tendría unidades de menos."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1",
+      "PC-241",
+      "tienda"
+     ],
+     "explicacion": "Solo consta una entrada del proveedor (ENT/1, +10 de PC-241); si llegó material de proveedor sin darle entrada, el contado superaría al ERP."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2050,
+    "tokens_salida": 1154,
+    "segundos": 5.92900470001041,
+    "coste_usd": 0.000782
+   }
+  }
+ ],
+ "notas": [
+  {
+   "nota": 1,
+   "pasada": 1,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 102,
+    "segundos": 1.478408599999966,
+    "coste_usd": 0.00013410000000000003
+   }
+  },
+  {
+   "nota": 1,
+   "pasada": 2,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 95,
+    "segundos": 1.2559060999774374,
+    "coste_usd": 0.00013060000000000003
+   }
+  },
+  {
+   "nota": 1,
+   "pasada": 3,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 102,
+    "segundos": 1.3936621000175364,
+    "coste_usd": 0.00013410000000000003
+   }
+  },
+  {
+   "nota": 2,
+   "pasada": 1,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 842,
+    "tokens_salida": 21,
+    "segundos": 1.1263499000051524,
+    "coste_usd": 9.47e-05
+   }
+  },
+  {
+   "nota": 2,
+   "pasada": 2,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 842,
+    "tokens_salida": 21,
+    "segundos": 1.2058089000056498,
+    "coste_usd": 9.47e-05
+   }
+  },
+  {
+   "nota": 2,
+   "pasada": 3,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 842,
+    "tokens_salida": 21,
+    "segundos": 1.2659506000054535,
+    "coste_usd": 9.47e-05
+   }
+  },
+  {
+   "nota": 3,
+   "pasada": 1,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 21,
+    "segundos": 1.0329457000188995,
+    "coste_usd": 9.430000000000002e-05
+   }
+  },
+  {
+   "nota": 3,
+   "pasada": 2,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 21,
+    "segundos": 1.0603074000100605,
+    "coste_usd": 9.430000000000002e-05
+   }
+  },
+  {
+   "nota": 3,
+   "pasada": 3,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 21,
+    "segundos": 1.1172875000047497,
+    "coste_usd": 9.430000000000002e-05
+   }
+  },
+  {
+   "nota": 4,
+   "pasada": 1,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 824,
+    "tokens_salida": 17,
+    "segundos": 1.0339256000006571,
+    "coste_usd": 9.09e-05
+   }
+  },
+  {
+   "nota": 4,
+   "pasada": 2,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 824,
+    "tokens_salida": 17,
+    "segundos": 1.1035821000114083,
+    "coste_usd": 9.09e-05
+   }
+  },
+  {
+   "nota": 4,
+   "pasada": 3,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 824,
+    "tokens_salida": 17,
+    "segundos": 1.0490908999927342,
+    "coste_usd": 9.09e-05
+   }
+  },
+  {
+   "nota": 5,
+   "pasada": 1,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 18,
+    "segundos": 1.0153176999883726,
+    "coste_usd": 9.28e-05
+   }
+  },
+  {
+   "nota": 5,
+   "pasada": 2,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 18,
+    "segundos": 1.1343492000014521,
+    "coste_usd": 9.28e-05
+   }
+  },
+  {
+   "nota": 5,
+   "pasada": 3,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 18,
+    "segundos": 1.0834438999881968,
+    "coste_usd": 9.28e-05
+   }
+  },
+  {
+   "nota": 6,
+   "pasada": 1,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 825,
+    "tokens_salida": 17,
+    "segundos": 0.6241641000087839,
+    "coste_usd": 9.1e-05
+   }
+  },
+  {
+   "nota": 6,
+   "pasada": 2,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 825,
+    "tokens_salida": 17,
+    "segundos": 1.149524600012228,
+    "coste_usd": 9.1e-05
+   }
+  },
+  {
+   "nota": 6,
+   "pasada": 3,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 825,
+    "tokens_salida": 17,
+    "segundos": 1.059695100004319,
+    "coste_usd": 9.1e-05
+   }
+  },
+  {
+   "nota": 7,
+   "pasada": 1,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 823,
+    "tokens_salida": 12,
+    "segundos": 1.1452289000153542,
+    "coste_usd": 8.83e-05
+   }
+  },
+  {
+   "nota": 7,
+   "pasada": 2,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 823,
+    "tokens_salida": 12,
+    "segundos": 1.0607969999837223,
+    "coste_usd": 8.83e-05
+   }
+  },
+  {
+   "nota": 7,
+   "pasada": 3,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 823,
+    "tokens_salida": 12,
+    "segundos": 1.0498114000074565,
+    "coste_usd": 8.83e-05
+   }
+  },
+  {
+   "nota": 8,
+   "pasada": 1,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 39,
+    "segundos": 1.1734560999902897,
+    "coste_usd": 0.0001015
+   }
+  },
+  {
+   "nota": 8,
+   "pasada": 2,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 112,
+    "segundos": 1.4678117999865208,
+    "coste_usd": 0.000138
+   }
+  },
+  {
+   "nota": 8,
+   "pasada": 3,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 12,
+    "segundos": 0.9682916999736335,
+    "coste_usd": 8.8e-05
+   }
+  },
+  {
+   "nota": 9,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 816,
+    "tokens_salida": 17,
+    "segundos": 1.1120152999938,
+    "coste_usd": 9.010000000000001e-05
+   }
+  },
+  {
+   "nota": 9,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 816,
+    "tokens_salida": 17,
+    "segundos": 1.0785144999972545,
+    "coste_usd": 9.010000000000001e-05
+   }
+  },
+  {
+   "nota": 9,
+   "pasada": 3,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 816,
+    "tokens_salida": 17,
+    "segundos": 1.1289938000263646,
+    "coste_usd": 9.010000000000001e-05
+   }
+  },
+  {
+   "nota": 10,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 810,
+    "tokens_salida": 17,
+    "segundos": 1.1398684000014327,
+    "coste_usd": 8.95e-05
+   }
+  },
+  {
+   "nota": 10,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 810,
+    "tokens_salida": 17,
+    "segundos": 1.015679200005252,
+    "coste_usd": 8.95e-05
+   }
+  },
+  {
+   "nota": 10,
+   "pasada": 3,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 810,
+    "tokens_salida": 17,
+    "segundos": 1.0245734000054654,
+    "coste_usd": 8.95e-05
+   }
+  },
+  {
+   "nota": 11,
+   "pasada": 1,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 839,
+    "tokens_salida": 21,
+    "segundos": 1.0329828999820165,
+    "coste_usd": 9.44e-05
+   }
+  },
+  {
+   "nota": 11,
+   "pasada": 2,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 839,
+    "tokens_salida": 21,
+    "segundos": 1.1078606999944896,
+    "coste_usd": 9.44e-05
+   }
+  },
+  {
+   "nota": 11,
+   "pasada": 3,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 839,
+    "tokens_salida": 21,
+    "segundos": 1.1486710000026505,
+    "coste_usd": 9.44e-05
+   }
+  },
+  {
+   "nota": 12,
+   "pasada": 1,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 833,
+    "tokens_salida": 18,
+    "segundos": 1.1540084000153001,
+    "coste_usd": 9.230000000000001e-05
+   }
+  },
+  {
+   "nota": 12,
+   "pasada": 2,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 833,
+    "tokens_salida": 18,
+    "segundos": 1.0418051999877207,
+    "coste_usd": 9.230000000000001e-05
+   }
+  },
+  {
+   "nota": 12,
+   "pasada": 3,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 833,
+    "tokens_salida": 18,
+    "segundos": 1.159028300025966,
+    "coste_usd": 9.230000000000001e-05
+   }
+  },
+  {
+   "nota": 13,
+   "pasada": 1,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 17,
+    "segundos": 0.9837407000013627,
+    "coste_usd": 9.16e-05
+   }
+  },
+  {
+   "nota": 13,
+   "pasada": 2,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 17,
+    "segundos": 1.0136828999966383,
+    "coste_usd": 9.16e-05
+   }
+  },
+  {
+   "nota": 13,
+   "pasada": 3,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 17,
+    "segundos": 1.033370900026057,
+    "coste_usd": 9.16e-05
+   }
+  },
+  {
+   "nota": 14,
+   "pasada": 1,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 835,
+    "tokens_salida": 20,
+    "segundos": 1.0682547000178602,
+    "coste_usd": 9.35e-05
+   }
+  },
+  {
+   "nota": 14,
+   "pasada": 2,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 835,
+    "tokens_salida": 20,
+    "segundos": 1.1749198000179604,
+    "coste_usd": 9.35e-05
+   }
+  },
+  {
+   "nota": 14,
+   "pasada": 3,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 835,
+    "tokens_salida": 20,
+    "segundos": 1.097364799992647,
+    "coste_usd": 9.35e-05
+   }
+  },
+  {
+   "nota": 15,
+   "pasada": 1,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 845,
+    "tokens_salida": 21,
+    "segundos": 1.0309259000059683,
+    "coste_usd": 9.5e-05
+   }
+  },
+  {
+   "nota": 15,
+   "pasada": 2,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 845,
+    "tokens_salida": 21,
+    "segundos": 1.0848925999889616,
+    "coste_usd": 9.5e-05
+   }
+  },
+  {
+   "nota": 15,
+   "pasada": 3,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 845,
+    "tokens_salida": 21,
+    "segundos": 1.0151249000045937,
+    "coste_usd": 9.5e-05
+   }
+  },
+  {
+   "nota": 16,
+   "pasada": 1,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 817,
+    "tokens_salida": 60,
+    "segundos": 1.1514835999987554,
+    "coste_usd": 0.0001117
+   }
+  },
+  {
+   "nota": 16,
+   "pasada": 2,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 817,
+    "tokens_salida": 71,
+    "segundos": 1.302814099995885,
+    "coste_usd": 0.0001172
+   }
+  },
+  {
+   "nota": 16,
+   "pasada": 3,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 817,
+    "tokens_salida": 17,
+    "segundos": 1.1908331000013277,
+    "coste_usd": 9.02e-05
+   }
+  },
+  {
+   "nota": 17,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 829,
+    "tokens_salida": 17,
+    "segundos": 1.0612717000185512,
+    "coste_usd": 9.14e-05
+   }
+  },
+  {
+   "nota": 17,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 829,
+    "tokens_salida": 17,
+    "segundos": 1.1816452000057325,
+    "coste_usd": 9.14e-05
+   }
+  },
+  {
+   "nota": 17,
+   "pasada": 3,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 829,
+    "tokens_salida": 17,
+    "segundos": 1.148138500022469,
+    "coste_usd": 9.14e-05
+   }
+  },
+  {
+   "nota": 18,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 17,
+    "segundos": 1.0325496000004932,
+    "coste_usd": 9.05e-05
+   }
+  },
+  {
+   "nota": 18,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 17,
+    "segundos": 1.1656920000095852,
+    "coste_usd": 9.05e-05
+   }
+  },
+  {
+   "nota": 18,
+   "pasada": 3,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 17,
+    "segundos": 1.183963399991626,
+    "coste_usd": 9.05e-05
+   }
+  },
+  {
+   "nota": 19,
+   "pasada": 1,
+   "esperada": "otra",
+   "obtenida": "otra",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 120,
+    "segundos": 1.5485961000085808,
+    "coste_usd": 0.00014310000000000004
+   }
+  },
+  {
+   "nota": 19,
+   "pasada": 2,
+   "esperada": "otra",
+   "obtenida": "otra",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 143,
+    "segundos": 1.6449596000020392,
+    "coste_usd": 0.00015460000000000002
+   }
+  },
+  {
+   "nota": 19,
+   "pasada": 3,
+   "esperada": "otra",
+   "obtenida": "otra",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 201,
+    "segundos": 2.012493499991251,
+    "coste_usd": 0.00018360000000000002
+   }
+  },
+  {
+   "nota": 20,
+   "pasada": 1,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 145,
+    "segundos": 1.4125177999958396,
+    "coste_usd": 0.00015560000000000001
+   }
+  },
+  {
+   "nota": 20,
+   "pasada": 2,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 139,
+    "segundos": 1.5060799999919254,
+    "coste_usd": 0.00015260000000000002
+   }
+  },
+  {
+   "nota": 20,
+   "pasada": 3,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 142,
+    "segundos": 1.3678972000197973,
+    "coste_usd": 0.00015410000000000003
+   }
+  }
+ ]
+}

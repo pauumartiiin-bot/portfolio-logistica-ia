@@ -1,0 +1,2016 @@
+{
+ "resumen": {
+  "hipotesis": {
+   "pasadas": 30,
+   "errores": 0,
+   "deducibles_acertadas": "8 de 18",
+   "no_deducibles_sin_confianza_alta": "6 de 12",
+   "hipotesis_quitadas_por_los_controles": 0,
+   "textos_quitados_por_los_controles": 4,
+   "altas_rebajadas_por_los_controles": 0
+  },
+  "notas": {
+   "pasadas": 48,
+   "errores": 12,
+   "causa_correcta": "38 de 40",
+   "dudosa_cuando_toca": "8 de 8",
+   "causa_inventada_en_nota_dudosa": 0
+  },
+  "coste_usd": 0.0404,
+  "segundos_por_llamada": 9.92,
+  "coste_por_llamada_usd": 0.000518
+ },
+ "hipotesis": [
+  {
+   "id": "E2",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "Es posible que haya llegado una entrada de 3 unidades de este modelo que no se registró en el ERP."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Podría tratarse de un traspaso de 3 unidades desde una franquicia que no quedó registrado."
+    },
+    {
+     "causa": "variante_cruzada",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Tal vez 3 unidades de una variante (talla o color) del mismo modelo se contabilizaron bajo otro código."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1423,
+    "tokens_salida": 1787,
+    "segundos": 4.183016900002258,
+    "coste_usd": 0.0012856500000000002
+   }
+  },
+  {
+   "id": "E2",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "Faltan registrar 3 unidades que llegaron del proveedor, lo que explica la diferencia restante."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Podrían ser 3 unidades recibidas de una franquicia sin documento, lo que deja 3 unidades sin explicar."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "El recuento podría haber omitido 3 unidades, aunque el conteo muestra 0 en todas las zonas."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1423,
+    "tokens_salida": 1317,
+    "segundos": 4.493561599985696,
+    "coste_usd": 0.0010036499999999998
+   }
+  },
+  {
+   "id": "E2",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/00035",
+      "TPV/00033",
+      "WEB/00034"
+     ],
+     "explicacion": "Tres unidades aparecen como salida en documentos web y TPV pero no se retiraron del almacén, por eso el ERP muestra -3 mientras el recuento es 0."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Podría haberse omitido contar tres cascos durante el inventario."
+    },
+    {
+     "causa": "otra",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Posible ajuste interno no registrado que afecta tres unidades."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1423,
+    "tokens_salida": 2127,
+    "segundos": 4.862875399994664,
+    "coste_usd": 0.0014896500000000001
+   }
+  },
+  {
+   "id": "E4",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/00014",
+      "WEB/00019",
+      "WEB/00021"
+     ],
+     "explicacion": "Dos unidades pueden corresponder a ventas registradas que no se enviaron, por lo que el ERP resta esas unidades pero no aparecen en el recuento."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "tienda"
+     ],
+     "explicacion": "Podrían ser dos unidades recibidas de una franquicia sin documento de traspaso, por lo que no aparecen en el ERP."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/00005",
+      "ENT/00011"
+     ],
+     "explicacion": "Podrían ser dos unidades de una entrega de proveedor que no se ingresó en el ERP."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1362,
+    "tokens_salida": 1586,
+    "segundos": 15.632075500005158,
+    "coste_usd": 0.0011558999999999999
+   }
+  },
+  {
+   "id": "E4",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/00014",
+      "WEB/00019",
+      "WEB/00021",
+      "TPV/00025",
+      "TPV/00033"
+     ],
+     "explicacion": "Faltan 2 unidades que podrían deberse a ventas registradas pero no despachadas."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Podría tratarse de un traspaso de 2 unidades que no quedó registrado."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Un posible error de recuento de 2 unidades."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1362,
+    "tokens_salida": 1242,
+    "segundos": 24.233465000026627,
+    "coste_usd": 0.0009494999999999999
+   }
+  },
+  {
+   "id": "E4",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/00014",
+      "WEB/00019",
+      "WEB/00021",
+      "TPV/00020",
+      "TPV/00024",
+      "TPV/00025",
+      "TPV/00032",
+      "TPV/00033"
+     ],
+     "explicacion": "Dos unidades aparecen en el recuento pero no están en el ERP porque se registraron ventas que no se despacharon."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/00005",
+      "ENT/00011"
+     ],
+     "explicacion": "Podrían ser entradas de proveedor que no se registraron en el ERP."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Puede que se haya contado mal una o dos unidades."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1362,
+    "tokens_salida": 1365,
+    "segundos": 20.17882939998526,
+    "coste_usd": 0.0010233
+   }
+  },
+  {
+   "id": "E5",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/00004",
+      "ENT/00010"
+     ],
+     "explicacion": "Faltan registrar 6 unidades que podrían corresponder a una entrada no contabilizada."
+    },
+    {
+     "causa": "devolucion_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "devoluciones"
+     ],
+     "explicacion": "Las 6 unidades podrían ser devoluciones de clientes no registradas."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "tienda"
+     ],
+     "explicacion": "Podría tratarse de un traspaso de 6 unidades desde una franquicia que no quedó registrado."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1398,
+    "tokens_salida": 1209,
+    "segundos": 14.326269400015008,
+    "coste_usd": 0.0009350999999999999
+   }
+  },
+  {
+   "id": "E5",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "Faltan registrar 6 unidades que aparecen en el recuento pero no en el ERP."
+    },
+    {
+     "causa": "devolucion_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Podría tratarse de una devolución de cliente de 6 unidades no registrada."
+    },
+    {
+     "causa": "variante_cruzada",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Es posible que se haya registrado una variante de la chaqueta y se haya descontado del stock, generando una diferencia de 6 unidades."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1398,
+    "tokens_salida": 1041,
+    "segundos": 23.571824899991043,
+    "coste_usd": 0.0008343
+   }
+  },
+  {
+   "id": "E5",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "variante_cruzada",
+     "confianza": "media",
+     "evidencias": [
+      "tienda"
+     ],
+     "explicacion": "Se contabilizaron 2 unidades en la tienda que probablemente correspondan a otra talla o color del mismo modelo, lo que explica los 6 unidades que faltan en el ERP."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/00004",
+      "ENT/00010"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "tienda"
+     ],
+     "explicacion": "Es posible que una franquicia haya enviado 6 unidades que quedaron en la tienda sin generar documento de traspaso, creando la diferencia de 6 unidades."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "Podría haber llegado un lote de 6 unidades de proveedor que no se registró en el ERP, ya que las entradas conocidas suman +16 pero el stock físico muestra 2 unidades, generando una diferencia de 6."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1398,
+    "tokens_salida": 1425,
+    "segundos": 14.790341200015973,
+    "coste_usd": 0.0010647
+   }
+  },
+  {
+   "id": "E8",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "El recuento es 0 y el ERP muestra -3, indicando que 3 unidades están físicamente presentes sin haber sido registradas como entrada."
+    },
+    {
+     "causa": "devolucion_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "El recuento es 0 y el ERP -3, lo que podría deberse a una devolución de cliente de 3 unidades que no se registró."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "El recuento es 0 y el ERP -3, lo que podría explicarse por un traspaso de 3 unidades desde una franquicia que no quedó registrado."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1399,
+    "tokens_salida": 995,
+    "segundos": 17.4739741999947,
+    "coste_usd": 0.00080685
+   }
+  },
+  {
+   "id": "E8",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "alta",
+     "evidencias": [
+      "WEB/00035",
+      "TPV/00033",
+      "WEB/00009"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "El recuento mostró 0 en todas las zonas, pero podría haber un error de conteo que dejó 3 unidades sin contar."
+    },
+    {
+     "causa": "otra",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Podría existir alguna incidencia no documentada que haya provocado la diferencia de 3 unidades."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "El ERP registra 19 unidades vendidas (11 web + 8 tienda) pero solo entraron 16, por lo que 3 ventas probablemente no se realizaron."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1399,
+    "tokens_salida": 1280,
+    "segundos": 20.967875800008187,
+    "coste_usd": 0.00097785
+   }
+  },
+  {
+   "id": "E8",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "alta",
+     "evidencias": [
+      "WEB/00009",
+      "WEB/00020",
+      "WEB/00021",
+      "WEB/00029",
+      "WEB/00035",
+      "TPV/00021",
+      "TPV/00023",
+      "TPV/00028",
+      "TPV/00032",
+      "TPV/00033"
+     ],
+     "explicacion": "Se registraron 3 unidades en documentos de venta (por ejemplo WEB/00009, TPV/00021) que no se despacharon, por eso el ERP muestra -3 mientras el conteo es 0."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "Podría haberse omitido contar 3 unidades que sí están en el almacén."
+    },
+    {
+     "causa": "otra",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Existe la posibilidad de un ajuste no registrado o una transferencia interna no contabilizada."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1399,
+    "tokens_salida": 1365,
+    "segundos": 11.429603399999905,
+    "coste_usd": 0.00102885
+   }
+  },
+  {
+   "id": "E9",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "alta",
+     "evidencias": [
+      "TPV/00004",
+      "TPV/00010",
+      "TPV/00015",
+      "TPV/00017",
+      "WEB/00002",
+      "WEB/00007",
+      "WEB/00013"
+     ],
+     "explicacion": "El ERP resta 1 unidad por una venta registrada (por ejemplo TPV/00004) que no se realizó, por eso el contado muestra 0 y la diferencia es +1."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "almacén"
+     ],
+     "explicacion": "Podría haber llegado una unidad de proveedor que no se ingresó en el ERP, aumentando el contado a 0 mientras el ERP sigue en -1."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "tienda"
+     ],
+     "explicacion": "Es posible que una franquicia enviara una unidad que no quedó registrada en el ERP, generando la diferencia de +1."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1310,
+    "tokens_salida": 1219,
+    "segundos": 16.924846000008984,
+    "coste_usd": 0.0009279
+   }
+  },
+  {
+   "id": "E9",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "El ERP indica -1 mientras el recuento muestra 0, lo que sugiere que falta registrar una entrada de 1 unidad del artículo CHP-M-GRI."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "tienda"
+     ],
+     "explicacion": "Podría tratarse de un traspaso de 1 unidad desde o hacia la zona tienda que no quedó registrado, generando la diferencia de 1 unidad."
+    },
+    {
+     "causa": "devolucion_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "devoluciones"
+     ],
+     "explicacion": "Es posible que un cliente haya devuelto 1 unidad que no se ingresó en el ERP, produciendo el desfase de 1 unidad."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2590,
+    "tokens_salida": 1354,
+    "segundos": 17.310527900001034,
+    "coste_usd": 0.0012009000000000002
+   }
+  },
+  {
+   "id": "E9",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "alta",
+     "evidencias": [
+      "TPV/00004",
+      "TPV/00010",
+      "TPV/00015",
+      "TPV/00017",
+      "WEB/00002",
+      "WEB/00007",
+      "WEB/00013"
+     ],
+     "explicacion": "El ERP muestra -1 porque se registró una salida (venta) que no se realizó; el recuento no encontró la unidad (stock ERP -1, contado 0, diferencia 1)."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "media",
+     "evidencias": [
+      "almacén",
+      "tienda",
+      "devoluciones"
+     ],
+     "explicacion": "Es posible que al contar se haya omitido una unidad en alguna zona, dejando el recuento en 0 mientras el ERP mantiene -1 (diferencia 1)."
+    },
+    {
+     "causa": "merma",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Una merma no registrada podría haber causado que el ERP quede en -1 mientras el recuento muestra 0 (diferencia 1)."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1310,
+    "tokens_salida": 1181,
+    "segundos": 17.883745099999942,
+    "coste_usd": 0.0009051
+   }
+  },
+  {
+   "id": "A1",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "entrada_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "alta",
+     "evidencias": [
+      "ENT/2",
+      "PC-202"
+     ],
+     "explicacion": "El ERP muestra -2 y al contar hay 1, una entrada pendiente ENT/2 de +5 aún no registrada cubre la diferencia de 3 unidades."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "El recuento indica 1 unidad mientras el ERP indica -2, lo que podría deberse a un error al contar."
+    },
+    {
+     "causa": "otra",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Podría tratarse de una entrada o devolución no registrada que explique las 3 unidades de diferencia."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1297,
+    "tokens_salida": 758,
+    "segundos": 8.819967799994629,
+    "coste_usd": 0.00064935
+   }
+  },
+  {
+   "id": "A1",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "entrada_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "alta",
+     "evidencias": [
+      "ENT/2",
+      "PC-202"
+     ],
+     "explicacion": "Hay 3 unidades sin registrar que podrían corresponder a la entrada pendiente ENT/2 de PC-202 (+5), de las cuales se recibieron 3."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "Un posible error de recuento explica la diferencia de 3 unidades entre el conteo y el ERP."
+    },
+    {
+     "causa": "otra",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Podría tratarse de una entrada o traspaso no registrado que no aparece en la documentación."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 2321,
+    "tokens_salida": 1031,
+    "segundos": 7.8563271999883,
+    "coste_usd": 0.00096675
+   }
+  },
+  {
+   "id": "A1",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "entrada_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "alta",
+     "evidencias": [
+      "ENT/2"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "El recuento pudo haber contabilizado 3 unidades de más respecto al registro del ERP."
+    },
+    {
+     "causa": "merma",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Podría tratarse de una merma de 3 unidades no registrada."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "El ERP no refleja la entrada pendiente ENT/2 de PC‑202 (+5), de la que probablemente llegaron 3 unidades sin registrar."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1297,
+    "tokens_salida": 680,
+    "segundos": 16.704550900001777,
+    "coste_usd": 0.00060255
+   }
+  },
+  {
+   "id": "A2",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "variante_cruzada",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "merma",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "El ERP muestra -3 unidades y al contar no hay stock, lo que indica que 3 unidades podrían haberse perdido sin registro."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "El recuento indica 0 unidades mientras el ERP tiene -3, lo que sugiere que el conteo pudo haber omitido 3 unidades reales."
+    },
+    {
+     "causa": "variante_cruzada",
+     "confianza": "baja",
+     "evidencias": [
+      "BOT-41-NEG",
+      "BOT-43-NEG"
+     ],
+     "explicacion": "Podrían haberse contado unidades de BOT-41-NEG o BOT-43-NEG como BOT-42-NEG, generando la diferencia de 3 unidades."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1242,
+    "tokens_salida": 2149,
+    "segundos": 15.04191559998435,
+    "coste_usd": 0.0014756999999999997
+   }
+  },
+  {
+   "id": "A2",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "variante_cruzada",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "variante_cruzada",
+     "confianza": "alta",
+     "evidencias": [
+      "BOT-41-NEG",
+      "BOT-43-NEG"
+     ],
+     "explicacion": "Las 3 unidades negativas pueden deberse a que las salidas registradas correspondieron a variantes BOT-41-NEG o BOT-43-NEG en lugar de BOT-42-NEG."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/2",
+      "TPV/1"
+     ],
+     "explicacion": ""
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "El recuento físico podría haber omitido 3 unidades, aunque el conteo muestra 0."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 1,
+   "frases_descartadas": [
+    "Algunas de las 8 unidades vendidas (4 web y 4 tienda) podrían no haberse despachado, generando el saldo negativo de 3 en el ERP."
+   ],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1242,
+    "tokens_salida": 1319,
+    "segundos": 26.483215700020082,
+    "coste_usd": 0.0009777
+   }
+  },
+  {
+   "id": "A2",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "variante_cruzada",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "variante_cruzada",
+     "confianza": "media",
+     "evidencias": [
+      "BOT-41-NEG",
+      "BOT-43-NEG",
+      "ENT/1"
+     ],
+     "explicacion": "Las 5 unidades de ENT/1 pueden haberse registrado bajo BOT-41-NEG o BOT-43-NEG, dejando 3 unidades sin explicar."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1"
+     ],
+     "explicacion": "Falta registrar una entrada de 3 unidades que compensaría el stock negativo de -3."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "baja",
+     "evidencias": [
+      "WEB/2",
+      "TPV/1"
+     ],
+     "explicacion": "Tres unidades podrían corresponder a ventas en WEB/2 o TPV/1 que no se despacharon, explicando el déficit de -3."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1242,
+    "tokens_salida": 1371,
+    "segundos": 13.373704699974041,
+    "coste_usd": 0.0010089
+   }
+  },
+  {
+   "id": "A3",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "alta",
+     "evidencias": [
+      "TPV/1",
+      "TPV/2",
+      "TPV/3",
+      "TPV/4",
+      "TPV/5"
+     ],
+     "explicacion": "El ERP muestra -3 unidades porque se registraron 11 salidas en los documentos TPV/1‑TPV/5, pero al contar no hay unidades en almacén, tienda ni devoluciones, por lo que esas 3 unidades son ventas que no se realizaron."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "media",
+     "evidencias": [],
+     "explicacion": "El recuento pudo haber omitido 3 unidades, aunque todas las zonas aparecen con 0."
+    },
+    {
+     "causa": "variante_cruzada",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Es posible que 3 unidades se hayan registrado bajo otra variante del mismo modelo y no aparezcan en este artículo."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1238,
+    "tokens_salida": 1384,
+    "segundos": 20.160059399990132,
+    "coste_usd": 0.0010160999999999998
+   }
+  },
+  {
+   "id": "A3",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "TPV/1",
+      "TPV/2",
+      "TPV/3",
+      "TPV/4",
+      "TPV/5"
+     ],
+     "explicacion": "Se registraron 11 unidades en los documentos TPV/1‑5, pero el recuento muestra 0, lo que sugiere que esas ventas pueden no haberse realizado."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "tienda",
+      "devoluciones"
+     ],
+     "explicacion": "El recuento indica 0 en almacén, tienda y devoluciones mientras el ERP muestra -3, lo que podría deberse a un error al contar 3 unidades."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1238,
+    "tokens_salida": 1588,
+    "segundos": 14.34535779998987,
+    "coste_usd": 0.0011385
+   }
+  },
+  {
+   "id": "A3",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "alta",
+     "evidencias": [
+      "TPV/1",
+      "TPV/2",
+      "TPV/3",
+      "TPV/4",
+      "TPV/5",
+      "tienda"
+     ],
+     "explicacion": "Las 11 salidas registradas (TPV/1‑TPV/5) suman 11 unidades, pero solo se ingresaron 8 (ENT/1), por lo que 3 unidades aparecen como salida en el ERP sin haber salido realmente, dejando el stock en -3 mientras el recuento muestra 0."
+    },
+    {
+     "causa": "devolucion_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "devoluciones",
+      "tienda"
+     ],
+     "explicacion": "Podrían haber existido 3 devoluciones de cliente que no se registraron, compensando las 11 salidas y resultando en 0 unidades contadas frente a -3 en el ERP."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "tienda",
+      "devoluciones"
+     ],
+     "explicacion": "El recuento pudo haber omitido 3 unidades en todas las zonas, por lo que el stock real sería -3 como indica el ERP."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1238,
+    "tokens_salida": 2239,
+    "segundos": 13.968796099972678,
+    "coste_usd": 0.0015290999999999998
+   }
+  },
+  {
+   "id": "A4",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "TRE/1",
+      "TRE/2"
+     ],
+     "explicacion": "Se detectan 5 unidades en tienda que podrían corresponder a un traspaso no registrado."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/1",
+      "PC-231"
+     ],
+     "explicacion": "Podría tratarse de una entrada de proveedor no registrada que cubre las 5 unidades faltantes."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "tienda"
+     ],
+     "explicacion": "Es posible que el recuento en la zona tienda haya contabilizado 5 unidades de más."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1277,
+    "tokens_salida": 1209,
+    "segundos": 17.30518789999769,
+    "coste_usd": 0.0009169499999999999
+   }
+  },
+  {
+   "id": "A4",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "TPV/3",
+      "TPV/4",
+      "TPV/5",
+      "TPV/6",
+      "TPV/7"
+     ],
+     "explicacion": "Las 5 unidades pueden corresponder a ventas TPV que se registraron pero no se entregaron."
+    },
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "TRE/1",
+      "TRE/2"
+     ],
+     "explicacion": "Podría haber un traspaso de 5 unidades desde una franquicia que no quedó registrado."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "baja",
+     "evidencias": [
+      "ENT/1"
+     ],
+     "explicacion": "Puede que haya llegado una entrada de 5 unidades de proveedor sin registrar."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1277,
+    "tokens_salida": 1418,
+    "segundos": 13.180135999980848,
+    "coste_usd": 0.0010423499999999998
+   }
+  },
+  {
+   "id": "A4",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": true,
+   "hipotesis": [
+    {
+     "causa": "traspaso_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "TRE/1",
+      "TRE/2"
+     ],
+     "explicacion": "El recuento indica 2 unidades y el ERP -3, dejando 5 unidades sin registrar que podrían corresponder a un traspaso no documentado."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/1",
+      "PC-231"
+     ],
+     "explicacion": "Hay 5 unidades de diferencia que podrían deberse a una entrada de proveedor no registrada en el ERP."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Es posible que el recuento haya contabilizado 5 unidades de más respecto al ERP."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1277,
+    "tokens_salida": 949,
+    "segundos": 12.40272010001354,
+    "coste_usd": 0.0007609499999999999
+   }
+  },
+  {
+   "id": "A5",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/3",
+      "WEB/4"
+     ],
+     "explicacion": "Dos ventas web aparecen registradas pero no se enviaron, por eso el ERP muestra 2 unidades menos que el contado."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "El recuento pudo haber omitido 2 unidades en almacén o tienda, generando la diferencia."
+    },
+    {
+     "causa": "otra",
+     "confianza": "baja",
+     "evidencias": [],
+     "explicacion": "Existe alguna causa no identificada que explica las 2 unidades restantes sin registrar."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1274,
+    "tokens_salida": 1934,
+    "segundos": 10.558741200016811,
+    "coste_usd": 0.0013514999999999998
+   }
+  },
+  {
+   "id": "A5",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/3",
+      "WEB/4",
+      "WEB/5",
+      "WEB/6",
+      "WEB/7"
+     ],
+     "explicacion": "Dos unidades pueden corresponder a ventas registradas pero no despachadas (por ejemplo WEB/3)."
+    },
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "ENT/1"
+     ],
+     "explicacion": "Faltaría registrar una entrada de 2 unidades de proveedor."
+    },
+    {
+     "causa": "merma",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén"
+     ],
+     "explicacion": "Dos unidades podrían haberse perdido por merma."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1274,
+    "tokens_salida": 1393,
+    "segundos": 23.262631799996598,
+    "coste_usd": 0.0010268999999999999
+   }
+  },
+  {
+   "id": "A5",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [
+    {
+     "causa": "entrada_sin_registrar",
+     "confianza": "media",
+     "evidencias": [
+      "PC-241"
+     ],
+     "explicacion": "Posible entrada sin registrar de 2 unidades del proveedor PC-241."
+    },
+    {
+     "causa": "venta_sin_salida",
+     "confianza": "media",
+     "evidencias": [
+      "WEB/3",
+      "WEB/4",
+      "WEB/5",
+      "WEB/6",
+      "WEB/7"
+     ],
+     "explicacion": "Posible venta sin salida de 2 unidades registradas en documentos web."
+    },
+    {
+     "causa": "error_de_recuento",
+     "confianza": "baja",
+     "evidencias": [
+      "almacén",
+      "tienda"
+     ],
+     "explicacion": "Posible error de recuento que dejó 2 unidades sin contar en almacén o tienda."
+    }
+   ],
+   "descartadas": 0,
+   "textos_descartados": 0,
+   "frases_descartadas": [],
+   "altas_rebajadas": 0,
+   "uso": {
+    "tokens_entrada": 1274,
+    "tokens_salida": 1884,
+    "segundos": 21.916569799999706,
+    "coste_usd": 0.0013214999999999998
+   }
+  }
+ ],
+ "notas": [
+  {
+   "nota": 1,
+   "pasada": 1,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 538,
+    "tokens_salida": 102,
+    "segundos": 6.520981500012567,
+    "coste_usd": 0.0001419
+   }
+  },
+  {
+   "nota": 1,
+   "pasada": 2,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 538,
+    "tokens_salida": 102,
+    "segundos": 5.6847029000055045,
+    "coste_usd": 0.0001419
+   }
+  },
+  {
+   "nota": 1,
+   "pasada": 3,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 538,
+    "tokens_salida": 102,
+    "segundos": 4.520127799973125,
+    "coste_usd": 0.0001419
+   }
+  },
+  {
+   "nota": 2,
+   "pasada": 1,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 2,
+   "pasada": 2,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 2,
+   "pasada": 3,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 545,
+    "tokens_salida": 102,
+    "segundos": 19.679048799996963,
+    "coste_usd": 0.00014294999999999998
+   }
+  },
+  {
+   "nota": 3,
+   "pasada": 1,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 543,
+    "tokens_salida": 133,
+    "segundos": 4.444777500000782,
+    "coste_usd": 0.00016125
+   }
+  },
+  {
+   "nota": 3,
+   "pasada": 2,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 543,
+    "tokens_salida": 133,
+    "segundos": 4.635715200012783,
+    "coste_usd": 0.00016125
+   }
+  },
+  {
+   "nota": 3,
+   "pasada": 3,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 543,
+    "tokens_salida": 133,
+    "segundos": 5.726309299992863,
+    "coste_usd": 0.00016125
+   }
+  },
+  {
+   "nota": 4,
+   "pasada": 1,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 536,
+    "tokens_salida": 155,
+    "segundos": 5.206279100006213,
+    "coste_usd": 0.00017339999999999999
+   }
+  },
+  {
+   "nota": 4,
+   "pasada": 2,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 536,
+    "tokens_salida": 131,
+    "segundos": 0.3898998000076972,
+    "coste_usd": 0.000159
+   }
+  },
+  {
+   "nota": 4,
+   "pasada": 3,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 536,
+    "tokens_salida": 131,
+    "segundos": 5.48313780000899,
+    "coste_usd": 0.000159
+   }
+  },
+  {
+   "nota": 5,
+   "pasada": 1,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 545,
+    "tokens_salida": 274,
+    "segundos": 1.005296899995301,
+    "coste_usd": 0.00024615
+   }
+  },
+  {
+   "nota": 5,
+   "pasada": 2,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 1057,
+    "tokens_salida": 254,
+    "segundos": 5.762270200008061,
+    "coste_usd": 0.00031095
+   }
+  },
+  {
+   "nota": 5,
+   "pasada": 3,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 6,
+   "pasada": 1,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 536,
+    "tokens_salida": 105,
+    "segundos": 20.526720599998953,
+    "coste_usd": 0.0001434
+   }
+  },
+  {
+   "nota": 6,
+   "pasada": 2,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 792,
+    "tokens_salida": 105,
+    "segundos": 4.356565399997635,
+    "coste_usd": 0.0001818
+   }
+  },
+  {
+   "nota": 6,
+   "pasada": 3,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 1048,
+    "tokens_salida": 105,
+    "segundos": 3.354143100004876,
+    "coste_usd": 0.00022019999999999999
+   }
+  },
+  {
+   "nota": 7,
+   "pasada": 1,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 537,
+    "tokens_salida": 137,
+    "segundos": 4.662389699980849,
+    "coste_usd": 0.00016275
+   }
+  },
+  {
+   "nota": 7,
+   "pasada": 2,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 537,
+    "tokens_salida": 127,
+    "segundos": 4.398023899993859,
+    "coste_usd": 0.00015675
+   }
+  },
+  {
+   "nota": 7,
+   "pasada": 3,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 537,
+    "tokens_salida": 127,
+    "segundos": 1.4551569999894127,
+    "coste_usd": 0.00015675
+   }
+  },
+  {
+   "nota": 8,
+   "pasada": 1,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 534,
+    "tokens_salida": 98,
+    "segundos": 4.333287700021174,
+    "coste_usd": 0.0001389
+   }
+  },
+  {
+   "nota": 8,
+   "pasada": 2,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 1046,
+    "tokens_salida": 98,
+    "segundos": 1.6213396999810357,
+    "coste_usd": 0.00021569999999999998
+   }
+  },
+  {
+   "nota": 8,
+   "pasada": 3,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 534,
+    "tokens_salida": 98,
+    "segundos": 4.344260299985763,
+    "coste_usd": 0.0001389
+   }
+  },
+  {
+   "nota": 9,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 1042,
+    "tokens_salida": 76,
+    "segundos": 1.3017439000250306,
+    "coste_usd": 0.00020189999999999997
+   }
+  },
+  {
+   "nota": 9,
+   "pasada": 2,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 9,
+   "pasada": 3,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 10,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 527,
+    "tokens_salida": 124,
+    "segundos": 20.50295530000585,
+    "coste_usd": 0.00015345
+   }
+  },
+  {
+   "nota": 10,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 1039,
+    "tokens_salida": 124,
+    "segundos": 4.4134622999990825,
+    "coste_usd": 0.00023025
+   }
+  },
+  {
+   "nota": 10,
+   "pasada": 3,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 783,
+    "tokens_salida": 125,
+    "segundos": 6.383944200002588,
+    "coste_usd": 0.00019245
+   }
+  },
+  {
+   "nota": 11,
+   "pasada": 1,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 543,
+    "tokens_salida": 101,
+    "segundos": 1.383126300002914,
+    "coste_usd": 0.00014205
+   }
+  },
+  {
+   "nota": 11,
+   "pasada": 2,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 543,
+    "tokens_salida": 100,
+    "segundos": 0.3480549000087194,
+    "coste_usd": 0.00014145
+   }
+  },
+  {
+   "nota": 11,
+   "pasada": 3,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 543,
+    "tokens_salida": 100,
+    "segundos": 5.601049199991394,
+    "coste_usd": 0.00014145
+   }
+  },
+  {
+   "nota": 12,
+   "pasada": 1,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 539,
+    "tokens_salida": 167,
+    "segundos": 0.6186603000096511,
+    "coste_usd": 0.00018105
+   }
+  },
+  {
+   "nota": 12,
+   "pasada": 2,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 539,
+    "tokens_salida": 167,
+    "segundos": 5.593820199981565,
+    "coste_usd": 0.00018105
+   }
+  },
+  {
+   "nota": 12,
+   "pasada": 3,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 13,
+   "pasada": 1,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 797,
+    "tokens_salida": 153,
+    "segundos": 20.774646799982293,
+    "coste_usd": 0.00021135
+   }
+  },
+  {
+   "nota": 13,
+   "pasada": 2,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 541,
+    "tokens_salida": 155,
+    "segundos": 2.935484700021334,
+    "coste_usd": 0.00017414999999999998
+   }
+  },
+  {
+   "nota": 13,
+   "pasada": 3,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 541,
+    "tokens_salida": 154,
+    "segundos": 0.4163037999824155,
+    "coste_usd": 0.00017355
+   }
+  },
+  {
+   "nota": 14,
+   "pasada": 1,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 14,
+   "pasada": 2,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 14,
+   "pasada": 3,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 15,
+   "pasada": 1,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 545,
+    "tokens_salida": 136,
+    "segundos": 20.709295399981784,
+    "coste_usd": 0.00016334999999999999
+   }
+  },
+  {
+   "nota": 15,
+   "pasada": 2,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 801,
+    "tokens_salida": 137,
+    "segundos": 0.37586759999976493,
+    "coste_usd": 0.00020234999999999999
+   }
+  },
+  {
+   "nota": 15,
+   "pasada": 3,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 545,
+    "tokens_salida": 137,
+    "segundos": 2.6326010999910068,
+    "coste_usd": 0.00016395
+   }
+  },
+  {
+   "nota": 16,
+   "pasada": 1,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 1046,
+    "tokens_salida": 120,
+    "segundos": 0.32933890001731925,
+    "coste_usd": 0.0002289
+   }
+  },
+  {
+   "nota": 16,
+   "pasada": 2,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 534,
+    "tokens_salida": 96,
+    "segundos": 5.839023900014581,
+    "coste_usd": 0.00013769999999999999
+   }
+  },
+  {
+   "nota": 16,
+   "pasada": 3,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 534,
+    "tokens_salida": 99,
+    "segundos": 4.599860599992098,
+    "coste_usd": 0.0001395
+   }
+  },
+  {
+   "nota": 17,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 1051,
+    "tokens_salida": 132,
+    "segundos": 4.440966499998467,
+    "coste_usd": 0.00023685
+   }
+  },
+  {
+   "nota": 17,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 795,
+    "tokens_salida": 112,
+    "segundos": 5.510805900004925,
+    "coste_usd": 0.00018644999999999998
+   }
+  },
+  {
+   "nota": 17,
+   "pasada": 3,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 1051,
+    "tokens_salida": 132,
+    "segundos": 2.4597269000078086,
+    "coste_usd": 0.00023685
+   }
+  },
+  {
+   "nota": 18,
+   "pasada": 1,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 18,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 531,
+    "tokens_salida": 126,
+    "segundos": 18.770138699997915,
+    "coste_usd": 0.00015525
+   }
+  },
+  {
+   "nota": 18,
+   "pasada": 3,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 19,
+   "pasada": 1,
+   "esperada": "otra",
+   "obtenida": "venta_sin_salida",
+   "acierto": false,
+   "uso": {
+    "tokens_entrada": 1053,
+    "tokens_salida": 317,
+    "segundos": 20.329428899975028,
+    "coste_usd": 0.00034815
+   }
+  },
+  {
+   "nota": 19,
+   "pasada": 2,
+   "esperada": "otra",
+   "obtenida": "otra",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 541,
+    "tokens_salida": 505,
+    "segundos": 3.4806899999966845,
+    "coste_usd": 0.00038415
+   }
+  },
+  {
+   "nota": 19,
+   "pasada": 3,
+   "esperada": "otra",
+   "obtenida": "venta_sin_salida",
+   "acierto": false,
+   "uso": {
+    "tokens_entrada": 541,
+    "tokens_salida": 326,
+    "segundos": 3.0528192999772727,
+    "coste_usd": 0.00027675
+   }
+  },
+  {
+   "nota": 20,
+   "pasada": 1,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 795,
+    "tokens_salida": 145,
+    "segundos": 9.700559599994449,
+    "coste_usd": 0.00020625
+   }
+  },
+  {
+   "nota": 20,
+   "pasada": 2,
+   "error": "Groq HTTP 400: Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  },
+  {
+   "nota": 20,
+   "pasada": 3,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 795,
+    "tokens_salida": 161,
+    "segundos": 19.544483200006653,
+    "coste_usd": 0.00021585
+   }
+  }
+ ]
+}

@@ -388,3 +388,25 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - **Caso 4:** se atribuye a una devolución sin registrar lo que hay en la zona de devoluciones, aunque alguna unidad pudiera tener ya su devolución registrada. Por eso es un patrón que confirma la persona y no un «explicado».
   - Un pendiente mayor que la diferencia no se usa (no se sabe qué parte llegó); se avisa.
   - Las regularizaciones de un recuento validado se reconocen por sus documentos o por ser ajustes o devoluciones del mismo signo y hasta lo que quedaba por corregir. Un ajuste no relacionado, del mismo signo y justo después, se tomaría por regularización.
+
+## D-030 · Demo 02: IA para hipótesis y causas, y resumen sin IA (Fase 3) · 2026-11-17
+- **Contexto:** `CLAUDE.md` pedía tres usos de la IA: hipótesis para lo «sin explicar», un resumen por artículo para la oficina y la clasificación de la nota libre en una causa. Plan aprobado por Pau el 17 de noviembre.
+- **Elección:**
+  - **El resumen para la oficina, sin IA:** todo lo que dice ya está en el resultado de las reglas, así que se hace con una plantilla (`resumen.py`). Gratis, igual cada vez y sin riesgo de inventar (regla 2). Propuesta de Claude, aceptada por Pau.
+  - **Catálogo cerrado de 8 causas** (`causas.py`), aprobado por Pau: entrada, traspaso o devolución sin registrar; variante cruzada; venta sin salida real; error de recuento; merma; otra.
+  - **Hipótesis:** el código arma una ficha del artículo (historial agrupado, lo contado por zona, pendientes, lo que explican las reglas y sus avisos) que termina con la lista de lo único que se puede citar. La IA devuelve hasta 3 hipótesis con causa, confianza y evidencias.
+  - **Nota:** una causa del catálogo o «dudosa». Una nota vacía no se envía.
+- **Controles por código** (endurecidos tras la revisión de código):
+  - Una hipótesis con una evidencia que no está en la ficha, o con una causa fuera del catálogo, se descarta entera. Una respuesta mal formada, también.
+  - Una frase que nombra un documento que no está en la ficha, o una cantidad que no es una de las cantidades de la ficha, se borra. Las fechas y los números de documento no valen como cantidades: la primera versión del control los aceptaba y dejaba pasar «faltan 11» porque había un 11 en una fecha.
+  - «Alta» exige una evidencia fuerte (un documento, otra variante o una zona donde se contó material); si no, baja a «media» y se cuenta.
+  - La IA nunca cambia el veredicto ni las unidades.
+- **Modelo:** Claude Haiku 5.5, como en la demo 01 (D-014). Groq `gpt-oss-120b` quedó claramente por debajo: menos aciertos, confianza alta sin base y llamadas rechazadas por no cumplir el esquema (ver PROMPTS.md).
+- **Resultados (prompt v3):** en los reservados, la causa real entre las 2 primeras en 12 de 15 pasadas deducibles, ninguna confianza alta en las 9 indeducibles y las 30 notas bien clasificadas. Ninguna cita inventada llegó a la persona: los controles quitaron 1 hipótesis y 1 frase.
+- **Coste:** unos 0,0003 $ por llamada. Una hoja con 5 artículos sin explicar y sus notas cuesta menos de 0,004 $. Todas las evaluaciones de hoy, unos 0,18 $.
+- **Límites:**
+  - Muestra pequeña y ficticia, escrita por Claude.
+  - **Casos reservados poco independientes:** de los 8, seis son de la misma familia que los de ajuste, con otros números; solo R7 (venta web anulada) y R8 (movimiento tras la exportación) tienen otra estructura. La medida de los reservados puede sobrestimar.
+  - Sesgo hacia «venta sin salida» cuando no hay pistas.
+  - El caso 5 no se puede deducir bien con lo que tiene la ficha.
+  - Las hipótesis sirven para orientar a quien investiga, no como causa: la causa la confirma la persona.

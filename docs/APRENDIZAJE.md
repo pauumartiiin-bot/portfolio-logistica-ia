@@ -187,3 +187,16 @@ Estropear a propósito una regla y comprobar que algún test falla. Si no falla 
 
 ### Regularización
 El movimiento con el que se corrige en el ERP lo que ha salido en un recuento: dar entrada a lo que faltaba, registrar una devolución o un ajuste. No es material que entra o sale: ya estaba contado. En SAP Business One, la contabilización del recuento de inventario genera la regularización; por verificar el nombre exacto del documento.
+
+### Fallar cerrado
+Si un control no sabe reconocer algo, lo rechaza en vez de dejarlo pasar. Aquí, una evidencia que no casa con la lista de lo citable se descarta aunque fuera correcta: se pierde alguna hipótesis buena, pero nunca llega una inventada.
+
+### Cuando el modelo no hace lo que esperabas, mira la respuesta en bruto
+Con el primer prompt, los controles quitaron casi todas las hipótesis. La respuesta en bruto mostró por qué: el modelo citaba frases enteras en vez de números de documento. Darle la lista exacta de lo que podía citar lo arregló.
+
+### Casos reservados de verdad independientes
+Si los casos reservados son copias de los de ajuste con otros números, aprobar los reservados no demuestra mucho. Hacen falta casos con otra estructura. Aquí solo 2 de 8 lo eran, y así consta.
+
+### Sesgo de un modelo
+Una preferencia sistemática que no sale de los datos. Aquí, sin pistas, Haiku pone casi siempre «venta sin salida» primero. No es un error en un caso, sino una tendencia que hay que conocer al leer sus hipótesis.
+

@@ -13,6 +13,7 @@ from pathlib import Path
 from pydantic import Field, NaiveDatetime, ValidationError
 
 from comun.modelo import CodigoObligatorio, HojaNegativos, LineaRecuento, ModeloInmutable, NumeroFinito, Recuento
+from demos.demo_02_conciliacion_negativos.causas import CausaRaiz
 from demos.demo_02_conciliacion_negativos.conciliacion import Accion, ConciliacionArticulo, Opcion, Veredicto
 from demos.demo_02_conciliacion_negativos.historial import RecuentoDeReferencia
 
@@ -36,6 +37,9 @@ class RecuentoValidado(ModeloInmutable):
     veredicto: Veredicto
     accion: Accion
     causa: str = ""
+    """La causa en palabras de la persona."""
+    causa_raiz: CausaRaiz | None = None
+    """La causa del catálogo que confirmó la persona; la IA puede proponerla a partir de `causa`."""
     nota: str = ""
     documentos_regularizados: tuple[str, ...] = ()
     """Los documentos pendientes de la explicación confirmada: cuando se registren, no son material nuevo."""
@@ -78,6 +82,7 @@ def validar(
     causa: str = "",
     nota: str = "",
     opcion: int | None = None,
+    causa_raiz: CausaRaiz | None = None,
 ) -> RecuentoValidado:
     """Convierte lo que ha confirmado la persona en un registro. No lo guarda: eso lo hace `guardar`.
 
@@ -98,6 +103,7 @@ def validar(
         veredicto=conciliacion.veredicto,
         accion=accion,
         causa=causa,
+        causa_raiz=causa_raiz,
         nota=nota,
         documentos_regularizados=tuple(e.documento for e in confirmada),
         por_regularizar=signo * sin_documento,

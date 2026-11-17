@@ -1,6 +1,6 @@
 # Demo 02 · Conciliación de stock negativo
 
-> **En construcción.** Fases 0 a 2 terminadas: datos ficticios cargados en Odoo 20 Community y reglas de la conciliación con CSV, sin IA. Faltan la IA, el adaptador de Odoo y la pantalla. Todos los datos son ficticios.
+> **En construcción.** Fases 0 a 3 terminadas: datos ficticios cargados en Odoo 20 Community, reglas de la conciliación con CSV y la IA para hipótesis y causas. Faltan el adaptador de Odoo y la pantalla. Todos los datos son ficticios.
 
 ## El problema
 
@@ -27,7 +27,10 @@ Casi todo es **regla**: reunir movimientos, acumular, cruzar y dar el veredicto 
 | `recuento.py` | Lógica | Hoja de recuento ciega, por zona, y lo contado que no casa con nada | 2 |
 | `registro.py` | Lógica | Recuentos validados: el punto de partida de la próxima revisión | 2 |
 | `evaluacion.py`, `casos/esperados.json` | Evaluación | Las tres hojas del escenario contra el resultado esperado de cada línea | 2 |
-| `ia.py` | IA | Hipótesis para lo «sin explicar», resumen y causa, con reglas de control | 3 |
+| `resumen.py` | Lógica | Una frase por línea para la oficina, con plantilla y sin IA | 3 |
+| `causas.py` | Diseño | Catálogo cerrado de causas raíz | 3 |
+| `ia.py` | IA | Hipótesis para lo «sin explicar» y clasificación de la nota, con controles por código | 3 |
+| `evaluacion_ia.py`, `casos_ia/`, `resultados/` | Evaluación | Casos de ajuste y reservados, con Haiku y con Groq | 3 |
 | `app.py` | Diseño | Vista de oficina y recuento desde el móvil | 5 |
 
 El modelo de datos (movimientos, hoja de negativos y recuento) está en `comun/modelo.py`, compartido con la demo 01. Los datos ficticios salen de `datos_ficticios/negativos/`.

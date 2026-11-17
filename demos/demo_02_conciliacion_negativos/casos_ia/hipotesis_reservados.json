@@ -1,0 +1,546 @@
+[
+ {
+  "id": "R1",
+  "codigo": "PAN-L-NEG",
+  "esperada": "entrada_sin_registrar",
+  "deducible": true,
+  "descripcion": "Llegaron 4 de las 6 de PC-302 sin entrada; se vendieron 3 y queda 1.",
+  "modelos": {
+   "PAN": "Pantalón Demo Viaje"
+  },
+  "movimientos": [
+   {
+    "dia": 10,
+    "ref": "PAN-L-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 8,
+    "documento": "ENT/1",
+    "base": "PC-301"
+   },
+   {
+    "dia": 50,
+    "ref": "PAN-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "WEB/1",
+    "canal": "web"
+   },
+   {
+    "dia": 120,
+    "ref": "PAN-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "TPV/1",
+    "canal": "tienda"
+   },
+   {
+    "dia": 180,
+    "ref": "PAN-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/2",
+    "canal": "web"
+   },
+   {
+    "dia": 215,
+    "ref": "PAN-L-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 6,
+    "documento": "ENT/2",
+    "pendiente": true,
+    "base": "PC-302"
+   },
+   {
+    "dia": 225,
+    "ref": "PAN-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/2",
+    "canal": "tienda"
+   },
+   {
+    "dia": 235,
+    "ref": "PAN-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 1,
+    "documento": "WEB/3",
+    "canal": "web"
+   }
+  ],
+  "hoja": [
+   "PAN-L-NEG"
+  ],
+  "contado": {
+   "PAN-L-NEG": {
+    "almacén": 1,
+    "tienda": 0,
+    "devoluciones": 0
+   }
+  }
+ },
+ {
+  "id": "R2",
+  "codigo": "GTX-M-NEG",
+  "esperada": "variante_cruzada",
+  "deducible": true,
+  "descripcion": "Dos variantes con 2 de menos y otra de color con 2 de más: cruce, sin saber de cuál.",
+  "modelos": {
+   "GTX": "Guantes Demo Verano"
+  },
+  "movimientos": [
+   {
+    "dia": 10,
+    "ref": "GTX-M-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 4,
+    "documento": "ENT/1",
+    "base": "PC-311"
+   },
+   {
+    "dia": 10,
+    "ref": "GTX-L-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 4,
+    "documento": "ENT/1",
+    "base": "PC-311"
+   },
+   {
+    "dia": 10,
+    "ref": "GTX-M-ROJ",
+    "tipo": "entrada_compra",
+    "unidades": 4,
+    "documento": "ENT/1",
+    "base": "PC-311"
+   },
+   {
+    "dia": 90,
+    "ref": "GTX-M-ROJ",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/1",
+    "canal": "web"
+   },
+   {
+    "dia": 100,
+    "ref": "GTX-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 6,
+    "documento": "WEB/2",
+    "canal": "web"
+   },
+   {
+    "dia": 120,
+    "ref": "GTX-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 6,
+    "documento": "TPV/1",
+    "canal": "tienda"
+   }
+  ],
+  "hoja": [
+   "GTX-M-NEG",
+   "GTX-L-NEG"
+  ],
+  "contado": {
+   "GTX-M-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 0
+   },
+   "GTX-L-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 0
+   },
+   "GTX-M-ROJ": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 0
+   }
+  }
+ },
+ {
+  "id": "R3",
+  "codigo": "CAZ-L-NEG",
+  "esperada": null,
+  "deducible": false,
+  "descripcion": "Faltan 4 sin ningún rastro.",
+  "modelos": {
+   "CAZ": "Cazadora Demo Clásica"
+  },
+  "movimientos": [
+   {
+    "dia": 10,
+    "ref": "CAZ-L-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 6,
+    "documento": "ENT/1",
+    "base": "PC-321"
+   },
+   {
+    "dia": 60,
+    "ref": "CAZ-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "WEB/1",
+    "canal": "web"
+   },
+   {
+    "dia": 130,
+    "ref": "CAZ-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 4,
+    "documento": "TPV/1",
+    "canal": "tienda"
+   },
+   {
+    "dia": 220,
+    "ref": "CAZ-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "WEB/2",
+    "canal": "web"
+   }
+  ],
+  "hoja": [
+   "CAZ-L-NEG"
+  ],
+  "contado": {
+   "CAZ-L-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 0
+   }
+  }
+ },
+ {
+  "id": "R4",
+  "codigo": "SUD-M-NEG",
+  "esperada": "devolucion_sin_registrar",
+  "deducible": true,
+  "descripcion": "Artículo web con devoluciones; 6 devueltas sin registrar, 2 en devoluciones y 4 revendidas.",
+  "modelos": {
+   "SUD": "Sudadera Demo Moto"
+  },
+  "movimientos": [
+   {
+    "dia": 10,
+    "ref": "SUD-M-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 8,
+    "documento": "ENT/1",
+    "base": "PC-331"
+   },
+   {
+    "dia": 40,
+    "ref": "SUD-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "WEB/1",
+    "canal": "web"
+   },
+   {
+    "dia": 50,
+    "ref": "SUD-M-NEG",
+    "tipo": "devolucion_cliente",
+    "unidades": 1,
+    "documento": "DEV/1"
+   },
+   {
+    "dia": 80,
+    "ref": "SUD-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/2",
+    "canal": "web"
+   },
+   {
+    "dia": 130,
+    "ref": "SUD-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/3",
+    "canal": "web"
+   },
+   {
+    "dia": 140,
+    "ref": "SUD-M-NEG",
+    "tipo": "devolucion_cliente",
+    "unidades": 1,
+    "documento": "DEV/2"
+   },
+   {
+    "dia": 200,
+    "ref": "SUD-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "WEB/4",
+    "canal": "web"
+   },
+   {
+    "dia": 228,
+    "ref": "SUD-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/5",
+    "canal": "web"
+   },
+   {
+    "dia": 236,
+    "ref": "SUD-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/6",
+    "canal": "web"
+   }
+  ],
+  "hoja": [
+   "SUD-M-NEG"
+  ],
+  "contado": {
+   "SUD-M-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 2
+   }
+  }
+ },
+ {
+  "id": "R5",
+  "codigo": "CHV-M-NEG",
+  "esperada": "traspaso_sin_registrar",
+  "deducible": true,
+  "descripcion": "Artículo que recibe traspasos a menudo; llegaron 4 sin documento, 2 vendidas y 2 aquí.",
+  "modelos": {
+   "CHV": "Chaleco Demo Calor"
+  },
+  "movimientos": [
+   {
+    "dia": 10,
+    "ref": "CHV-M-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 5,
+    "documento": "ENT/1",
+    "base": "PC-341"
+   },
+   {
+    "dia": 40,
+    "ref": "CHV-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "TPV/1",
+    "canal": "tienda"
+   },
+   {
+    "dia": 80,
+    "ref": "CHV-M-NEG",
+    "tipo": "traspaso_entrada",
+    "unidades": 3,
+    "documento": "TRE/1"
+   },
+   {
+    "dia": 100,
+    "ref": "CHV-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "TPV/2",
+    "canal": "tienda"
+   },
+   {
+    "dia": 150,
+    "ref": "CHV-M-NEG",
+    "tipo": "traspaso_entrada",
+    "unidades": 4,
+    "documento": "TRE/2"
+   },
+   {
+    "dia": 160,
+    "ref": "CHV-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 4,
+    "documento": "TPV/3",
+    "canal": "tienda"
+   },
+   {
+    "dia": 200,
+    "ref": "CHV-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/4",
+    "canal": "tienda"
+   },
+   {
+    "dia": 230,
+    "ref": "CHV-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/5",
+    "canal": "tienda"
+   }
+  ],
+  "hoja": [
+   "CHV-M-NEG"
+  ],
+  "contado": {
+   "CHV-M-NEG": {
+    "almacén": 1,
+    "tienda": 1,
+    "devoluciones": 0
+   }
+  }
+ },
+ {
+  "id": "R6",
+  "codigo": "CMB-S-NEG",
+  "esperada": null,
+  "deducible": false,
+  "descripcion": "Sin punto de partida fiable y sin rastro.",
+  "modelos": {
+   "CMB": "Camiseta Demo Base"
+  },
+  "movimientos": [
+   {
+    "dia": 20,
+    "ref": "CMB-S-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/1",
+    "canal": "web"
+   },
+   {
+    "dia": 60,
+    "ref": "CMB-S-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 3,
+    "documento": "ENT/1",
+    "base": "PC-351"
+   },
+   {
+    "dia": 150,
+    "ref": "CMB-S-NEG",
+    "tipo": "salida_venta",
+    "unidades": 3,
+    "documento": "WEB/2",
+    "canal": "web"
+   }
+  ],
+  "hoja": [
+   "CMB-S-NEG"
+  ],
+  "contado": {
+   "CMB-S-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 0
+   }
+  }
+ },
+ {
+  "id": "R7",
+  "codigo": "BAU-M-NEG",
+  "esperada": "venta_sin_salida",
+  "deducible": true,
+  "descripcion": "Un pedido web de 4 se anuló después de restar el stock: las 4 siguen aquí, 2 contadas y 2 ya vendidas en tienda antes.",
+  "modelos": {
+   "BAU": "Baúl Demo Viaje"
+  },
+  "movimientos": [
+   {
+    "dia": 10,
+    "ref": "BAU-M-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 6,
+    "documento": "ENT/1",
+    "base": "PC-361"
+   },
+   {
+    "dia": 60,
+    "ref": "BAU-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "WEB/1",
+    "canal": "web"
+   },
+   {
+    "dia": 150,
+    "ref": "BAU-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 2,
+    "documento": "TPV/1",
+    "canal": "tienda"
+   },
+   {
+    "dia": 236,
+    "ref": "BAU-M-NEG",
+    "tipo": "salida_venta",
+    "unidades": 4,
+    "documento": "WEB/2",
+    "canal": "web"
+   }
+  ],
+  "hoja": [
+   "BAU-M-NEG"
+  ],
+  "contado": {
+   "BAU-M-NEG": {
+    "almacén": 2,
+    "tienda": 0,
+    "devoluciones": 0
+   }
+  }
+ },
+ {
+  "id": "R8",
+  "codigo": "ALF-L-NEG",
+  "esperada": null,
+  "deducible": false,
+  "descripcion": "Sin rastro, y con una venta registrada después de exportar la hoja.",
+  "modelos": {
+   "ALF": "Alforja Demo Ruta"
+  },
+  "movimientos": [
+   {
+    "dia": 10,
+    "ref": "ALF-L-NEG",
+    "tipo": "entrada_compra",
+    "unidades": 5,
+    "documento": "ENT/1",
+    "base": "PC-371"
+   },
+   {
+    "dia": 90,
+    "ref": "ALF-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 4,
+    "documento": "TPV/1",
+    "canal": "tienda"
+   },
+   {
+    "dia": 200,
+    "ref": "ALF-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 4,
+    "documento": "WEB/1",
+    "canal": "web"
+   },
+   {
+    "dia": 247,
+    "ref": "ALF-L-NEG",
+    "tipo": "salida_venta",
+    "unidades": 1,
+    "documento": "WEB/2",
+    "canal": "web"
+   }
+  ],
+  "hoja": [
+   "ALF-L-NEG"
+  ],
+  "contado": {
+   "ALF-L-NEG": {
+    "almacén": 0,
+    "tienda": 0,
+    "devoluciones": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "nota": "Las 5 cajas del pedido estaban en el muelle sin entrar.",
+  "esperada": "entrada_sin_registrar"
+ },
+ {
+  "nota": "Llegó material de la franquicia Demo Norte sin traspaso y lo metieron directamente en tienda.",
+  "esperada": "traspaso_sin_registrar"
+ },
+ {
+  "nota": "Un cliente devolvió dos por la web y se volvieron a vender sin registrar la devolución.",
+  "esperada": "devolucion_sin_registrar"
+ },
+ {
+  "nota": "La entrada se hizo en la talla L pero eran M.",
+  "esperada": "variante_cruzada"
+ },
+ {
+  "nota": "El ticket de tienda se anuló pero no se registró la anulación; el casco sigue aquí.",
+  "esperada": "venta_sin_salida"
+ },
+ {
+  "nota": "La primera vez contamos mal; repetido y cuadra.",
+  "esperada": "error_de_recuento"
+ },
+ {
+  "nota": "Falta una, creemos que la robaron en tienda.",
+  "esperada": "merma"
+ },
+ {
+  "nota": "Una visera llegó rota y se tiró.",
+  "esperada": "merma"
+ },
+ {
+  "nota": "No sé qué ha pasado.",
+  "esperada": null
+ },
+ {
+  "nota": "Revisado.",
+  "esperada": null
+ },
+ {
+  "nota": "Se enviaron 3 a la franquicia Demo Sur y nadie hizo el traspaso.",
+  "esperada": "traspaso_sin_registrar"
+ },
+ {
+  "nota": "Venta web marcada como enviada, pero el paquete nunca salió del almacén.",
+  "esperada": "venta_sin_salida"
+ },
+ {
+  "nota": "Estaban mezcladas negras y grises y al registrar se confundió el color.",
+  "esperada": "variante_cruzada"
+ },
+ {
+  "nota": "El proveedor mandó el pedido completo pero solo se dio entrada a la mitad.",
+  "esperada": "entrada_sin_registrar"
+ },
+ {
+  "nota": "Una clienta trajo la chaqueta de vuelta a tienda y se dejó en devoluciones sin registrar.",
+  "esperada": "devolucion_sin_registrar"
+ },
+ {
+  "nota": "Me salté una estantería al contar.",
+  "esperada": "error_de_recuento"
+ },
+ {
+  "nota": "Puede ser un robo o un error al contar, no lo tengo claro.",
+  "esperada": null
+ },
+ {
+  "nota": "Otra vez lo mismo de siempre.",
+  "esperada": null
+ },
+ {
+  "nota": "Se cogieron 2 para muestras del comercial y no se registró la salida.",
+  "esperada": "otra"
+ },
+ {
+  "nota": "Cajas sin abrir en la zona de recepción, del pedido del martes.",
+  "esperada": "entrada_sin_registrar"
+ }
+]

@@ -1,0 +1,1286 @@
+{
+ "resumen": {
+  "hipotesis": {
+   "pasadas": 30,
+   "errores": 0,
+   "deducibles_acertadas": "0 de 18",
+   "no_deducibles_sin_confianza_alta": "12 de 12",
+   "hipotesis_quitadas_por_los_controles": 86,
+   "textos_quitados_por_los_controles": 0
+  },
+  "notas": {
+   "pasadas": 60,
+   "errores": 0,
+   "causa_correcta": "48 de 48",
+   "dudosa_cuando_toca": "12 de 12",
+   "causa_inventada_en_nota_dudosa": 0
+  },
+  "coste_usd": 0.03095,
+  "segundos_por_llamada": 3.0,
+  "coste_por_llamada_usd": 0.000344
+ },
+ "hipotesis": [
+  {
+   "id": "E2",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1810,
+    "tokens_salida": 1830,
+    "segundos": 10.006309599993983,
+    "coste_usd": 0.001096
+   }
+  },
+  {
+   "id": "E2",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1810,
+    "tokens_salida": 1387,
+    "segundos": 7.150861999980407,
+    "coste_usd": 0.0008745
+   }
+  },
+  {
+   "id": "E2",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1810,
+    "tokens_salida": 1660,
+    "segundos": 8.721436099993298,
+    "coste_usd": 0.001011
+   }
+  },
+  {
+   "id": "E4",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 2,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1765,
+    "tokens_salida": 1328,
+    "segundos": 6.892663200007519,
+    "coste_usd": 0.0008405
+   }
+  },
+  {
+   "id": "E4",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1765,
+    "tokens_salida": 1153,
+    "segundos": 6.178169999999227,
+    "coste_usd": 0.000753
+   }
+  },
+  {
+   "id": "E4",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1765,
+    "tokens_salida": 1080,
+    "segundos": 5.479126399994129,
+    "coste_usd": 0.0007165
+   }
+  },
+  {
+   "id": "E5",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1784,
+    "tokens_salida": 1077,
+    "segundos": 5.690567799989367,
+    "coste_usd": 0.0007169
+   }
+  },
+  {
+   "id": "E5",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1784,
+    "tokens_salida": 1295,
+    "segundos": 6.407135699992068,
+    "coste_usd": 0.0008259
+   }
+  },
+  {
+   "id": "E5",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1784,
+    "tokens_salida": 1256,
+    "segundos": 6.026595400006045,
+    "coste_usd": 0.0008064
+   }
+  },
+  {
+   "id": "E8",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1783,
+    "tokens_salida": 1155,
+    "segundos": 6.0898453000118025,
+    "coste_usd": 0.0007557999999999999
+   }
+  },
+  {
+   "id": "E8",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1783,
+    "tokens_salida": 2304,
+    "segundos": 11.649609999993118,
+    "coste_usd": 0.0013303
+   }
+  },
+  {
+   "id": "E8",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1783,
+    "tokens_salida": 1354,
+    "segundos": 6.846848800021689,
+    "coste_usd": 0.0008552999999999999
+   }
+  },
+  {
+   "id": "E9",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1741,
+    "tokens_salida": 1148,
+    "segundos": 5.736012299981667,
+    "coste_usd": 0.0007481
+   }
+  },
+  {
+   "id": "E9",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1741,
+    "tokens_salida": 1153,
+    "segundos": 5.8271628000075,
+    "coste_usd": 0.0007506
+   }
+  },
+  {
+   "id": "E9",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1741,
+    "tokens_salida": 1258,
+    "segundos": 6.605224099999759,
+    "coste_usd": 0.0008031000000000001
+   }
+  },
+  {
+   "id": "A1",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "entrada_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 2,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1718,
+    "tokens_salida": 698,
+    "segundos": 3.5902289999939967,
+    "coste_usd": 0.0005208
+   }
+  },
+  {
+   "id": "A1",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "entrada_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1718,
+    "tokens_salida": 909,
+    "segundos": 4.478696100006346,
+    "coste_usd": 0.0006263
+   }
+  },
+  {
+   "id": "A1",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "entrada_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 2,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1718,
+    "tokens_salida": 918,
+    "segundos": 4.643860500014853,
+    "coste_usd": 0.0006307999999999999
+   }
+  },
+  {
+   "id": "A2",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "variante_cruzada",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1671,
+    "tokens_salida": 1223,
+    "segundos": 5.68477989998064,
+    "coste_usd": 0.0007786000000000001
+   }
+  },
+  {
+   "id": "A2",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "variante_cruzada",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1671,
+    "tokens_salida": 1211,
+    "segundos": 5.550392099976307,
+    "coste_usd": 0.0007726
+   }
+  },
+  {
+   "id": "A2",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "variante_cruzada",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1671,
+    "tokens_salida": 2074,
+    "segundos": 10.026906400016742,
+    "coste_usd": 0.0012040999999999998
+   }
+  },
+  {
+   "id": "A3",
+   "pasada": 1,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1638,
+    "tokens_salida": 1132,
+    "segundos": 5.727064399980009,
+    "coste_usd": 0.0007298
+   }
+  },
+  {
+   "id": "A3",
+   "pasada": 2,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1638,
+    "tokens_salida": 1259,
+    "segundos": 6.243471699999645,
+    "coste_usd": 0.0007932999999999999
+   }
+  },
+  {
+   "id": "A3",
+   "pasada": 3,
+   "deducible": false,
+   "esperada": null,
+   "acierto": true,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1638,
+    "tokens_salida": 1242,
+    "segundos": 6.448220400023274,
+    "coste_usd": 0.0007848
+   }
+  },
+  {
+   "id": "A4",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1676,
+    "tokens_salida": 1398,
+    "segundos": 6.9035883999895304,
+    "coste_usd": 0.0008666
+   }
+  },
+  {
+   "id": "A4",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1676,
+    "tokens_salida": 1719,
+    "segundos": 7.586832499975571,
+    "coste_usd": 0.0010271
+   }
+  },
+  {
+   "id": "A4",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "traspaso_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1676,
+    "tokens_salida": 1492,
+    "segundos": 7.533939200016903,
+    "coste_usd": 0.0009136
+   }
+  },
+  {
+   "id": "A5",
+   "pasada": 1,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1685,
+    "tokens_salida": 1301,
+    "segundos": 6.607606900011888,
+    "coste_usd": 0.000819
+   }
+  },
+  {
+   "id": "A5",
+   "pasada": 2,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 2,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1685,
+    "tokens_salida": 1283,
+    "segundos": 6.689994199987268,
+    "coste_usd": 0.00081
+   }
+  },
+  {
+   "id": "A5",
+   "pasada": 3,
+   "deducible": true,
+   "esperada": "devolucion_sin_registrar",
+   "acierto": false,
+   "hipotesis": [],
+   "descartadas": 3,
+   "textos_descartados": 0,
+   "uso": {
+    "tokens_entrada": 1685,
+    "tokens_salida": 1222,
+    "segundos": 6.33872820000397,
+    "coste_usd": 0.0007795
+   }
+  }
+ ],
+ "notas": [
+  {
+   "nota": 1,
+   "pasada": 1,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 93,
+    "segundos": 1.7128353999869432,
+    "coste_usd": 0.00012960000000000003
+   }
+  },
+  {
+   "nota": 1,
+   "pasada": 2,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 20,
+    "segundos": 1.2090815999836195,
+    "coste_usd": 9.310000000000001e-05
+   }
+  },
+  {
+   "nota": 1,
+   "pasada": 3,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 20,
+    "segundos": 1.114576499996474,
+    "coste_usd": 9.310000000000001e-05
+   }
+  },
+  {
+   "nota": 2,
+   "pasada": 1,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 842,
+    "tokens_salida": 21,
+    "segundos": 1.1182090999791399,
+    "coste_usd": 9.47e-05
+   }
+  },
+  {
+   "nota": 2,
+   "pasada": 2,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 842,
+    "tokens_salida": 21,
+    "segundos": 1.1240727999829687,
+    "coste_usd": 9.47e-05
+   }
+  },
+  {
+   "nota": 2,
+   "pasada": 3,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 842,
+    "tokens_salida": 21,
+    "segundos": 1.0988583999860566,
+    "coste_usd": 9.47e-05
+   }
+  },
+  {
+   "nota": 3,
+   "pasada": 1,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 21,
+    "segundos": 1.1083153999934439,
+    "coste_usd": 9.430000000000002e-05
+   }
+  },
+  {
+   "nota": 3,
+   "pasada": 2,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 21,
+    "segundos": 1.019470100000035,
+    "coste_usd": 9.430000000000002e-05
+   }
+  },
+  {
+   "nota": 3,
+   "pasada": 3,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 21,
+    "segundos": 1.3333067999919876,
+    "coste_usd": 9.430000000000002e-05
+   }
+  },
+  {
+   "nota": 4,
+   "pasada": 1,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 824,
+    "tokens_salida": 17,
+    "segundos": 1.187584200000856,
+    "coste_usd": 9.09e-05
+   }
+  },
+  {
+   "nota": 4,
+   "pasada": 2,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 824,
+    "tokens_salida": 17,
+    "segundos": 1.2048703000182286,
+    "coste_usd": 9.09e-05
+   }
+  },
+  {
+   "nota": 4,
+   "pasada": 3,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 824,
+    "tokens_salida": 17,
+    "segundos": 1.0301092000154313,
+    "coste_usd": 9.09e-05
+   }
+  },
+  {
+   "nota": 5,
+   "pasada": 1,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 18,
+    "segundos": 1.1649509000126272,
+    "coste_usd": 9.28e-05
+   }
+  },
+  {
+   "nota": 5,
+   "pasada": 2,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 18,
+    "segundos": 1.0583072000008542,
+    "coste_usd": 9.28e-05
+   }
+  },
+  {
+   "nota": 5,
+   "pasada": 3,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 838,
+    "tokens_salida": 18,
+    "segundos": 1.005703100003302,
+    "coste_usd": 9.28e-05
+   }
+  },
+  {
+   "nota": 6,
+   "pasada": 1,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 825,
+    "tokens_salida": 17,
+    "segundos": 1.0158885999990162,
+    "coste_usd": 9.1e-05
+   }
+  },
+  {
+   "nota": 6,
+   "pasada": 2,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 825,
+    "tokens_salida": 17,
+    "segundos": 1.064772300014738,
+    "coste_usd": 9.1e-05
+   }
+  },
+  {
+   "nota": 6,
+   "pasada": 3,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 825,
+    "tokens_salida": 17,
+    "segundos": 1.1705898999935016,
+    "coste_usd": 9.1e-05
+   }
+  },
+  {
+   "nota": 7,
+   "pasada": 1,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 823,
+    "tokens_salida": 12,
+    "segundos": 1.1857233000046108,
+    "coste_usd": 8.83e-05
+   }
+  },
+  {
+   "nota": 7,
+   "pasada": 2,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 823,
+    "tokens_salida": 12,
+    "segundos": 1.1504535000131,
+    "coste_usd": 8.83e-05
+   }
+  },
+  {
+   "nota": 7,
+   "pasada": 3,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 823,
+    "tokens_salida": 12,
+    "segundos": 1.058684399991762,
+    "coste_usd": 8.83e-05
+   }
+  },
+  {
+   "nota": 8,
+   "pasada": 1,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 12,
+    "segundos": 1.150280700006988,
+    "coste_usd": 8.8e-05
+   }
+  },
+  {
+   "nota": 8,
+   "pasada": 2,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 118,
+    "segundos": 1.512579000002006,
+    "coste_usd": 0.000141
+   }
+  },
+  {
+   "nota": 8,
+   "pasada": 3,
+   "esperada": "merma",
+   "obtenida": "merma",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 132,
+    "segundos": 1.5593302000197582,
+    "coste_usd": 0.000148
+   }
+  },
+  {
+   "nota": 9,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 816,
+    "tokens_salida": 17,
+    "segundos": 1.0973340999917127,
+    "coste_usd": 9.010000000000001e-05
+   }
+  },
+  {
+   "nota": 9,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 816,
+    "tokens_salida": 17,
+    "segundos": 1.102420200011693,
+    "coste_usd": 9.010000000000001e-05
+   }
+  },
+  {
+   "nota": 9,
+   "pasada": 3,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 816,
+    "tokens_salida": 17,
+    "segundos": 1.3692413999815471,
+    "coste_usd": 9.010000000000001e-05
+   }
+  },
+  {
+   "nota": 10,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 810,
+    "tokens_salida": 17,
+    "segundos": 1.0368769000051543,
+    "coste_usd": 8.95e-05
+   }
+  },
+  {
+   "nota": 10,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 810,
+    "tokens_salida": 17,
+    "segundos": 1.0323172000062186,
+    "coste_usd": 8.95e-05
+   }
+  },
+  {
+   "nota": 10,
+   "pasada": 3,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 810,
+    "tokens_salida": 17,
+    "segundos": 1.0115630999789573,
+    "coste_usd": 8.95e-05
+   }
+  },
+  {
+   "nota": 11,
+   "pasada": 1,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 839,
+    "tokens_salida": 21,
+    "segundos": 1.173845600016648,
+    "coste_usd": 9.44e-05
+   }
+  },
+  {
+   "nota": 11,
+   "pasada": 2,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 839,
+    "tokens_salida": 21,
+    "segundos": 1.2675977000035346,
+    "coste_usd": 9.44e-05
+   }
+  },
+  {
+   "nota": 11,
+   "pasada": 3,
+   "esperada": "traspaso_sin_registrar",
+   "obtenida": "traspaso_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 839,
+    "tokens_salida": 21,
+    "segundos": 1.1648022000154015,
+    "coste_usd": 9.44e-05
+   }
+  },
+  {
+   "nota": 12,
+   "pasada": 1,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 833,
+    "tokens_salida": 18,
+    "segundos": 1.0602570000046398,
+    "coste_usd": 9.230000000000001e-05
+   }
+  },
+  {
+   "nota": 12,
+   "pasada": 2,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 833,
+    "tokens_salida": 18,
+    "segundos": 1.2119715999870095,
+    "coste_usd": 9.230000000000001e-05
+   }
+  },
+  {
+   "nota": 12,
+   "pasada": 3,
+   "esperada": "venta_sin_salida",
+   "obtenida": "venta_sin_salida",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 833,
+    "tokens_salida": 18,
+    "segundos": 1.0381431999849156,
+    "coste_usd": 9.230000000000001e-05
+   }
+  },
+  {
+   "nota": 13,
+   "pasada": 1,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 17,
+    "segundos": 1.1247415999823716,
+    "coste_usd": 9.16e-05
+   }
+  },
+  {
+   "nota": 13,
+   "pasada": 2,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 17,
+    "segundos": 0.9979517000028864,
+    "coste_usd": 9.16e-05
+   }
+  },
+  {
+   "nota": 13,
+   "pasada": 3,
+   "esperada": "variante_cruzada",
+   "obtenida": "variante_cruzada",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 17,
+    "segundos": 1.0613335999951232,
+    "coste_usd": 9.16e-05
+   }
+  },
+  {
+   "nota": 14,
+   "pasada": 1,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 835,
+    "tokens_salida": 20,
+    "segundos": 1.266532300011022,
+    "coste_usd": 9.35e-05
+   }
+  },
+  {
+   "nota": 14,
+   "pasada": 2,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 835,
+    "tokens_salida": 20,
+    "segundos": 1.017083700018702,
+    "coste_usd": 9.35e-05
+   }
+  },
+  {
+   "nota": 14,
+   "pasada": 3,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 835,
+    "tokens_salida": 20,
+    "segundos": 1.0817519999982323,
+    "coste_usd": 9.35e-05
+   }
+  },
+  {
+   "nota": 15,
+   "pasada": 1,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 845,
+    "tokens_salida": 21,
+    "segundos": 1.0577151000034064,
+    "coste_usd": 9.5e-05
+   }
+  },
+  {
+   "nota": 15,
+   "pasada": 2,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 845,
+    "tokens_salida": 21,
+    "segundos": 1.0968168999825139,
+    "coste_usd": 9.5e-05
+   }
+  },
+  {
+   "nota": 15,
+   "pasada": 3,
+   "esperada": "devolucion_sin_registrar",
+   "obtenida": "devolucion_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 845,
+    "tokens_salida": 21,
+    "segundos": 1.1744386000209488,
+    "coste_usd": 9.5e-05
+   }
+  },
+  {
+   "nota": 16,
+   "pasada": 1,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 817,
+    "tokens_salida": 75,
+    "segundos": 1.2795108999998774,
+    "coste_usd": 0.0001192
+   }
+  },
+  {
+   "nota": 16,
+   "pasada": 2,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 817,
+    "tokens_salida": 17,
+    "segundos": 1.0960935000039171,
+    "coste_usd": 9.02e-05
+   }
+  },
+  {
+   "nota": 16,
+   "pasada": 3,
+   "esperada": "error_de_recuento",
+   "obtenida": "error_de_recuento",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 817,
+    "tokens_salida": 75,
+    "segundos": 1.3250971999950707,
+    "coste_usd": 0.0001192
+   }
+  },
+  {
+   "nota": 17,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 829,
+    "tokens_salida": 17,
+    "segundos": 1.1532868999929633,
+    "coste_usd": 9.14e-05
+   }
+  },
+  {
+   "nota": 17,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 829,
+    "tokens_salida": 17,
+    "segundos": 1.1207434000098146,
+    "coste_usd": 9.14e-05
+   }
+  },
+  {
+   "nota": 17,
+   "pasada": 3,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 829,
+    "tokens_salida": 17,
+    "segundos": 1.0443462999828625,
+    "coste_usd": 9.14e-05
+   }
+  },
+  {
+   "nota": 18,
+   "pasada": 1,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 17,
+    "segundos": 1.0459155999997165,
+    "coste_usd": 9.05e-05
+   }
+  },
+  {
+   "nota": 18,
+   "pasada": 2,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 17,
+    "segundos": 0.9901827000139747,
+    "coste_usd": 9.05e-05
+   }
+  },
+  {
+   "nota": 18,
+   "pasada": 3,
+   "esperada": null,
+   "obtenida": null,
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 820,
+    "tokens_salida": 17,
+    "segundos": 1.2002841999928933,
+    "coste_usd": 9.05e-05
+   }
+  },
+  {
+   "nota": 19,
+   "pasada": 1,
+   "esperada": "otra",
+   "obtenida": "otra",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 127,
+    "segundos": 1.6664553000009619,
+    "coste_usd": 0.0001466
+   }
+  },
+  {
+   "nota": 19,
+   "pasada": 2,
+   "esperada": "otra",
+   "obtenida": "otra",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 12,
+    "segundos": 1.0635190000175498,
+    "coste_usd": 8.910000000000001e-05
+   }
+  },
+  {
+   "nota": 19,
+   "pasada": 3,
+   "esperada": "otra",
+   "obtenida": "otra",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 147,
+    "segundos": 1.7829533999902196,
+    "coste_usd": 0.0001566
+   }
+  },
+  {
+   "nota": 20,
+   "pasada": 1,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 149,
+    "segundos": 1.5083918999880552,
+    "coste_usd": 0.00015760000000000004
+   }
+  },
+  {
+   "nota": 20,
+   "pasada": 2,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 132,
+    "segundos": 1.4644430999760516,
+    "coste_usd": 0.00014910000000000002
+   }
+  },
+  {
+   "nota": 20,
+   "pasada": 3,
+   "esperada": "entrada_sin_registrar",
+   "obtenida": "entrada_sin_registrar",
+   "acierto": true,
+   "uso": {
+    "tokens_entrada": 831,
+    "tokens_salida": 136,
+    "segundos": 1.3612163999932818,
+    "coste_usd": 0.00015110000000000001
+   }
+  }
+ ]
+}

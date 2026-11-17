@@ -8,13 +8,13 @@ Lo que no supera una regla se anula y se marca como dudoso: nunca se rellena.
 """
 
 import io
-import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import BinaryIO
 
 import pdfplumber
 
+from comun.controles_ia import aparece, cantidad_aparece, cifras_permitidas  # noqa: F401 (se usan aquí y en los tests)
 from comun.llm import ProveedorLLM, Uso
 from comun.modelo import Albaran, Articulo, Comparacion, Discrepancia, Gravedad, LineaAlbaran, OrigenPosible
 
@@ -190,16 +190,6 @@ def texto_de_pdf(origen: Path | BinaryIO) -> str:
 # --- Reglas sobre lo que devuelve la IA (capa lógica) ---
 
 
-def aparece(valor: str, texto: str) -> bool:
-    """El valor está en el texto como palabra completa, no dentro de otro código."""
-    return re.search(rf"(?<![\w-]){re.escape(valor)}(?![\w-])", texto) is not None
-
-
-def cantidad_aparece(cantidad: float, texto: str) -> bool:
-    """La cifra está suelta en el texto: «1» no vale si lo que pone es «1?» o «0001»."""
-    return re.search(rf"(?<![\w.,-]){re.escape(f'{cantidad:g}')}(?![\w.,?-])", texto) is not None
-
-
 def ean_valido(ean: str) -> bool:
     if len(ean) != LONGITUD_EAN or not ean.isdigit():
         return False
@@ -311,11 +301,6 @@ def frase_de_origenes(d: Discrepancia) -> str:
     paso = PRIMER_PASO.get(str(d.tipo)) or PRIMER_PASO.get(d.comparacion)
     origenes = f" Posibles orígenes: {'; '.join(ORIGENES[o] for o in d.origen_posible)}. Lo decide quien revise."
     return f"{origenes} {paso}" if paso else origenes
-
-
-def cifras_permitidas(texto: str, datos: str) -> bool:
-    """Regla: el texto redactado no puede traer cifras que no estén en los datos de la discrepancia."""
-    return set(re.findall(r"\d+", texto)) <= set(re.findall(r"\d+", datos))
 
 
 def redactar(
