@@ -364,7 +364,7 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - **Recuento dudoso:** se ha contado más que el punto de partida más todo lo que ha entrado o está por entrar. No se concilia y se pide repetir. Sin punto de partida fiable no hay cota, así que no se marca.
   - **Documento frente a patrón:** «explicado» y «parcial» se apoyan en documentos del ERP. «Patrón conocido» es una hipótesis que sale de los números (la variante cruzada) o de dónde está el material (la zona de devoluciones), y la confirma la persona.
 - **Acciones propuestas:** dar entrada, recibir el traspaso, registrar la devolución, revisar la variante, investigar, repetir el recuento, revisar el código o ninguna. Siempre las hace la persona en el ERP: la regla 3 no cambia.
-- **Gravedad y orden — propuesta de Claude, pendiente de que Pau la valide (como D-010):**
+- **Gravedad y orden — propuesta de Claude, validada por Pau el 17 de noviembre (como D-010):**
   - **Grave:** quedan unidades sin explicar, o el recuento es dudoso.
   - **Aviso:** está explicado pero hay algo que hacer en el ERP; o el código no existe; o falta contarlo.
   - **Informativa:** ya está resuelto.
