@@ -433,3 +433,26 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - **Unidades:** solo artículos que se mueven en su propia unidad; con otra, la lectura se detiene en vez de convertir.
   - **Canal:** una venta con un tipo de operación sin canal configurado sale «sin canal».
   - **Consultas sin paginar:** con cientos de miles de movimientos habría que leer por tramos.
+
+## D-032 · Demo 02: pantalla de oficina, recuento y resultado (Fase 5) · 2026-11-18
+- **Contexto:** la Fase 5 pedía una vista de oficina (momento 1), un recuento cómodo desde el móvil (momento 2) y el resultado con la validación de la persona, más la ficha, el guion del vídeo, la propuesta y los logros. Plan aprobado por Pau el 18 de noviembre, con capturas de móvil emuladas en el navegador.
+- **Elección:**
+  - **Una sola pantalla Streamlit con tres vistas** (`app.py`): 1 · Oficina, 2 · Recuento y 3 · Resultado. La hoja, la vista y el recuento de ejemplo se pueden abrir desde la dirección (`?hoja=Chaquetas&vista=resultado&recuento=ejemplo`), lo que sirve para el vídeo, las capturas y los tests.
+  - **Recuento ciego también en pantalla:** la vista 2 no enseña la cifra del ERP, igual que la hoja descargable. Una casilla por zona, vacía hasta que se teclea; un artículo cuenta como contado si tiene algo escrito, y sus zonas vacías valen 0 con un aviso en el resultado.
+  - **Hora del recuento:** la del último número tecleado, no la de abrir el resultado. Los movimientos de después no los ha visto quien cuenta.
+  - **IA solo bajo demanda:** dos botones con su coste aproximado (hipótesis para lo «sin explicar» y causa del catálogo a partir de la nota). Sin pulsarlos, la pantalla no llama a la IA ni cuesta nada. La causa propuesta aparece elegida en el desplegable y la persona la puede cambiar.
+  - **Validación:** la persona elige la acción (propuesta: la primera que se puede decidir), dice cuál de las explicaciones se confirmó si hay varias (la pantalla no preselecciona ninguna), anota la causa y valida. Queda en el registro local de D-029. No se valida un recuento dudoso, lo no contado ni un código desconocido.
+  - **«Ya validado»** quiere decir validado en esta revisión (después de exportar la hoja) y con las mismas cifras por zona: si la persona corrige el recuento, lo puede validar de nuevo, y el último es el que cuenta.
+  - **Lo validado no cambia la revisión en curso:** `registro.referencias` solo usa los recuentos anteriores a la exportación de la hoja. Lo de hoy es el punto de partida de la próxima.
+- **Tras la revisión de código** (ningún fallo crítico; cuatro importantes y cinco medios, corregidos con sus tests):
+  - La hora del recuento era la de abrir el resultado.
+  - Un recuento corregido seguía como «validado» y no se podía volver a validar.
+  - Con varias explicaciones, la pantalla dejaba marcada la primera: un clic en «Validar» la confirmaba sin que la persona eligiera.
+  - La causa propuesta por la IA podía no aparecer en el desplegable.
+  - Además: la acción propuesta caía en «Investigar» si la primera no se podía decidir; el botón de la causa quedaba desactivado hasta salir del campo de texto; un error al guardar el registro no se avisaba; el registro se leía una vez por artículo; y faltaba el aviso de zonas sin rellenar.
+  - Un fallo propio, encontrado al escribir los tests: Streamlit borra el valor de una casilla que no se dibuja, así que al cambiar de vista se perdía lo contado. Se conserva reescribiendo esas claves al principio de cada ejecución.
+- **Resultado:** 27 tests de la pantalla sin navegador (AppTest), con los veredictos de las tres hojas iguales a los de la evaluación. 558 tests en total con Odoo en marcha. Probada en el navegador en escritorio y en móvil emulado; capturas en `docs/capturas/demo02_*.png`.
+- **Límites:**
+  - Sin usuarios ni permisos: quien cuenta podría abrir la vista de oficina y ver la cifra del ERP.
+  - El registro es un archivo local; en un uso real iría a una base de datos compartida.
+  - Las capturas de móvil se hicieron con Edge sin ventana a 500 px de ancho, el mínimo que admite; no en un móvil real.

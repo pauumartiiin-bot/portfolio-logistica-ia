@@ -140,11 +140,17 @@ def leer(ruta: Path | None = None) -> tuple[RecuentoValidado, ...]:
     return leer_con_avisos(ruta)[0]
 
 
-def referencias(registros: Iterable[RecuentoValidado], almacen: str) -> dict[str, RecuentoDeReferencia]:
-    """El último recuento validado de cada artículo en ese almacén: su punto de partida para la próxima vez."""
+def referencias(
+    registros: Iterable[RecuentoValidado], almacen: str, antes_de: datetime | None = None
+) -> dict[str, RecuentoDeReferencia]:
+    """El último recuento validado de cada artículo en ese almacén: su punto de partida para la próxima vez.
+
+    Con `antes_de` (la exportación de la hoja que se revisa), solo cuentan los recuentos anteriores: los de la
+    propia revisión no pueden cambiar su resultado mientras se valida.
+    """
     ultimos: dict[str, RecuentoValidado] = {}
     for registro in registros:
-        if registro.almacen != almacen:
+        if registro.almacen != almacen or (antes_de is not None and registro.fecha_recuento >= antes_de):
             continue
         anterior = ultimos.get(registro.codigo)
         if anterior is None or (registro.fecha_recuento, registro.momento) > (anterior.fecha_recuento, anterior.momento):

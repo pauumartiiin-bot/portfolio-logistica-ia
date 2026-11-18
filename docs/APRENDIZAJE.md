@@ -212,3 +212,12 @@ En Odoo una compra puede ir en cajas mientras el stock va en unidades. Si se sum
 ### Fechas en UTC
 Odoo guarda las fechas en hora universal y las enseña en la hora de cada usuario. Leyendo por la API llegan en UTC: una venta a las 00:30 en Madrid figura del día anterior.
 
+
+### Estado de las casillas en Streamlit
+Cada casilla guarda su valor en la sesión con su clave, pero si en una ejecución no se dibuja (por ejemplo, al pasar a otra vista), Streamlit la borra. Para conservar lo contado al cambiar de vista, se reescriben esas claves al principio de cada ejecución.
+
+### Recuento ciego
+Quien cuenta no ve la cifra del sistema, para que no influya en lo que cuenta («si el sistema dice 3, busco hasta encontrar 3»). Es una práctica habitual en los inventarios. En SAP Business One, el recuento de inventario puede ocultar la cantidad en stock a quien cuenta; por verificar.
+
+### La herramienta no elige
+Cuando dos explicaciones son igual de buenas, se enseñan las dos y decide la persona. En la pantalla eso incluye no dejar ninguna opción marcada por defecto: si no, un clic distraído elige por ella.

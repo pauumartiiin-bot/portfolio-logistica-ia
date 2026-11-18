@@ -286,3 +286,18 @@ def test_la_causa_raiz_confirmada_se_guarda_con_el_recuento(tmp_path):
 
     (leido,) = registro.leer(ruta)
     assert (leido.causa, leido.causa_raiz) == ("Robo en tienda", CausaRaiz.MERMA)
+
+
+def test_un_recuento_de_la_misma_revision_no_es_punto_de_partida_de_esa_revision():
+    """Solo cuenta lo validado antes de exportar la hoja: lo de esta revisión vale para la siguiente."""
+    def validado(dia):
+        return registro.RecuentoValidado(
+            momento=MOMENTO, hoja="Cascos", almacen=ALMACEN, codigo="CAS-M-NEG",
+            fecha_recuento=datetime(2026, 11, dia, 10), cantidad=dia, veredicto=Veredicto.SIN_EXPLICAR, accion=Accion.INVESTIGAR,
+        )
+
+    referencias = registro.referencias((validado(1), validado(4)), ALMACEN, antes_de=datetime(2026, 11, 2, 9))
+
+    assert referencias["CAS-M-NEG"].cantidad == 1
+    # Un recuento a la misma hora que la exportación no es anterior: tampoco cuenta
+    assert registro.referencias((validado(1),), ALMACEN, antes_de=datetime(2026, 11, 1, 10)) == {}

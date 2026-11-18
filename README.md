@@ -1,6 +1,6 @@
 # Portfolio de logística con IA sobre Odoo
 
-> **Estado:** demo 01 terminada como prototipo: entorno, datos ficticios, reglas, IA, lectura desde Odoo y pantalla.
+> **Estado:** demos 01 y 02 terminadas como prototipo: entorno, datos ficticios, reglas, IA, lectura desde Odoo y pantalla.
 
 Serie de demos de logística con IA sobre un modelo de datos común, con Odoo Community como ERP de prácticas. Cada demo sigue el mismo esquema: caso real anonimizado → problema → herramienta que avisa o propone → persona que decide.
 
@@ -18,20 +18,24 @@ Todos los datos son ficticios.
 | Demo | Qué hace | Estado |
 |---|---|---|
 | [01 · Verificación de entradas](demos/demo_01_verificacion_entradas/README.md) | Cruza por artículo, talla y color el pedido de compra, el albarán, la entrada y el stock, antes y después de contabilizar | Prototipo terminado: pantalla, reglas, IA y lectura desde Odoo, evaluados con datos ficticios |
+| [02 · Conciliación de stock negativo](demos/demo_02_conciliacion_negativos/README.md) | Prepara el historial y una conciliación previa de cada artículo en negativo, recoge el recuento por zona desde el móvil y da un veredicto con una acción propuesta | Prototipo terminado: pantalla, reglas, IA bajo demanda y lectura desde Odoo, evaluados con datos ficticios |
+
+Propuestas de una página: [demo 01](docs/propuesta_mejora.md) y [demo 02](docs/propuesta_mejora_demo02.md). Guiones de vídeo: [demo 01](docs/guion_video.md) y [demo 02](docs/guion_video_demo02.md).
 
 ## Compatibilidad
 
 <!-- Escribir «probado con Odoo X» solo cuando sea verdad. -->
-Entorno y generador de datos probados con **Odoo 20 Community** y PostgreSQL 16 en Docker: carga por API JSON-2, lectura y permisos de un usuario de lectura. Las reglas de la demo están **probadas con Odoo 20 Community** en solo lectura: dan el mismo resultado leyendo de Odoo que de las exportaciones CSV, que sirven para cualquier ERP. La IA usa Claude Haiku 5.5 por defecto, con Groq `gpt-oss-120b` como alternativa intercambiable.
+Entorno y generador de datos probados con **Odoo 20 Community** y PostgreSQL 16 en Docker: carga por API JSON-2, lectura y permisos de un usuario de lectura. Las reglas de las dos demos están **probadas con Odoo 20 Community** en solo lectura: dan el mismo resultado leyendo de Odoo que de las exportaciones CSV, que sirven para cualquier ERP. La IA usa Claude Haiku 5.5 por defecto, con Groq `gpt-oss-120b` como alternativa intercambiable.
 
 ## Cómo ejecutarlo
 
-La pantalla de la demo solo necesita Python 3.12 o superior y los CSV del repositorio; sin claves ni coste usa los albaranes de ejemplo:
+Las pantallas de las demos solo necesitan Python 3.12 o superior y los CSV del repositorio; sin claves ni coste usan los datos de ejemplo:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\streamlit run demos\demo_01_verificacion_entradas\app.py
+.venv\Scripts\streamlit run demos\demo_02_conciliacion_negativos\app.py
 ```
 
 Para el entorno de Odoo hace falta además Docker Desktop:
@@ -53,6 +57,13 @@ Para el entorno de Odoo hace falta además Docker Desktop:
 ```
 
 Los CSV ya están en [datos_ficticios/csv](datos_ficticios/csv), y se regeneran con `.venv\Scripts\python -m datos_ficticios.exportar_csv`.
+
+La demo 02 usa su propia base de datos (`motodemo02`) y su escenario, en [datos_ficticios/negativos](datos_ficticios/negativos):
+
+```powershell
+.venv\Scripts\python -m datos_ficticios.negativos.cargar_odoo
+.venv\Scripts\python -m datos_ficticios.negativos.verificar_carga
+```
 
 ## Estructura
 

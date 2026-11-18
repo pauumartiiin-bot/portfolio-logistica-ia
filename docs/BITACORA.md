@@ -12,6 +12,33 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-18 · Demo 02 · Fase 5 (terminada)
+- **Qué hicimos:**
+  - Construir la pantalla de la demo 02 (`app.py`) con tres vistas: oficina (previsión, resumen, historial y hoja de recuento ciega para descargar), recuento desde el móvil y resultado con validación.
+  - Escribir 27 tests de la pantalla sin navegador, con AppTest de Streamlit.
+  - Probarla en el navegador, en escritorio y en móvil emulado, y sacar las capturas.
+  - Pasar una revisión de código y corregir lo que encontró.
+  - Escribir la ficha de la demo, el guion del vídeo y la propuesta de una página, y actualizar el README.
+- **Resultado:**
+  - Con el recuento de ejemplo, las tres hojas dan en pantalla los mismos veredictos que la evaluación.
+  - Validar un recuento lo guarda en el registro y pasa a «Validado»; un recuento dudoso no se puede validar.
+  - Sin pulsar los botones de IA no hay ninguna llamada ni coste.
+  - Pasan 558 tests con Odoo en marcha.
+- **Decisiones:** D-032 (pantalla de la demo 02).
+- **Errores y cómo se resolvieron:**
+  - Al cambiar de vista se perdía lo contado, porque Streamlit borra las casillas que no se dibujan. Lo destapó un test; se conservan reescribiendo esas claves en cada ejecución.
+  - La revisión de código encontró cuatro fallos importantes, todos corregidos con su test: la hora del recuento era la de abrir el resultado; un recuento corregido no se podía volver a validar; con varias explicaciones quedaba marcada la primera; y la causa propuesta por la IA podía no aparecer en el desplegable.
+  - Edge sin ventana no baja de 500 px de ancho y cortaba la captura de móvil: se sacó a 500 px. Las capturas simultáneas salían en blanco: se sacaron de una en una.
+  - Docker Desktop estaba cerrado y los tests de Odoo se saltaban: se arrancó y se levantó Odoo con `--env-file .env`.
+- **Qué he aprendido:** el estado de las casillas en Streamlit, el recuento ciego y que «la herramienta no elige» incluye no dejar nada marcado por defecto. Detalle en `APRENDIZAJE.md`.
+- **Pendiente:**
+  - Grabar los vídeos de las dos demos.
+  - Medir el tiempo por hoja con hojas reales.
+  - Confirmar el caso 4 con la oficina.
+  - Crear las cuatro API keys nuevas antes del 3 de diciembre.
+  - Decidir qué se publica en GitHub.
+- **Tiempo invertido:** 20 min, de 22:50 a 23:10. Criterio de Pau: horas tomadas de la conversación.
+
 ## 2026-11-17 · Demo 02 · Fase 4 (terminada)
 - **Qué hicimos:**
   - Añadir al adaptador común de Odoo la lectura del historial de movimientos de un almacén (`leer_negativos`), en solo lectura.
