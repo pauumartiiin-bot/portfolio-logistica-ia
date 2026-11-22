@@ -12,6 +12,24 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-22 · Demo 03 · Fases 1, 2 y 3 (terminadas)
+- **Qué hicimos:**
+  - **Fase 1 · Datos ficticios:** escenario escrito a mano con 43 variantes en 4 familias, historia desde septiembre y una semana de llegadas (16–20 nov) con los 12 casos y dos más; lo esperado (avisos, listas y contador) como examen de la Fase 2. CSV y carga real en `motodemo03`, con verificación «todo correcto».
+  - **Cómo se hacen hoy las listas de bajada (Pau):** una lista al día por familia, cerrada a las 20:00 y bajada a la mañana siguiente de apertura; sábados abiertos y festivos. Pau confirmó por experiencia la hipótesis de Claude: un artículo nuevo nunca aparece en la lista, porque el algoritmo repone lo vendido (D-038).
+  - **Fase 2 · Reglas sin IA:** disparador, avisos por modelo con contador y listas por día y familia con ese calendario. Evaluación desde CSV: 30 de 30 variantes, contador 6 de 6, 15 de 15 líneas y los 14 casos bien.
+  - **Fase 3 · Web app de la PDA:** «Andén», con FastAPI, Jinja2, HTMX y SQLite, probada en el navegador con tamaño de móvil y en el móvil de Pau en la Wi-Fi de casa («va bien»).
+- **Resultado:** 809 tests con Odoo en marcha (144 más que al empezar la tarde).
+- **Decisiones:** D-037 a D-040 en `DECISIONES.md`. Pau decidió que una variante ya respondida que vuelve a avisar abre un aviso nuevo, y que una entrada de una variante pendiente suma sus unidades.
+- **Errores y cómo se resolvieron:**
+  - **Escenario:** la compra inicial dejaba a 0 la variante que tenía que quedar en −2 (los tests lo detectaron).
+  - **Fecha de puesta en marcha:** la evaluación de la Fase 2 destapó que las compras de septiembre salían como avisos «nuevos». La herramienta solo avisa desde que se pone en marcha.
+  - **Revisiones de código** (ninguna con fallos críticos): el disparador era cuadrático (más de un minuto y medio con 20.000 movimientos; ahora una sola pasada); dos entradas en el mismo segundo; dos móviles respondiendo a la vez; una hora con zona horaria y una cantidad gigantesca que daban error 500. Todo corregido con sus tests, más seguridad mínima en la app (CSRF, CSP y sin `/docs`).
+  - **En el navegador** salieron tres fallos que los tests no veían: un choque de nombres en la plantilla de llegadas, la cabecera que no cabía y recargar tras un error.
+  - **Prueba en el móvil:** no cargaba. La IP que Pau probaba (la 96) era la del móvil; la del ordenador es la 89. Y el firewall de Windows solo permitía Python en redes públicas: Pau puso la red como privada, permitió Python en privadas y desactivó las públicas.
+- **Qué he aprendido:** cómo funciona una web app por dentro (petición, ruta, plantilla y respuesta), POST-redirect-GET, HTMX, SQLite con cabecera y líneas, CSRF, CSP, la IP de cada aparato y los perfiles de red de Windows. En `APRENDIZAJE.md`.
+- **Tiempo invertido:** de 17:36 a 22:08, 4 h 32 min según las horas de la conversación (criterio del 14 nov). Dentro hay dos huecos sin ninguna actividad: de 17:49 a 19:51 (coincide con el límite de uso que mencionó Pau) y de 20:48 a 22:02. Sin ellos, unas 1 h 15 min de trabajo en la conversación. Pau decide cuál vale; por defecto, el total.
+- **Siguiente paso:** plan de la Fase 4 de la demo 03 (adaptador de Odoo: entradas validadas, stock previo por variante y el tema de las fechas en UTC frente a la hora de la tienda). Las API keys de Odoo caducan el 22 de diciembre.
+
 ## 2026-11-22 · Demo 03 · Fase 0 (terminada)
 - **Qué hicimos:**
   - Añadir a `CLAUDE.md` la demo 03 (aviso de llegadas para tienda) y la web app que simula una PDA, de la que la demo 03 es el primer módulo.

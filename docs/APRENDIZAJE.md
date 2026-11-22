@@ -246,3 +246,27 @@ Respuesta de un servidor que dice «no sé quién eres»: la clave falta, está 
 ### `model_copy` en pydantic
 Copia un modelo cambiando campos, pero **sin volver a validarlo**. Para crear una versión nueva de un objeto inmutable y que se compruebe, hay que construirlo otra vez (`model_validate`); en la demo 03 lo hace `Aviso.con_respuesta`.
 
+### Web app: petición, ruta, plantilla y respuesta
+El móvil pide una dirección (`GET /llegadas`). El servidor (FastAPI) busca la función de esa ruta, que pregunta a las reglas, rellena una plantilla HTML (Jinja2) y devuelve la página. Para guardar algo, un formulario envía un `POST`. Equivalencia en SAP Business One: es lo que hace por dentro el cliente web o la Service Layer.
+
+### POST-redirect-GET
+Después de guardar, el servidor no devuelve una página sino una redirección (303) a otra dirección, que el navegador pide con `GET`. Así, recargar la página no vuelve a enviar el formulario ni duplica la respuesta.
+
+### HTMX
+Una librería de un solo archivo que deja que el HTML pida trozos de página al servidor sin recargarla: el número en rojo se actualiza solo cada minuto. Ahorra casi todo el JavaScript, y si no carga la app sigue funcionando con formularios normales.
+
+### SQLite: cabecera y líneas
+Una base de datos en un solo archivo, sin servidor. Las respuestas de la tienda se guardan como un pedido del ERP: una tabla de cabeceras y otra de líneas, unidas por el número de la cabecera. Las consultas van con parámetros (`?`), para que un dato nunca se ejecute como SQL. Equivalencia en SAP Business One: OPOR (cabecera) y POR1 (líneas).
+
+### CSRF
+Que una página web ajena haga que tu navegador envíe un formulario a otra app sin que lo sepas. Se evita comprobando que el envío viene de la propia app (cabecera `Origin`).
+
+### CSP (política de seguridad del contenido)
+Una cabecera que le dice al navegador de dónde puede cargar código y estilos. Con «solo de aquí», un texto malicioso metido en la página no podría ejecutarse.
+
+### IP de cada aparato y perfiles de red de Windows
+Cada aparato de la Wi-Fi tiene su número (el ordenador, la 89; el móvil, la 96): en el móvil se pone el del ordenador. Windows trata cada red como pública (no se fía) o privada (casa o trabajo), y el firewall da permisos por programa y por tipo de red.
+
+### Fecha de puesta en marcha
+Una herramienta que avisa de novedades tiene que saber desde cuándo avisa: lo anterior sirve de historia (para saber si algo es nuevo), pero no genera avisos que nadie va a revisar.
+
