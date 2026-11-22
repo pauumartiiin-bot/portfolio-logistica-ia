@@ -27,7 +27,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
   - **En el navegador** salieron tres fallos que los tests no veían: un choque de nombres en la plantilla de llegadas, la cabecera que no cabía y recargar tras un error.
   - **Prueba en el móvil:** no cargaba. La IP que Pau probaba (la 96) era la del móvil; la del ordenador es la 89. Y el firewall de Windows solo permitía Python en redes públicas: Pau puso la red como privada, permitió Python en privadas y desactivó las públicas.
 - **Qué he aprendido:** cómo funciona una web app por dentro (petición, ruta, plantilla y respuesta), POST-redirect-GET, HTMX, SQLite con cabecera y líneas, CSRF, CSP, la IP de cada aparato y los perfiles de red de Windows. En `APRENDIZAJE.md`.
-- **Tiempo invertido:** de 17:36 a 22:08, 4 h 32 min según las horas de la conversación (criterio del 14 nov). Dentro hay dos huecos sin ninguna actividad: de 17:49 a 19:51 (coincide con el límite de uso que mencionó Pau) y de 20:48 a 22:02. Sin ellos, unas 1 h 15 min de trabajo en la conversación. Pau decide cuál vale; por defecto, el total.
+- **Tiempo invertido:** 1 h 15 min de uso real, confirmado por Pau. Sale de las horas de la conversación (de 17:36 a 22:08) quitando los dos huecos sin ninguna actividad: de 17:49 a 19:51 (el límite de uso) y de 20:48 a 22:02.
 - **Siguiente paso:** plan de la Fase 4 de la demo 03 (adaptador de Odoo: entradas validadas, stock previo por variante y el tema de las fechas en UTC frente a la hora de la tienda). Las API keys de Odoo caducan el 22 de diciembre.
 
 ## 2026-11-22 · Demo 03 · Fase 0 (terminada)
