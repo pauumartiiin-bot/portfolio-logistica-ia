@@ -1,16 +1,42 @@
-# Web app de la PDA (prototipo)
+# Andén · prototipo de PDA
 
-Prototipo de PDA con nombre y aspecto ficticios, pensado para una pantalla de móvil (360–480 px) y botones grandes. Reúne los módulos de las demos: **Llegadas** (demo 03) y, en enero, **Recuento** (demo 02). Nunca escribe en el ERP.
+Web app que simula una PDA, con nombre y aspecto ficticios, pensada para una pantalla de móvil (360–480 px) y botones grandes. Reúne los módulos de las demos: **Llegadas** y **Bajadas** (demo 03) y, en enero, **Recuento** (demo 02). Nunca escribe en el ERP. Decisiones: D-034 y D-040 en `docs/DECISIONES.md`.
 
-Tecnología elegida (D-034): FastAPI, plantillas HTML con Jinja2 y HTMX, y SQLite para el estado propio. Se construye en la Fase 3 de la demo 03.
+Tecnología: FastAPI, plantillas HTML con Jinja2, HTMX (en `estaticos/`, sin CDN) y SQLite para lo único que guarda: las respuestas de la tienda, las bajadas marcadas y la hora de la demo. Los avisos se recalculan con las reglas de `demos/demo_03_aviso_llegadas/`.
 
-Estructura prevista:
+## Arrancarla
+
+Desde la raíz del repositorio, en PowerShell.
+
+Solo en este equipo (`http://localhost:8000`):
+
+```powershell
+.venv\Scripts\python -m uvicorn app_pda.main:crear_app_desde_entorno --factory --port 8000
+```
+
+Para abrirla desde el móvil en la misma Wi-Fi (la red de Windows tiene que estar como **privada**; la primera vez Windows pregunta si deja pasar a Python):
+
+```powershell
+.venv\Scripts\python -m uvicorn app_pda.main:crear_app_desde_entorno --factory --host 0.0.0.0 --port 8000
+```
+
+Y en el móvil, `http://<IP del ordenador>:8000` (la IP sale con `ipconfig`, «Dirección IPv4» de la Wi-Fi). Se para con Ctrl+C.
+
+Variables opcionales: `PDA_MODO_DEMO=0` quita el panel de demo y usa la hora real; `PDA_CARPETA_CSV` y `PDA_BASE_DATOS` cambian de dónde lee y dónde guarda.
+
+## Estructura
 
 ```
 app_pda/
-  main.py          # crea la app y monta un módulo por sección
-  modulos/         # llegadas.py (demo 03); recuento.py (demo 02, enero)
-  plantillas/      # HTML: base, inicio y una carpeta por módulo
-  estaticos/       # CSS propio y el archivo de HTMX, sin CDN
-  datos/           # SQLite local, fuera de Git
+  main.py          crea la app, la seguridad mínima y monta un módulo por sección
+  servicio.py      une las reglas, el registro y el reloj (las rutas no calculan nada)
+  registro.py      SQLite: respuestas, bajadas marcadas y ajustes
+  fuente.py        datos del ERP (CSV; Odoo en la Fase 4)
+  reloj.py         hora real o simulada (demo)
+  formato.py       fechas y textos en español
+  plantillas.py    Jinja2 y lo común de todas las pantallas
+  modulos/         llegadas.py, bajadas.py, demo.py (recuento.py en enero)
+  plantillas/      HTML
+  estaticos/       estilo.css, pda.js, htmx.min.js
+  datos/           SQLite local, fuera de Git
 ```

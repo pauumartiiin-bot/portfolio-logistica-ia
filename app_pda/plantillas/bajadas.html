@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titulo %}Bajadas{% endblock %}
+{% block contenido %}
+<a class="volver" href="/">‹ Inicio</a>
+<h1 class="titulo">Bajadas</h1>
+<p class="nota">Lo que pide la tienda desde la PDA, sumado a la lista del día de cada familia.</p>
+
+{% if not por_bajar %}
+  <p class="vacio">No hay nada por bajar.</p>
+{% endif %}
+
+{% for lista, bajada_prevista, _ in por_bajar %}
+  <section class="lista">
+    <p class="familia">Lista del {{ lista.dia | dia_con_mes }}</p>
+    <h2 class="lista-titulo">{{ lista.familia }}</h2>
+    <p class="cuando-baja">Se baja el {{ bajada_prevista | bajada }}</p>
+    <ul class="lineas">
+      {% for l in lista.lineas %}
+        <li>
+          <span class="linea-texto">
+            <span class="linea-nombre">{{ descripciones[l.ref_interna] }}</span>
+            <span class="linea-ref">{{ l.talla }} · {{ l.color }} · {{ l.ref_interna }}</span>
+          </span>
+          <span class="linea-cantidad">{{ l.cantidad }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="acciones fila">
+      <a class="boton" hx-boost="false" target="_blank" href="/bajadas/{{ lista.dia.isoformat() }}/{{ lista.familia | ruta }}/imprimir">Imprimir</a>
+      <a class="boton" hx-boost="false" href="/bajadas/{{ lista.dia.isoformat() }}/{{ lista.familia | ruta }}.csv">CSV</a>
+    </div>
+    <form method="post" action="/bajadas/{{ lista.dia.isoformat() }}/{{ lista.familia | ruta }}/hecha">
+      <button class="boton principal">Marcar como bajada</button>
+    </form>
+  </section>
+{% endfor %}
+
+{% if bajadas %}
+  <details class="revisados">
+    <summary>Ya bajadas ({{ bajadas | length }})</summary>
+    {% for lista, _, marcada in bajadas %}
+      <section class="lista hecha">
+        <h2 class="lista-titulo">{{ lista.familia }} · lista del {{ lista.dia | dia }}</h2>
+        <p class="cuando-baja">Bajada el {{ marcada.date() | dia }} a las {{ marcada | hora }}</p>
+      </section>
+    {% endfor %}
+  </details>
+{% endif %}
+{% endblock %}

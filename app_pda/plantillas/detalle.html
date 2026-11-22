@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}{{ cuadriculas[0].aviso.descripcion }}{% endblock %}
+{% block contenido %}
+<a class="volver" href="/llegadas">‹ Llegadas</a>
+
+{% if error %}
+  <p class="aviso-error" role="alert">{{ error }}</p>
+{% endif %}
+
+{% for c in cuadriculas %}
+  {% set aviso = c.aviso %}
+  <section class="modelo{% if not aviso.esta_pendiente %} hecho{% endif %}" aria-labelledby="modelo-{{ loop.index }}">
+    <p class="familia">{{ aviso.familia }} · llegó {{ hace(ahora, aviso.creado) }}</p>
+    {% if loop.first %}
+      <h1 class="titulo" id="modelo-{{ loop.index }}">{{ aviso.descripcion }}</h1>
+    {% else %}
+      <h2 class="titulo" id="modelo-{{ loop.index }}">{{ aviso.descripcion }} · aviso anterior</h2>
+    {% endif %}
+    <p class="etiquetas">
+      {% for tipo in c.tipos %}<span class="etiqueta etiqueta-{{ tipo.value }}">{{ TIPOS[tipo] }}</span>{% endfor %}
+    </p>
+
+    {% if aviso.esta_pendiente %}
+    <form method="post" action="/llegadas/{{ aviso.modelo | ruta }}/respuesta">
+    {% endif %}
+
+    {% for color, celdas in c.filas %}
+      <h2 class="color">{{ color }}</h2>
+      <ul class="variantes">
+        {% for celda in celdas if celda.variante %}
+          {% set v = celda.variante %}
+          {% if celda.respondida is none %}
+            <li class="celda pendiente">
+              <span class="talla">{{ v.talla }}</span>
+              <span class="datos">
+                <span class="llegan">Llegan {{ v.unidades_recibidas | cantidad }}</span>
+                <span class="antes">tenía {{ v.stock_antes | cantidad }} · {{ TIPOS[v.tipo] | lower }}</span>
+              </span>
+              <span class="paso">
+                <button type="button" data-paso="-1" aria-label="Una menos de {{ v.talla }} {{ color }}">−</button>
+                <input name="cantidad_{{ v.ref_interna }}" value="0" inputmode="numeric" pattern="[0-9]*"
+                       aria-label="Pedir {{ v.talla }} {{ color }}">
+                <button type="button" data-paso="1" aria-label="Una más de {{ v.talla }} {{ color }}">+</button>
+              </span>
+            </li>
+          {% else %}
+            <li class="celda respondida">
+              <span class="talla">{{ v.talla }}</span>
+              <span class="datos">
+                <span class="llegan">Llegaron {{ v.unidades_recibidas | cantidad }}</span>
+                <span class="antes">{{ RESPUESTAS[celda.respondida] }}{% if celda.pedida %}: {{ celda.pedida }}{% endif %}</span>
+              </span>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endfor %}
+
+    {% if aviso.esta_pendiente %}
+      <p class="donde">Entrará en la lista de {{ aviso.familia }} del {{ lista_dia | dia }}; se baja el {{ lista_bajada | bajada }}.</p>
+      <div class="acciones">
+        <button class="boton principal" name="accion" value="lo_pido">Pedir lo marcado</button>
+        <button class="boton" name="accion" value="ya_lo_tengo">Ya lo tengo</button>
+        <button class="boton" name="accion" value="no_lo_quiero">No lo quiero</button>
+      </div>
+      <p class="nota">«Ya lo tengo» y «No lo quiero» valen para todo lo que queda pendiente.</p>
+    </form>
+    {% endif %}
+  </section>
+{% endfor %}
+{% endblock %}

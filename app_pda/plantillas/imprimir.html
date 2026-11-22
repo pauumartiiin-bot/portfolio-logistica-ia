@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bajada {{ lista.familia }} · {{ lista.dia | dia_con_mes }}</title>
+  <link rel="stylesheet" href="/estaticos/estilo.css">
+  <script src="/estaticos/pda.js" defer></script>
+</head>
+<body class="papel">
+  <header class="papel-cabeza">
+    <p class="familia">Andén · lista de bajada</p>
+    <h1>{{ lista.familia }} · lista del {{ lista.dia | dia_con_mes }}</h1>
+    <p>Se baja el {{ bajada_prevista | bajada }}</p>
+    <button class="boton no-imprimir" type="button" data-imprimir>Imprimir</button>
+  </header>
+  <table class="papel-tabla">
+    <thead><tr><th>Artículo</th><th>Talla</th><th>Color</th><th>Ref.</th><th>Cant.</th><th>Hecho</th></tr></thead>
+    <tbody>
+      {% for l in lista.lineas %}
+        <tr>
+          <td>{{ descripciones[l.ref_interna] }}</td><td>{{ l.talla }}</td><td>{{ l.color }}</td>
+          <td>{{ l.ref_interna }}</td><td class="num">{{ l.cantidad }}</td><td class="casilla">☐</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="pie">Datos ficticios · generado por Andén, prototipo de PDA. No modifica el ERP.</p>
+</body>
+</html>

@@ -586,3 +586,26 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - **Fechas en UTC** al leer de Odoo (D-031, D-037): pendiente de la Fase 4.
   - El examen lo escribimos nosotros junto con las reglas: mide que hacen lo acordado, no su acierto con datos reales.
 
+## D-040 · Demo 03: la web app de la PDA (Fase 3) · 2026-11-22
+- **Contexto:** la Fase 3 pide la web app que simula una PDA, con la sección «Llegadas» y su número en rojo, la respuesta de la tienda y la vista del almacén, preparada para recibir el recuento de la demo 02 en enero. Plan aprobado por Pau el 22 de noviembre, con la instalación y la descarga.
+- **Instalado (con permiso de Pau):** fastapi 0.165.0, python-multipart 0.0.34 y su dependencia annotated-doc 0.0.7. Antes, una instalación simulada (`pip --dry-run`) confirmó que no cambiaba ningún paquete existente (Streamlit sigue igual). `uvicorn` 0.54.0 y `jinja2` 3.1.6 ya estaban. **HTMX 2.0.11** descargado a `app_pda/estaticos/`; se comprobó que es idéntico al del paquete oficial de npm (huella sha512 del registro).
+- **Elección:**
+  - **Andén, «prototipo de PDA»:** nombre y aspecto propios (cartelería de almacén: papel claro, tinta negra, ámbar de señalización, botones de 56 px o más). No imita a SAP ni a ninguna empresa.
+  - **Secciones:** «Llegadas» (número en rojo que se actualiza solo cada minuto con HTMX), «Bajadas» (las listas por día y familia, con imprimir, CSV y «marcar como bajada») y «Recuento», desactivada hasta enero. Cada sección es un módulo (`app_pda/modulos/`).
+  - **Capas:** las rutas no calculan nada; `servicio.py` llama a las reglas de la Fase 2; `registro.py` guarda en SQLite solo las respuestas, las bajadas marcadas y la hora de la demo (con SQL escrito a mano y consultas con parámetros); `fuente.py` lee el CSV (Odoo en la Fase 4).
+  - **POST-redirect-GET** al responder y **validación en el servidor:** cantidades enteras hasta 9.999, solo variantes pendientes y las reglas aceptando la respuesta antes de guardarla.
+  - **«Pedir lo marcado»** pide solo lo que tiene cantidad; lo demás sigue pendiente. «Ya lo tengo» y «No lo quiero» valen para todo lo pendiente.
+  - **Modo demo:** un reloj simulado para recorrer la semana del escenario («siguiente llegada», ir a una hora, empezar de cero). Se desactiva con `PDA_MODO_DEMO=0`.
+- **Resultado:** 53 tests de la app sin navegador y 7 del registro; uno teclea desde la PDA todas las respuestas de la semana y comprueba que las listas y el contador son los del examen. 809 tests en total con Odoo en marcha. Probada en el navegador con tamaño de móvil (375 px): el flujo de la tienda, el error al pedir sin cantidad y las bajadas.
+- **Fallos encontrados al probar en el navegador** (los tests no los veían, ahora tienen su test): un choque de nombres pintaba la lista de avisos en lugar del número en la pantalla de llegadas; la cabecera no cabía con «miércoles»; recargar tras un error daba 405.
+- **Tras la revisión de código** (ningún fallo crítico; tres altos, corregidos con sus tests):
+  - **Dos móviles respondiendo a la vez** al mismo aviso podían guardar las dos respuestas, y desde entonces todas las pantallas daban error. Ahora comprobar y guardar va bajo un cerrojo.
+  - **Una hora con zona horaria** en el panel de demo, o **una cantidad gigantesca**, daban error 500. Ahora se rechazan con un mensaje.
+  - Además: los POST que vienen de otra web se rechazan (CSRF, comprobando `Origin` o `Referer`); cabeceras de seguridad con una política (CSP) que no deja código ni estilos sueltos; sin `/docs` ni `/openapi.json`; errores en HTML y no en JSON; el CSV antepone un apóstrofo a lo que Excel tomaría por fórmula; el estado se calcula una vez por petición; un segundo toque no reenvía el formulario; un solo título principal por pantalla y el contador anunciado a los lectores de pantalla.
+- **Límites:**
+  - **Sin usuarios ni contraseñas:** quien esté en la Wi-Fi puede abrirla. Prototipo con datos ficticios, solo para la red de casa.
+  - **Un solo proceso:** el cerrojo sirve con un servidor; con varios haría falta bloquear en la base de datos.
+  - **Los avisos no caducan;** los de más de 7 días se marcan como «antiguo».
+  - **Una familia con «/» en el nombre** no funcionaría en las direcciones de las bajadas; las del escenario no lo tienen.
+  - Falta probarla en un móvil real y en otros navegadores.
+

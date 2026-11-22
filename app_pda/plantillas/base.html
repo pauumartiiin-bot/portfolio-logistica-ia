@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15171a">
+  {# HTMX no pinta por defecto las respuestas 4xx: aquí se le dice que sí pinte 422 (error de validación) y 404.
+     Sin estilos propios de HTMX: la política de seguridad no deja estilos sueltos en la página #}
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"404","swap":true},{"code":"[45]..","swap":false,"error":true}]}'>
+  <title>{% block titulo %}Inicio{% endblock %} · Andén</title>
+  <link rel="stylesheet" href="/estaticos/estilo.css">
+  <script src="/estaticos/htmx.min.js" defer></script>
+  <script src="/estaticos/pda.js" defer></script>
+</head>
+<body hx-boost="true">
+  <header class="barra">
+    <a href="/" class="marca" aria-label="Andén, inicio">
+      <span class="marca-nombre">Andén</span>
+      <span class="marca-sub">prototipo de PDA</span>
+    </a>
+    <div class="barra-derecha">
+      <span class="hora">{{ ahora | reloj }}</span>
+      {% if modo_demo %}<a class="chip-demo" href="/demo">Demo</a>{% endif %}
+    </div>
+  </header>
+  <main class="pantalla">
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

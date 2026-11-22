@@ -1,0 +1,5 @@
+<span id="contador"
+      class="contador{% if pendientes == 0 %} cero{% endif %}"
+      data-pendientes="{{ pendientes }}"
+      hx-get="/contador" hx-trigger="every 60s" hx-swap="outerHTML"
+      aria-live="polite">{{ pendientes }}<span class="oculto"> modelos por revisar</span></span>

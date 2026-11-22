@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Demo{% endblock %}
+{% block contenido %}
+<a class="volver" href="/">‹ Inicio</a>
+<h1 class="titulo">Panel de demo</h1>
+<p class="nota">Solo para la demo: mueve la hora por la semana del escenario (16–20 de noviembre de 2026). En una PDA real, la hora es la del reloj.</p>
+
+{% if error %}<p class="aviso-error" role="alert">{{ error }}</p>{% endif %}
+
+<section class="lista">
+  <p class="familia">Hora de la demo</p>
+  <h2 class="lista-titulo">{{ ahora | reloj }}</h2>
+
+  <form method="post" action="/demo/siguiente">
+    <button class="boton principal" {% if not siguiente %}disabled{% endif %}>
+      {% if siguiente %}Siguiente llegada · {{ siguiente | reloj }}{% else %}No hay más llegadas{% endif %}
+    </button>
+  </form>
+
+  <form method="post" action="/demo/reloj" class="formulario">
+    <label for="momento">Ir a una hora</label>
+    <input id="momento" name="momento" type="datetime-local" value="{{ ahora.isoformat(timespec='minutes') }}" required>
+    <button class="boton">Poner esta hora</button>
+  </form>
+</section>
+
+<form method="post" action="/demo/reiniciar" hx-confirm="¿Borrar todas las respuestas y volver al lunes a las 8:45?">
+  <button class="boton peligro">Empezar la demo de cero</button>
+</form>
+{% endblock %}

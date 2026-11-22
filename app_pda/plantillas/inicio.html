@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h1 class="titulo">¿Qué hacemos?</h1>
+<nav class="secciones" aria-label="Secciones de la PDA">
+  {% for seccion in secciones %}
+    {% if seccion.activa %}
+      <a class="seccion" href="{{ seccion.ruta }}">
+        <span class="seccion-texto">
+          <span class="seccion-nombre">{{ seccion.nombre }}</span>
+          <span class="seccion-desc">{{ seccion.descripcion }}</span>
+        </span>
+        {% if seccion.nombre == "Llegadas" %}
+          {% include "_contador.html" %}
+        {% elif seccion.nombre == "Bajadas" %}
+          <span class="cifra">{{ lineas_por_bajar }}<span class="oculto"> líneas por bajar</span></span>
+        {% endif %}
+      </a>
+    {% else %}
+      <div class="seccion apagada" aria-disabled="true">
+        <span class="seccion-texto">
+          <span class="seccion-nombre">{{ seccion.nombre }}</span>
+          <span class="seccion-desc">{{ seccion.descripcion }}</span>
+        </span>
+      </div>
+    {% endif %}
+  {% endfor %}
+</nav>
+<p class="pie">Avisa y propone; nunca escribe en el ERP. Datos ficticios.</p>
+{% endblock %}

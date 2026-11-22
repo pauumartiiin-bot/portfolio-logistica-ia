@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Llegadas{% endblock %}
+{% block contenido %}
+<a class="volver" href="/">‹ Inicio</a>
+<h1 class="titulo">Llegadas <span class="titulo-cifra">{{ pendientes }}</span></h1>
+
+{% if hecho %}
+  <p class="aviso-ok" role="status">Respuesta guardada.</p>
+{% endif %}
+
+{% if not por_revisar %}
+  <p class="vacio">No hay llegadas pendientes de revisar.</p>
+{% endif %}
+
+<ul class="tarjetas">
+  {% for c in por_revisar %}
+    {% set aviso = c.aviso %}
+    {% set antiguo = (ahora - aviso.creado).days >= 7 %}
+    <li>
+      <a class="tarjeta{% if antiguo %} antigua{% endif %}" href="/llegadas/{{ aviso.modelo | ruta }}">
+        <span class="tarjeta-cabeza">
+          <span class="familia">{{ aviso.familia }}</span>
+          <span class="cuando">{{ hace(ahora, aviso.creado) }}{% if antiguo %} · antiguo{% endif %}</span>
+        </span>
+        <span class="tarjeta-nombre">{{ aviso.descripcion }}</span>
+        <span class="etiquetas">
+          {% for tipo in c.tipos %}<span class="etiqueta etiqueta-{{ tipo.value }}">{{ TIPOS[tipo] }}</span>{% endfor %}
+          <span class="por-revisar">{{ aviso.pendientes | length }} por revisar</span>
+        </span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+{% if revisados %}
+  <details class="revisados">
+    <summary>Revisados ({{ revisados | length }})</summary>
+    <ul class="tarjetas">
+      {% for c in revisados %}
+        <li>
+          <a class="tarjeta hecha" href="/llegadas/{{ c.aviso.modelo | ruta }}">
+            <span class="tarjeta-cabeza"><span class="familia">{{ c.aviso.familia }}</span></span>
+            <span class="tarjeta-nombre">{{ c.aviso.descripcion }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </details>
+{% endif %}
+{% endblock %}
