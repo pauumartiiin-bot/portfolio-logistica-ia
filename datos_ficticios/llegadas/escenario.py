@@ -7,13 +7,13 @@ de la Fase 2, así que no se calcula con ellas.
 - Historia: una compra inicial por modelo a primeros de septiembre y ventas repartidas hasta el 14 de noviembre,
   que dejan cada variante en el nivel que necesita su caso.
 - Semana de evaluación: del lunes 16 al viernes 20 de noviembre de 2026.
-- Las respuestas de la tienda, las franjas y los mínimos no son del ERP: los usa la herramienta.
+- Las respuestas de la tienda, el calendario de las listas y los mínimos no son del ERP: los usa la herramienta.
 """
 
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
-from datetime import date, datetime, time
+from datetime import date, datetime
 from functools import cache
 
 from comun.modelo import TIPOS_QUE_RESTAN, Articulo, MovimientoStock, Proveedor, StockUbicacion, TipoMovimiento, Ubicacion
@@ -22,7 +22,7 @@ from datos_ficticios.catalogo import Modelo
 from datos_ficticios.negativos.escenario import Documento, Linea
 from demos.demo_03_aviso_llegadas.modelo import (
     Aviso,
-    Franja,
+    Calendario,
     LineaBajada,
     LineaPeticion,
     ListaBajada,
@@ -112,6 +112,8 @@ def _semana(dia: int, hora: int, minuto: int = 0) -> datetime:
 
 
 LUNES, MARTES, MIERCOLES, JUEVES, VIERNES = 16, 17, 18, 19, 20
+PUESTA_EN_MARCHA = datetime(2026, 11, 16)
+"""Desde cuándo avisa la herramienta. Lo de antes solo sirve para saber si una entrada es la primera."""
 UNIDADES_DE_LA_URBANA = 2
 URBANAS = tuple(
     f"CHU-{talla}-{catalogo.COLORES[color]}" for color in ("Negro", "Gris", "Azul") for talla in ("XS", "S", "M", "L", "XL", "XXL")
@@ -138,12 +140,13 @@ DOCUMENTOS_DE_LA_SEMANA: tuple[tuple[datetime, TipoMovimiento, tuple[Linea, ...]
 
 # --- Lo que la herramienta usa y el ERP no tiene
 
-FRANJAS = (
-    Franja(nombre="Primera hora", hora_corte=time(9, 30), hora_bajada=time(10, 0)),
-    Franja(nombre="Después de comer", hora_corte=time(15, 30), hora_bajada=time(16, 0)),
+CALENDARIO = Calendario(
+    sabados_abiertos=frozenset({date(2026, 11, 7), date(2026, 12, 5)}),
+    festivos=frozenset({date(2026, 12, 8), date(2026, 12, 25)}),
 )
-"""Ejemplo hasta saber las reales (D-034). Lo pedido después del último corte baja en la primera franja del día siguiente."""
-PRIMERA, DESPUES_DE_COMER = (f.nombre for f in FRANJAS)
+"""Horario de D-038: lista cerrada a las 20:00 (a las 18:00 la víspera de un sábado abierto) y bajada a la mañana
+siguiente de apertura. Sábados abiertos: el primero de cada mes; los de Navidad se añadirían aquí. La semana de
+evaluación no toca ninguno: el viernes y el sábado se prueban con tests propios de la regla."""
 
 
 def _pide(dia: int, hora: int, minuto: int, *lineas: tuple[str, int]) -> RespuestaTienda:
@@ -166,11 +169,11 @@ RESPUESTAS: tuple[tuple[str, RespuestaTienda], ...] = (
     ("CHI", _pide(LUNES, 11, 0, ("CHI-M-NEG", 2), ("CHI-L-NEG", 2))),
     ("CHV", _pide(MARTES, 9, 10, ("CHV-M-NEG", 2), ("CHV-L-NEG", 2), ("CHV-XL-NEG", 1))),  # caso 9
     ("GTV", _pide(MARTES, 11, 10, ("GTV-M-NEG", 3))),  # caso 10: pasa a la tarde
-    ("CJA", _pide(MARTES, 18, 0, ("CJA-S-BLA", 1))),  # caso 10: pasa al día siguiente
+    ("CJA", _pide(MARTES, 20, 30, ("CJA-S-BLA", 1))),  # caso 10: después del cierre, va a la lista del miércoles
     ("CHI", _contesta(Respuesta.NO_LO_QUIERO, MIERCOLES, 9, 20, "CHI-M-ROJ")),  # caso 14
     ("CHU", _pide(MIERCOLES, 12, 0, *((ref, 1) for ref in URBANAS_PEDIDAS))),
     ("CHU", _contesta(Respuesta.NO_LO_QUIERO, MIERCOLES, 12, 5, *URBANAS_NO_PEDIDAS)),
-    ("CIR", _pide(JUEVES, 15, 30, ("CIR-M-NEG", 1), ("CIR-S-NEG", 1))),  # justo en la hora de corte: baja a las 16:00
+    ("CIR", _pide(JUEVES, 20, 0, ("CIR-M-NEG", 1), ("CIR-S-NEG", 1))),  # justo a la hora de cierre: entra en la del jueves
 )
 
 
@@ -194,8 +197,8 @@ CASOS = (
     CasoLlegada(6, "Dos entradas del mismo modelo el mismo día", ("CIR",), "El casco Rally recibe la M a las 8:30 y la S a las 13:00.", "Un solo aviso, creado a las 8:30 y actualizado a las 13:00."),
     CasoLlegada(7, "Familia con otro mínimo", ("CIR-M-NEG", "CIR-L-NEG"), "Cascos con mínimo 2: la M tenía 1 y la L tenía 2.", "Avisa la M; la L, no (con el mínimo de 5 habría avisado)."),
     CasoLlegada(8, "«Ya lo tengo»", ("PTR",), "La tienda responde «ya lo tengo» al pantalón Ruta.", "El número baja y no va a la lista de bajada."),
-    CasoLlegada(9, "«Lo pido» con cantidades", ("CHV",), "La tienda pide la Ventisca el martes a las 9:10.", "Baja en la franja de primera hora del martes."),
-    CasoLlegada(10, "Petición fuera de franja", ("GTV-M-NEG", "CJA-S-BLA"), "Guantes pedidos a las 11:10 y casco Jet a las 18:00 del martes.", "Los guantes bajan el martes después de comer; el casco, el miércoles a primera hora."),
+    CasoLlegada(9, "«Lo pido» con cantidades", ("CHV",), "La tienda pide la Ventisca el martes a las 9:10.", "Entra en la lista de chaquetas del martes, que se baja el miércoles por la mañana."),
+    CasoLlegada(10, "Petición después del cierre de la lista", ("CJA-S-BLA", "CIR"), "Casco Jet pedido el martes a las 20:30; casco Rally, el jueves a las 20:00 justas.", "El Jet va a la lista del miércoles; el Rally entra en la del jueves (el cierre es «hasta las 20:00»)."),
     CasoLlegada(11, "Devolución de cliente", ("CJA-M-BLA",), "Un cliente devuelve un casco Jet M que estaba a 0.", "Sin aviso: una devolución necesita revisión (D-034)."),
     CasoLlegada(12, "Día sin avisos", (), "El viernes solo entra la variante con 8 y todo lo anterior está respondido.", "Número a 0 y ningún aviso nuevo."),
     CasoLlegada(13, "Traspaso de franquicia", ("CJA-S-BLA",), "Llegan de una franquicia 3 cascos Jet S que estaban a 0.", "Aviso de reposición (D-034)."),
@@ -214,8 +217,8 @@ def ubicaciones() -> tuple[Ubicacion, ...]:
     return (Ubicacion(codigo=UBICACION_STOCK, almacen=ALMACEN),)
 
 
-def franjas() -> tuple[Franja, ...]:
-    return FRANJAS
+def calendario() -> Calendario:
+    return CALENDARIO
 
 
 def casos() -> tuple[CasoLlegada, ...]:
@@ -328,7 +331,9 @@ def stock_actual() -> tuple[StockUbicacion, ...]:
 # --- Lo esperado, escrito a mano: es el examen de la Fase 2
 
 
-def _variante(ref: str, tipo: TipoAviso, stock_antes: float, unidades: float, *documentos: str) -> VarianteAvisada:
+def _variante(
+    ref: str, tipo: TipoAviso, llegada: datetime, stock_antes: float, unidades: float, *documentos: str
+) -> VarianteAvisada:
     articulo = next(a for a in articulos() if a.ref_interna == ref)
     return VarianteAvisada(
         ref_interna=ref,
@@ -338,6 +343,7 @@ def _variante(ref: str, tipo: TipoAviso, stock_antes: float, unidades: float, *d
         stock_antes=stock_antes,
         unidades_recibidas=unidades,
         documentos=documentos,
+        llegada=llegada,
     )
 
 
@@ -365,58 +371,58 @@ def avisos_esperados() -> tuple[Aviso, ...]:
             "PTR",
             _semana(LUNES, 8, 30),
             _semana(LUNES, 8, 30),
-            _variante("PTR-S-NEG", REPOSICION, 0, 5, "ENT/00007"),
-            _variante("PTR-M-NEG", REPOSICION, -2, 6, "ENT/00007"),
+            _variante("PTR-S-NEG", REPOSICION, _semana(LUNES, 8, 30), 0, 5, "ENT/00007"),
+            _variante("PTR-M-NEG", REPOSICION, _semana(LUNES, 8, 30), -2, 6, "ENT/00007"),
         ),
         _aviso(
             "CHI",
             _semana(LUNES, 9),
             _semana(MIERCOLES, 9),
-            _variante("CHI-M-NEG", REPOSICION, 0, 6, "ENT/00008"),
-            _variante("CHI-L-NEG", REPOSICION, 4, 3, "ENT/00008"),
-            _variante("CHI-M-ROJ", VARIANTE_NUEVA, 0, 4, "ENT/00012"),
+            _variante("CHI-M-NEG", REPOSICION, _semana(LUNES, 9), 0, 6, "ENT/00008"),
+            _variante("CHI-L-NEG", REPOSICION, _semana(LUNES, 9), 4, 3, "ENT/00008"),
+            _variante("CHI-M-ROJ", VARIANTE_NUEVA, _semana(MIERCOLES, 9), 0, 4, "ENT/00012"),
         ),
         _aviso(
             "CHV",
             _semana(MARTES, 8, 30),
             _semana(MARTES, 8, 30),
-            _variante("CHV-M-NEG", NUEVO, 0, 4, "ENT/00009"),
-            _variante("CHV-L-NEG", NUEVO, 0, 4, "ENT/00009"),
-            _variante("CHV-XL-NEG", NUEVO, 0, 3, "ENT/00009"),
+            _variante("CHV-M-NEG", NUEVO, _semana(MARTES, 8, 30), 0, 4, "ENT/00009"),
+            _variante("CHV-L-NEG", NUEVO, _semana(MARTES, 8, 30), 0, 4, "ENT/00009"),
+            _variante("CHV-XL-NEG", NUEVO, _semana(MARTES, 8, 30), 0, 3, "ENT/00009"),
         ),
         _aviso(
             "GTV",
             _semana(MARTES, 10),
             _semana(MARTES, 10),
-            _variante("GTV-M-NEG", REPOSICION, 3, 6, "ENT/00010"),
+            _variante("GTV-M-NEG", REPOSICION, _semana(MARTES, 10), 3, 6, "ENT/00010"),
         ),
         _aviso(
             "CJA",
             _semana(MARTES, 12),
             _semana(MARTES, 12),
-            _variante("CJA-S-BLA", REPOSICION, 0, 3, "TRE/00001"),
+            _variante("CJA-S-BLA", REPOSICION, _semana(MARTES, 12), 0, 3, "TRE/00001"),
         ),
         _aviso(
             "CHU",
             _semana(MIERCOLES, 8, 30),
             _semana(MIERCOLES, 8, 30),
-            *(_variante(ref, NUEVO, 0, UNIDADES_DE_LA_URBANA, "ENT/00011") for ref in URBANAS),
+            *(_variante(ref, NUEVO, _semana(MIERCOLES, 8, 30), 0, UNIDADES_DE_LA_URBANA, "ENT/00011") for ref in URBANAS),
         ),
         _aviso(
             "CIR",
             _semana(JUEVES, 8, 30),
             _semana(JUEVES, 13),
-            _variante("CIR-M-NEG", REPOSICION, 1, 3, "ENT/00014"),
-            _variante("CIR-S-NEG", REPOSICION, 0, 3, "ENT/00015"),
+            _variante("CIR-M-NEG", REPOSICION, _semana(JUEVES, 8, 30), 1, 3, "ENT/00014"),
+            _variante("CIR-S-NEG", REPOSICION, _semana(JUEVES, 13), 0, 3, "ENT/00015"),
         ),
     )
 
 
-def _lista(dia: int, franja: str, *lineas: tuple[str, int]) -> ListaBajada:
+def _lista(dia: int, familia: str, *lineas: tuple[str, int]) -> ListaBajada:
     por_ref = {a.ref_interna: a for a in articulos()}
     return ListaBajada(
-        fecha=date(2026, 11, dia),
-        franja=franja,
+        dia=date(2026, 11, dia),
+        familia=familia,
         lineas=tuple(
             LineaBajada(
                 modelo=por_ref[ref].modelo,
@@ -432,14 +438,27 @@ def _lista(dia: int, franja: str, *lineas: tuple[str, int]) -> ListaBajada:
 
 @cache
 def bajadas_esperadas() -> tuple[ListaBajada, ...]:
-    """Las listas de bajada de la semana. Las franjas sin peticiones no aparecen."""
+    """Las listas de la semana, por día de cierre y familia, en orden de día y familia (D-038).
+
+    Dentro de cada lista: modelo por descripción, color y talla en su orden natural. Solo aparecen las listas con
+    alguna petición desde la PDA; el resto de la lista de la tienda lo hace su algoritmo.
+    """
     return (
-        _lista(LUNES, DESPUES_DE_COMER, ("CHI-M-NEG", 2), ("CHI-L-NEG", 2)),
-        _lista(MARTES, PRIMERA, ("CHV-M-NEG", 2), ("CHV-L-NEG", 2), ("CHV-XL-NEG", 1)),
-        _lista(MARTES, DESPUES_DE_COMER, ("GTV-M-NEG", 3)),
-        _lista(MIERCOLES, PRIMERA, ("CJA-S-BLA", 1)),
-        _lista(MIERCOLES, DESPUES_DE_COMER, *((ref, 1) for ref in URBANAS_PEDIDAS)),
-        _lista(JUEVES, DESPUES_DE_COMER, ("CIR-M-NEG", 1), ("CIR-S-NEG", 1)),
+        _lista(LUNES, "Chaquetas", ("CHI-M-NEG", 2), ("CHI-L-NEG", 2)),
+        _lista(MARTES, "Chaquetas", ("CHV-M-NEG", 2), ("CHV-L-NEG", 2), ("CHV-XL-NEG", 1)),
+        _lista(MARTES, "Guantes", ("GTV-M-NEG", 3)),
+        _lista(MIERCOLES, "Cascos", ("CJA-S-BLA", 1)),
+        _lista(
+            MIERCOLES,
+            "Chaquetas",
+            ("CHU-M-AZU", 1),
+            ("CHU-M-GRI", 1),
+            ("CHU-L-GRI", 1),
+            ("CHU-S-NEG", 1),
+            ("CHU-M-NEG", 1),
+            ("CHU-L-NEG", 1),
+        ),
+        _lista(JUEVES, "Cascos", ("CIR-S-NEG", 1), ("CIR-M-NEG", 1)),
     )
 
 

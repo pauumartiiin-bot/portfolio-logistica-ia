@@ -15,7 +15,8 @@ ARCHIVOS = (
     "movimientos.csv",
     "stock.csv",
     "familias.csv",
-    "franjas.csv",
+    "herramienta.csv",
+    "calendario.csv",
     "respuestas.csv",
     "avisos_esperados.csv",
     "bajadas_esperadas.csv",
@@ -65,14 +66,19 @@ def test_un_csv_sin_columna_de_familia_se_sigue_leyendo():
     assert all(a.familia is None for a in articulos)
 
 
-def test_los_minimos_y_las_franjas_se_exportan(tmp_path):
+def test_los_minimos_y_el_calendario_se_exportan(tmp_path):
     exportar_csv.exportar(tmp_path)
 
     minimos = {f["familia"]: int(f["minimo"]) for f in _filas(tmp_path / "familias.csv")}
-    franjas = [(f["franja"], f["hora_corte"], f["hora_bajada"]) for f in _filas(tmp_path / "franjas.csv")]
+    calendario = [(f["fecha"], f["tipo"]) for f in _filas(tmp_path / "calendario.csv")]
 
     assert minimos == escenario.MINIMOS_POR_FAMILIA
-    assert franjas == [("Primera hora", "09:30", "10:00"), ("Después de comer", "15:30", "16:00")]
+    assert calendario == [
+        ("2026-11-07", "sabado_abierto"),
+        ("2026-12-05", "sabado_abierto"),
+        ("2026-12-08", "festivo"),
+        ("2026-12-25", "festivo"),
+    ]
 
 
 def test_cada_respuesta_sale_con_una_fila_por_variante(tmp_path):

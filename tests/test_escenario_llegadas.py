@@ -157,10 +157,12 @@ def test_restar_la_entrada_al_stock_actual_daria_un_aviso_falso():
     assert actual - entrada < escenario.MINIMOS_POR_FAMILIA["Pantalones"]
 
 
-def test_hay_una_peticion_justo_en_la_hora_de_corte():
-    cortes = {f.hora_corte for f in escenario.franjas()}
+def test_hay_una_peticion_justo_a_la_hora_de_cierre_y_otra_despues():
+    cierre = escenario.calendario().hora_cierre
+    horas = [r.fecha.time() for _, r in escenario.respuestas() if r.respuesta == Respuesta.LO_PIDO]
 
-    assert any(r.fecha.time() in cortes for _, r in escenario.respuestas() if r.respuesta == Respuesta.LO_PIDO)
+    assert cierre in horas
+    assert any(h > cierre for h in horas)
 
 
 def test_el_caso_11_es_una_devolucion_y_el_13_un_traspaso_de_entrada():
@@ -263,10 +265,19 @@ def test_lo_pedido_y_lo_que_baja_suman_lo_mismo_por_variante():
     assert baja == pedido
 
 
-def test_las_listas_de_bajada_usan_franjas_que_existen():
-    nombres = {f.nombre for f in escenario.franjas()}
+def test_cada_lista_de_bajada_es_de_una_sola_familia():
+    familia = {a.ref_interna: a.familia for a in escenario.articulos()}
 
-    assert {lista.franja for lista in escenario.bajadas_esperadas()} <= nombres
+    for lista in escenario.bajadas_esperadas():
+        assert {familia[l.ref_interna] for l in lista.lineas} == {lista.familia}
+
+
+def test_la_llegada_de_cada_variante_es_la_de_su_primera_entrada():
+    fecha_de = {m.documento: m.fecha for m in escenario.movimientos()}
+
+    for aviso in escenario.avisos_esperados():
+        for variante in aviso.variantes:
+            assert variante.llegada == fecha_de[variante.documentos[0]], variante.ref_interna
 
 
 def test_el_contador_esperado_cuadra_con_los_avisos_y_sus_respuestas():

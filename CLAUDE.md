@@ -54,7 +54,7 @@ portfolio-logistica-ia/
       evaluacion.py
       README.md              # ficha de portfolio de la demo
     demo_02_conciliacion_negativos/  # reglas (historial, conciliacion, cruces, recuento, registro), resumen, ia, evaluaciones
-    demo_03_aviso_llegadas/  # reglas del aviso, estados, lista de bajada, evaluación (estructura en la Fase 0)
+    demo_03_aviso_llegadas/  # modelo, disparador, avisos (y contador), bajada (calendario y listas), configuracion, evaluacion
   app_pda/                   # web app que simula una PDA: un módulo por demo (Llegadas; Recuento en enero)
   docs/
     BITACORA.md
@@ -330,4 +330,5 @@ Una web app que simula una PDA y reúne los módulos de las demos. Vive en `app_
 - Pendiente: grabar los vídeos de las dos demos; medir el tiempo por hoja con hojas reales; decidir qué se publica en GitHub. Sigue abierto el caso 4: si la oficina conoce una devolución antes de registrarla.
 - Demo 03 · Aviso de llegadas para tienda · Fase 0: terminada el 22 nov (D-033 a D-035). Es también el primer módulo de la web app de la PDA (`app_pda/`): FastAPI + Jinja2 + HTMX y SQLite, por instalar en la Fase 3. Base `motodemo03` creada desde la copia limpia, con «Procurement: run scheduler» desactivado. Modelo de la demo en `demos/demo_03_aviso_llegadas/modelo.py` y `Articulo.familia` en el común; 606 tests con Odoo en marcha.
 - Demo 03 · Fase 1: terminada el 22 nov (D-037). Escenario a mano de 43 variantes en 4 familias, historia desde septiembre y semana de llegadas del 16 al 20 nov, con los 12 casos y dos más (traspaso de franquicia y reapertura). Lo esperado (7 avisos, 6 listas de bajada y el contador) va escrito a mano como examen de la Fase 2. CSV en `datos_ficticios/llegadas/csv/` y carga real en `motodemo03` (16 s; verificación «todo correcto»). 665 tests con Odoo en marcha.
+- Demo 03 · Fase 2: terminada el 22 nov (D-039). Reglas sin IA y sin estado guardado: disparador (con stock de antes y tipo), avisos por modelo con contador, y listas de bajada por día y familia con el calendario real de la tienda (D-038). Una variante respondida que vuelve a avisar abre un aviso nuevo (decisión de Pau). Solo avisa desde la puesta en marcha. Evaluación desde CSV: 30 de 30 variantes, contador 6 de 6, 15 de 15 líneas y los 14 casos bien. 756 tests con Odoo en marcha.
 - API keys de Odoo renovadas el 22 nov (D-036): una pareja (lectura y carga) por base, en `.env` sin sufijo (`motodemo`), con `_NEGATIVOS` (`motodemo02`) y con `_LLEGADAS` (`motodemo03`). Caducan el **22 dic**; la pantalla solo ofrece «1 día» o «1 mes».

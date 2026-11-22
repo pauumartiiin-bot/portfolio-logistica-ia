@@ -7,8 +7,8 @@
 6;Dos entradas del mismo modelo el mismo día;CIR;El casco Rally recibe la M a las 8:30 y la S a las 13:00.;Un solo aviso, creado a las 8:30 y actualizado a las 13:00.
 7;Familia con otro mínimo;CIR-M-NEG CIR-L-NEG;Cascos con mínimo 2: la M tenía 1 y la L tenía 2.;"Avisa la M; la L, no (con el mínimo de 5 habría avisado)."
 8;«Ya lo tengo»;PTR;La tienda responde «ya lo tengo» al pantalón Ruta.;El número baja y no va a la lista de bajada.
-9;«Lo pido» con cantidades;CHV;La tienda pide la Ventisca el martes a las 9:10.;Baja en la franja de primera hora del martes.
-10;Petición fuera de franja;GTV-M-NEG CJA-S-BLA;Guantes pedidos a las 11:10 y casco Jet a las 18:00 del martes.;"Los guantes bajan el martes después de comer; el casco, el miércoles a primera hora."
+9;«Lo pido» con cantidades;CHV;La tienda pide la Ventisca el martes a las 9:10.;Entra en la lista de chaquetas del martes, que se baja el miércoles por la mañana.
+10;Petición después del cierre de la lista;CJA-S-BLA CIR;"Casco Jet pedido el martes a las 20:30; casco Rally, el jueves a las 20:00 justas.";"El Jet va a la lista del miércoles; el Rally entra en la del jueves (el cierre es «hasta las 20:00»)."
 11;Devolución de cliente;CJA-M-BLA;Un cliente devuelve un casco Jet M que estaba a 0.;Sin aviso: una devolución necesita revisión (D-034).
 12;Día sin avisos;;El viernes solo entra la variante con 8 y todo lo anterior está respondido.;Número a 0 y ningún aviso nuevo.
 13;Traspaso de franquicia;CJA-S-BLA;Llegan de una franquicia 3 cascos Jet S que estaban a 0.;Aviso de reposición (D-034).

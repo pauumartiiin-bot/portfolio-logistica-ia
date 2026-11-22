@@ -561,3 +561,28 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - **Los festivos se cierra siempre:** cuentan como un domingo.
 - **Pendiente de Pau:** la lógica del algoritmo que hace las listas.
 
+## D-039 · Demo 03: reglas del aviso, del contador y de las listas de bajada (Fase 2) · 2026-11-22
+- **Contexto:** la Fase 2 pide las reglas sin IA: disparador, agrupación por modelo, estados del aviso, contador y listas de bajada, con tests. Plan aprobado por Pau el 22 de noviembre, con el horario real de las listas (D-038).
+- **Decisión de Pau:** una variante que la tienda ya respondió y que vuelve a cumplir el disparador **abre un aviso nuevo del modelo**: la respuesta anterior era sobre la llegada anterior. El aviso anterior queda como histórico.
+- **Elección:**
+  - **Funciones puras, sin estado guardado:** con los datos del ERP, las respuestas de la tienda y un momento, devuelven los avisos, el contador y las listas de ese momento. La web app de la Fase 3 solo tendrá que guardar las respuestas; los avisos se recalculan, así que lo guardado y lo que dice el ERP no pueden desincronizarse.
+  - **`disparador.py`:** cada entrada de compra o de traspaso de franquicia, por variante, con su stock de antes (stock actual menos lo hecho desde ella, D-035) y su tipo, o sin tipo si no avisa. Una devolución de cliente no cuenta. Lo del mismo segundo se ordena como llega en los datos.
+  - **`avisos.py`:** un aviso por modelo, con actualización, suma de unidades de una variante pendiente (D-038), reapertura con variantes nuevas (D-034) y aviso nuevo si una variante respondida vuelve a avisar. Una respuesta a algo que no está pendiente detiene el cálculo en vez de ignorarse. El contador cuenta modelos, no avisos.
+  - **Puesta en marcha:** solo avisan las llegadas desde que la herramienta empieza a funcionar. Lo anterior sirve para saber si algo es nuevo; sin esta fecha, las compras de septiembre del escenario salían como avisos «nuevos» que nadie iba a revisar. Lo descubrió la evaluación.
+  - **`bajada.py`:** el calendario de D-038 (cierre a las 20:00 incluidas, a las 18:00 la víspera de un sábado abierto con bajada esa tarde, festivos y sábados cerrados al siguiente día de apertura) y una lista por día y familia, ordenada por modelo, color y talla en su orden natural.
+  - **Modelo:** las franjas de la Fase 0 se sustituyen por un `Calendario`; la lista de bajada es por día y familia; cada variante avisada guarda la hora de su llegada, y el aviso comprueba que nadie responde antes de que llegue.
+  - **`configuracion.py`:** lee de CSV lo que no es del ERP (mínimos, calendario, puesta en marcha y respuestas).
+  - **`evaluacion.py`:** lee solo CSV y compara variante a variante con el examen escrito a mano, más el contador y las listas en su orden.
+- **Resultado:** 30 de 30 variantes avisadas iguales (ninguna perdida ni falsa), el contador bien en los 6 momentos, las 15 líneas de las listas iguales y en su orden, y los 14 casos bien. Al estropear a propósito el mínimo de los cascos o quitar una respuesta, la evaluación lo detecta y señala el caso. 91 tests nuevos; 756 en total con Odoo en marcha. Coste: 0 €.
+- **Tras la revisión de código** (ningún fallo crítico; dos altos, corregidos con sus tests):
+  - El disparador era cuadrático: con 20.000 movimientos tardaba más de un minuto y medio. Ahora hace una sola pasada con sumas acumuladas por variante.
+  - Dos entradas de la misma variante en el mismo segundo salían las dos como «primera». Ahora se ordenan como llegan.
+  - Además: tallas raras que rompían el orden; dos modelos con la misma descripción que se mezclaban en la lista; un fallo solo de orden en las listas que no marcaba ningún caso; coincidencias de referencias por prefijo que daban falsos fallos; la familia, que no se comparaba.
+- **Límites:**
+  - **Sin la historia completa no se sabe si algo es nuevo:** el disparador necesita las entradas desde el alta del artículo. Con una exportación de un periodo corto, un artículo antiguo saldría como «nuevo».
+  - **Mismo segundo:** el orden lo da el ERP o el CSV; si dos movimientos de una variante se registran en el mismo segundo y en otro orden, el stock de antes podría cambiar.
+  - **Los avisos pendientes no caducan.** Se verá en la Fase 3.
+  - **Una petición sin aviso** solo se rechaza al calcular los avisos; la web app tendrá que validarla antes de guardarla.
+  - **Fechas en UTC** al leer de Odoo (D-031, D-037): pendiente de la Fase 4.
+  - El examen lo escribimos nosotros junto con las reglas: mide que hacen lo acordado, no su acierto con datos reales.
+

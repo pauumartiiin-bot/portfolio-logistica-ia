@@ -1,13 +1,13 @@
 """Capa: lógica. Exporta el escenario de la demo 03 a CSV, con el mismo formato que la demo 02.
 
 Lo del ERP (artículos con su familia, movimientos y stock) va con el formato de una exportación. Lo que el ERP
-no tiene (mínimos, franjas y respuestas de la tienda) y lo esperado de cada caso van en archivos aparte.
+no tiene (mínimos, calendario de las listas y respuestas de la tienda) y lo esperado de cada caso van en archivos aparte.
 
 Uso, desde la raíz del repositorio:
     .venv\\Scripts\\python -m datos_ficticios.llegadas.exportar_csv
 """
 
-from datetime import datetime, time
+from datetime import datetime
 from pathlib import Path
 
 from datos_ficticios.exportar_csv import escribir_csv, formatear_cantidad
@@ -20,9 +20,6 @@ SEPARADOR_DE_CODIGOS = " "
 def _fecha(valor: datetime) -> str:
     return valor.isoformat(sep=" ", timespec="seconds")
 
-
-def _hora(valor: time) -> str:
-    return valor.strftime("%H:%M")
 
 
 def _exportar_erp(carpeta: Path) -> None:
@@ -53,10 +50,14 @@ def _exportar_erp(carpeta: Path) -> None:
 
 def _exportar_configuracion_y_respuestas(carpeta: Path) -> None:
     escribir_csv(carpeta / "familias.csv", ("familia", "minimo"), escenario.MINIMOS_POR_FAMILIA.items())
+    escribir_csv(carpeta / "herramienta.csv", ("clave", "valor"), (("puesta_en_marcha", _fecha(escenario.PUESTA_EN_MARCHA)),))
     escribir_csv(
-        carpeta / "franjas.csv",
-        ("franja", "hora_corte", "hora_bajada"),
-        ((f.nombre, _hora(f.hora_corte), _hora(f.hora_bajada)) for f in escenario.franjas()),
+        carpeta / "calendario.csv",
+        ("fecha", "tipo"),
+        sorted(
+            [(d.isoformat(), "sabado_abierto") for d in escenario.calendario().sabados_abiertos]
+            + [(d.isoformat(), "festivo") for d in escenario.calendario().festivos]
+        ),
     )
     escribir_csv(
         carpeta / "respuestas.csv",
@@ -84,6 +85,7 @@ def _exportar_lo_esperado(carpeta: Path) -> None:
             "stock_antes",
             "unidades_recibidas",
             "documentos",
+            "llegada",
         ),
         (
             (
@@ -98,6 +100,7 @@ def _exportar_lo_esperado(carpeta: Path) -> None:
                 formatear_cantidad(v.stock_antes),
                 formatear_cantidad(v.unidades_recibidas),
                 SEPARADOR_DE_CODIGOS.join(v.documentos),
+                _fecha(v.llegada),
             )
             for a in escenario.avisos_esperados()
             for v in a.variantes
@@ -105,9 +108,9 @@ def _exportar_lo_esperado(carpeta: Path) -> None:
     )
     escribir_csv(
         carpeta / "bajadas_esperadas.csv",
-        ("fecha", "franja", "modelo", "ref_interna", "talla", "color", "cantidad"),
+        ("dia", "familia", "modelo", "ref_interna", "talla", "color", "cantidad"),
         (
-            (lista.fecha.isoformat(), lista.franja, l.modelo, l.ref_interna, l.talla, l.color, l.cantidad)
+            (lista.dia.isoformat(), lista.familia, l.modelo, l.ref_interna, l.talla, l.color, l.cantidad)
             for lista in escenario.bajadas_esperadas()
             for l in lista.lineas
         ),

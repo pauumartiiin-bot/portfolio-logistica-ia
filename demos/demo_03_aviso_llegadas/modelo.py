@@ -1,4 +1,4 @@
-"""Capa: diseño. Modelo de la demo 03: avisos de llegada, respuestas de la tienda y listas de bajada.
+"""Capa: diseño. Modelo de la demo 03: avisos de llegada, respuestas de la tienda, calendario y listas de bajada.
 
 No va en el modelo común porque no lo entrega ningún adaptador: lo producen las reglas de la demo y lo guarda
 la web app fuera del ERP. Del modelo común solo se usa `Articulo.familia`.
@@ -56,7 +56,9 @@ class VarianteAvisada(ModeloInmutable):
     stock_antes: NumeroFinito
     unidades_recibidas: NumeroFinito = Field(gt=0)
     documentos: tuple[CodigoObligatorio, ...] = Field(min_length=1)
-    """Las entradas que la hicieron saltar: el aviso solo cita documentos que existen."""
+    """Las entradas que la hicieron saltar o que se le sumaron: el aviso solo cita documentos que existen."""
+    llegada: NaiveDatetime
+    """Cuándo entró en el aviso: la tienda no puede responder antes, y el contador la necesita."""
 
 
 class LineaPeticion(ModeloInmutable):
@@ -109,6 +111,10 @@ class Aviso(ModeloInmutable):
             raise ValueError(f"El aviso de {self.modelo} repite variantes: {', '.join(repetidas)}")
         if self.actualizado < self.creado:
             raise ValueError("Un aviso no se puede actualizar antes de crearse")
+        if self.creado != min(v.llegada for v in self.variantes):
+            raise ValueError("Un aviso se crea con la primera llegada de sus variantes")
+        if any(v.llegada > self.actualizado for v in self.variantes):
+            raise ValueError("Una variante no puede llegar después de la última actualización del aviso")
         respondidas = [ref for r in self.respuestas for ref in r.variantes]
         if ajenas := sorted(set(respondidas) - set(refs)):
             raise ValueError(f"Hay respuestas a variantes que no están en el aviso: {', '.join(ajenas)}")
@@ -116,6 +122,9 @@ class Aviso(ModeloInmutable):
             raise ValueError(f"Variantes respondidas dos veces: {', '.join(dobles)}")
         if any(r.fecha < self.creado for r in self.respuestas):
             raise ValueError("Una respuesta no puede ser anterior al aviso")
+        llegada = {v.ref_interna: v.llegada for v in self.variantes}
+        if antes := sorted(ref for r in self.respuestas for ref in r.variantes if r.fecha < llegada[ref]):
+            raise ValueError(f"Respuestas anteriores a la llegada de: {', '.join(antes)}")
         return self
 
     def con_respuesta(self, respuesta: RespuestaTienda) -> "Aviso":
@@ -132,24 +141,37 @@ class Aviso(ModeloInmutable):
         return bool(self.pendientes)
 
 
-class Franja(ModeloInmutable):
-    """Una bajada acordada. Lo pedido hasta `hora_corte` baja a `hora_bajada`; lo de después, en la siguiente."""
+SABADO = 5
 
-    nombre: CodigoObligatorio
-    hora_corte: time
-    hora_bajada: time
 
-    @field_validator("hora_corte", "hora_bajada")
+class Calendario(ModeloInmutable):
+    """Cuándo se cierran las listas de bajada de la tienda (D-038).
+
+    La tienda abre de lunes a viernes y los sábados de `sabados_abiertos`; los festivos cierra. Cada día de
+    apertura cierra su lista a `hora_cierre` y el almacén la baja a la mañana siguiente de apertura. La víspera de
+    un sábado abierto, la lista se cierra a `hora_cierre_vispera_sabado` y se prepara esa misma tarde.
+    """
+
+    hora_cierre: time = time(20, 0)
+    hora_cierre_vispera_sabado: time = time(18, 0)
+    sabados_abiertos: frozenset[date] = frozenset()
+    festivos: frozenset[date] = frozenset()
+
+    @field_validator("hora_cierre", "hora_cierre_vispera_sabado")
     @classmethod
     def _sin_zona_horaria(cls, hora: time) -> time:
         if hora.tzinfo is not None:
-            raise ValueError("las horas de una franja van sin zona horaria")
+            raise ValueError("las horas del calendario van sin zona horaria")
         return hora
 
     @model_validator(mode="after")
-    def _corte_antes_de_bajar(self) -> Self:
-        if self.hora_corte >= self.hora_bajada:
-            raise ValueError(f"La franja «{self.nombre}» tiene que tener la hora de corte antes de la de bajada")
+    def _comprobar_fechas(self) -> Self:
+        if no_sabados := sorted(d for d in self.sabados_abiertos if d.weekday() != SABADO):
+            raise ValueError(f"Un sábado abierto tiene que ser sábado: {', '.join(map(str, no_sabados))}")
+        if a_la_vez := sorted(self.sabados_abiertos & self.festivos):
+            raise ValueError(f"Un día no puede ser festivo y sábado abierto: {', '.join(map(str, a_la_vez))}")
+        if self.hora_cierre_vispera_sabado > self.hora_cierre:
+            raise ValueError("La víspera de un sábado abierto no puede cerrar la lista más tarde que un día normal")
         return self
 
 
@@ -162,10 +184,13 @@ class LineaBajada(ModeloInmutable):
 
 
 class ListaBajada(ModeloInmutable):
-    """Lo que el almacén baja a la tienda en una franja de un día. Las peticiones de una misma variante se suman."""
+    """La lista de un día y una familia, como las de la tienda (D-038). Las peticiones de una variante se suman.
 
-    fecha: date
-    franja: CodigoObligatorio
+    `dia` es el día en que se cierra la lista; cuándo se baja lo dice el calendario.
+    """
+
+    dia: date
+    familia: CodigoObligatorio
     lineas: tuple[LineaBajada, ...]
 
     @model_validator(mode="after")

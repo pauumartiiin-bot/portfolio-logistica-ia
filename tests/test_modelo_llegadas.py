@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from comun.modelo import Articulo
 from demos.demo_03_aviso_llegadas.modelo import (
     Aviso,
-    Franja,
+    Calendario,
     LineaBajada,
     LineaPeticion,
     ListaBajada,
@@ -31,6 +31,7 @@ def _variante(ref: str = "CHQ-M-NEG", **cambios) -> VarianteAvisada:
         "stock_antes": 0,
         "unidades_recibidas": 6,
         "documentos": ("WH/IN/00042",),
+        "llegada": LLEGADA,
     }
     return VarianteAvisada(**(datos | cambios))
 
@@ -221,6 +222,28 @@ def test_una_respuesta_no_puede_ser_anterior_al_aviso():
         _aviso(respuestas=(_respuesta(fecha=datetime(2026, 11, 20, 7, 0)),))
 
 
+def test_una_respuesta_no_puede_ser_anterior_a_la_llegada_de_su_variante():
+    tarde = datetime(2026, 11, 20, 13, 0)
+    variantes = (_variante("CHQ-M-NEG"), _variante("CHQ-L-NEG", talla="L", llegada=tarde))
+    a_la_l = _respuesta(variantes=("CHQ-L-NEG",), lineas=(LineaPeticion(ref_interna="CHQ-L-NEG", cantidad=1),))
+
+    with pytest.raises(ValidationError, match="CHQ-L-NEG"):
+        _aviso(variantes=variantes, actualizado=tarde, respuestas=(a_la_l,))
+
+
+def test_un_aviso_se_crea_con_la_primera_llegada_de_sus_variantes():
+    with pytest.raises(ValidationError, match="primera llegada"):
+        _aviso(creado=datetime(2026, 11, 20, 8, 0))
+
+
+def test_un_aviso_no_puede_tener_una_variante_que_llega_despues_de_su_ultima_actualizacion():
+    tarde = datetime(2026, 11, 20, 13, 0)
+    variantes = (_variante("CHQ-M-NEG"), _variante("CHQ-L-NEG", talla="L", llegada=tarde))
+
+    with pytest.raises(ValidationError, match="actualiz"):
+        _aviso(variantes=variantes)
+
+
 def test_el_aviso_no_cambia_al_responder_sino_que_se_crea_otro():
     aviso = _aviso()
     respondido = aviso.con_respuesta(_respuesta())
@@ -250,24 +273,34 @@ def test_una_variante_sin_talla_o_color_no_vale():
         _variante(color="")
 
 
-# --- Franjas y lista de bajada
+# --- Calendario y lista de bajada
 
 
-def test_una_franja_tiene_su_hora_de_corte_antes_de_bajar():
-    franja = Franja(nombre="Primera hora", hora_corte=time(9, 30), hora_bajada=time(10, 0))
+def test_el_calendario_cierra_a_las_20_y_a_las_18_la_vispera_de_un_sabado_abierto():
+    calendario = Calendario()
 
-    assert franja.hora_corte < franja.hora_bajada
-
-
-@pytest.mark.parametrize("corte", [time(10, 30), time(10, 0)])
-def test_una_franja_tiene_que_cortar_antes_de_bajar(corte):
-    with pytest.raises(ValidationError, match="corte"):
-        Franja(nombre="Mal", hora_corte=corte, hora_bajada=time(10, 0))
+    assert calendario.hora_cierre == time(20, 0)
+    assert calendario.hora_cierre_vispera_sabado == time(18, 0)
 
 
-def test_una_franja_no_admite_horas_con_zona_horaria():
+def test_un_sabado_abierto_tiene_que_ser_sabado():
+    with pytest.raises(ValidationError, match="sábado"):
+        Calendario(sabados_abiertos=frozenset({date(2026, 12, 4)}))
+
+
+def test_un_dia_no_puede_ser_festivo_y_sabado_abierto_a_la_vez():
+    with pytest.raises(ValidationError, match="festivo"):
+        Calendario(sabados_abiertos=frozenset({date(2026, 12, 5)}), festivos=frozenset({date(2026, 12, 5)}))
+
+
+def test_la_vispera_de_un_sabado_abierto_no_puede_cerrar_mas_tarde_que_un_dia_normal():
+    with pytest.raises(ValidationError, match="víspera"):
+        Calendario(hora_cierre_vispera_sabado=time(21, 0))
+
+
+def test_las_horas_del_calendario_van_sin_zona_horaria():
     with pytest.raises(ValidationError, match="zona horaria"):
-        Franja(nombre="Mal", hora_corte=time(9, 30, tzinfo=timezone.utc), hora_bajada=time(10, 0))
+        Calendario(hora_cierre=time(20, 0, tzinfo=timezone.utc))
 
 
 def _linea_bajada(ref: str = "CHQ-M-NEG", **cambios) -> LineaBajada:
@@ -275,20 +308,20 @@ def _linea_bajada(ref: str = "CHQ-M-NEG", **cambios) -> LineaBajada:
     return LineaBajada(**(datos | cambios))
 
 
-def test_una_lista_de_bajada_es_de_una_fecha_y_una_franja():
-    lista = ListaBajada(fecha=date(2026, 11, 20), franja="Primera hora", lineas=(_linea_bajada(),))
+def test_una_lista_de_bajada_es_de_un_dia_y_una_familia():
+    lista = ListaBajada(dia=date(2026, 11, 20), familia="Chaquetas", lineas=(_linea_bajada(),))
 
-    assert lista.franja == "Primera hora"
+    assert lista.familia == "Chaquetas"
     assert lista.lineas[0].cantidad == 3
 
 
 def test_una_lista_de_bajada_puede_estar_vacia():
-    assert ListaBajada(fecha=date(2026, 11, 20), franja="Primera hora", lineas=()).lineas == ()
+    assert ListaBajada(dia=date(2026, 11, 20), familia="Chaquetas", lineas=()).lineas == ()
 
 
 def test_una_lista_de_bajada_no_repite_variantes_porque_la_regla_las_suma():
     with pytest.raises(ValidationError, match="repite"):
-        ListaBajada(fecha=date(2026, 11, 20), franja="Primera hora", lineas=(_linea_bajada(), _linea_bajada()))
+        ListaBajada(dia=date(2026, 11, 20), familia="Chaquetas", lineas=(_linea_bajada(), _linea_bajada()))
 
 
 @pytest.mark.parametrize("cantidad", [0, 1.5])

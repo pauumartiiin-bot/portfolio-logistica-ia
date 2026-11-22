@@ -1,16 +1,16 @@
-﻿fecha;franja;modelo;ref_interna;talla;color;cantidad
-2026-11-16;Después de comer;CHI;CHI-M-NEG;M;Negro;2
-2026-11-16;Después de comer;CHI;CHI-L-NEG;L;Negro;2
-2026-11-17;Primera hora;CHV;CHV-M-NEG;M;Negro;2
-2026-11-17;Primera hora;CHV;CHV-L-NEG;L;Negro;2
-2026-11-17;Primera hora;CHV;CHV-XL-NEG;XL;Negro;1
-2026-11-17;Después de comer;GTV;GTV-M-NEG;M;Negro;3
-2026-11-18;Primera hora;CJA;CJA-S-BLA;S;Blanco;1
-2026-11-18;Después de comer;CHU;CHU-S-NEG;S;Negro;1
-2026-11-18;Después de comer;CHU;CHU-M-NEG;M;Negro;1
-2026-11-18;Después de comer;CHU;CHU-L-NEG;L;Negro;1
-2026-11-18;Después de comer;CHU;CHU-M-GRI;M;Gris;1
-2026-11-18;Después de comer;CHU;CHU-L-GRI;L;Gris;1
-2026-11-18;Después de comer;CHU;CHU-M-AZU;M;Azul;1
-2026-11-19;Después de comer;CIR;CIR-M-NEG;M;Negro;1
-2026-11-19;Después de comer;CIR;CIR-S-NEG;S;Negro;1
+﻿dia;familia;modelo;ref_interna;talla;color;cantidad
+2026-11-16;Chaquetas;CHI;CHI-M-NEG;M;Negro;2
+2026-11-16;Chaquetas;CHI;CHI-L-NEG;L;Negro;2
+2026-11-17;Chaquetas;CHV;CHV-M-NEG;M;Negro;2
+2026-11-17;Chaquetas;CHV;CHV-L-NEG;L;Negro;2
+2026-11-17;Chaquetas;CHV;CHV-XL-NEG;XL;Negro;1
+2026-11-17;Guantes;GTV;GTV-M-NEG;M;Negro;3
+2026-11-18;Cascos;CJA;CJA-S-BLA;S;Blanco;1
+2026-11-18;Chaquetas;CHU;CHU-M-AZU;M;Azul;1
+2026-11-18;Chaquetas;CHU;CHU-M-GRI;M;Gris;1
+2026-11-18;Chaquetas;CHU;CHU-L-GRI;L;Gris;1
+2026-11-18;Chaquetas;CHU;CHU-S-NEG;S;Negro;1
+2026-11-18;Chaquetas;CHU;CHU-M-NEG;M;Negro;1
+2026-11-18;Chaquetas;CHU;CHU-L-NEG;L;Negro;1
+2026-11-19;Cascos;CIR;CIR-S-NEG;S;Negro;1
+2026-11-19;Cascos;CIR;CIR-M-NEG;M;Negro;1
