@@ -540,3 +540,19 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - Si la carga se interrumpe con Ctrl+C, no avisa de que hay que restaurar la base.
   - Datos ficticios escritos por nosotros: las historias son las imaginadas, no las de una tienda real.
 
+## D-038 · Demo 03: cómo se hacen hoy las listas de bajada (explicado por Pau) · 2026-11-22
+- **Contexto:** D-034 suponía dos bajadas al día (primera hora y después de comer). Pau explicó el 22 de noviembre cómo funciona de verdad. Sustituye a las franjas de ejemplo de D-034 y a las tres preguntas abiertas de D-037.
+- **Cómo funciona hoy:**
+  - La tienda abre de lunes a viernes, el primer sábado de cada mes y algunos sábados más en Navidad.
+  - **Una lista al día:** la tienda la hace por la tarde, al cerrar, y el almacén la prepara y la baja a la mañana siguiente de apertura. La del viernes por la tarde se baja el lunes por la mañana.
+  - **Si el sábado se abre:** la lista del jueves por la tarde se prepara el viernes por la mañana, y el viernes por la tarde se preparan las listas para el sábado.
+  - **Una lista por sección de la tienda**, es decir, por familia (cascos, chaquetas…).
+  - Las listas las genera un algoritmo cuya lógica Pau no conoce todavía; lo va a preguntar.
+  - Los pedidos web siguen otro circuito (lo del viernes por la tarde y del sábado se prepara el lunes) y no entran en esta demo.
+- **Acordado:**
+  - Una entrada de una variante que ya está en un aviso pendiente **suma sus unidades** al aviso, aunque por sí sola no avisara. Si esa variante ya estaba respondida, no lo reabre.
+  - **Orden dentro de cada lista** (que ya es de una familia): modelo por orden alfabético de la descripción, color y talla en su orden natural (XS, S, M, L, XL, XXL; 40, 42, 44). Lo ideal sería ordenar por ubicación del almacén, pero aquí el stock está en una sola ubicación.
+- **Qué cambia en la demo:** lo que pide la tienda desde la PDA se suma a la lista del día de su familia, en vez de crear bajadas sueltas. Las franjas del modelo de la Fase 0 (corte y bajada el mismo día) no sirven: se sustituyen en la Fase 2 por un calendario de listas (hora de cierre, bajada a la mañana siguiente de apertura y sábados abiertos). Los datos de Odoo no cambian; solo las respuestas de la tienda y lo esperado del escenario, que no están en Odoo.
+- **Hipótesis de Claude, por confirmar:** si el algoritmo repone lo que se vende en la tienda, un artículo nuevo nunca entra en la lista porque no tiene ventas allí. Eso explicaría por qué la tienda se entera por los clientes, y es justo el hueco que cubre el aviso.
+- **Pendiente de Pau:** la hora a la que se cierra la lista; la hora de la bajada de la mañana; cuándo se cierra la lista del viernes cuando el sábado se abre; si hay festivos en los que no se baja; la lógica del algoritmo.
+
