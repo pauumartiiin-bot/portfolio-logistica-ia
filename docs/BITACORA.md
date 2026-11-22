@@ -12,6 +12,25 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-22 · Demo 03 · Fase 0 (terminada)
+- **Qué hicimos:**
+  - Añadir a `CLAUDE.md` la demo 03 (aviso de llegadas para tienda) y la web app que simula una PDA, de la que la demo 03 es el primer módulo.
+  - Comprobar qué trae Odoo 20 Community de serie (reglas de automatización, actividades, reglas de reabastecimiento, lotes de transferencias) y qué cubre la gestión de alertas de SAP Business One según la documentación pública.
+  - Elegir la tecnología de la web app.
+  - Crear la base `motodemo03` desde la copia limpia.
+  - Escribir el modelo de la demo (avisos por modelo, respuestas de la tienda, franjas y listas de bajada) y `Articulo.familia` en el común, con los tests primero.
+  - Renovar las seis API keys: lectura y carga en cada una de las tres bases. Pau desactivó el planificador en `motodemo03` y borró las claves viejas.
+- **Resultado:** 48 tests nuevos y 606 en total, con Odoo en marcha. `probar_conexion.py` y la verificación de la carga de la demo 02 dan «todo correcto» con las claves nuevas. Cada clave funciona solo en su base y con su usuario: Odoo confirma que la de lectura no podría crear una recepción y la de carga sí.
+- **Decisiones:** D-033 a D-036 en `DECISIONES.md`. La tecnología es FastAPI + Jinja2 + HTMX con SQLite, por instalar en la Fase 3. Las reglas por defecto las propuso Claude y quedaron aprobadas con el plan: variante nueva, devoluciones de cliente sin aviso, reapertura solo con las variantes nuevas y franjas de ejemplo.
+- **Errores y cómo se resolvieron:**
+  - Docker Desktop estaba cerrado: Claude lo abrió y arrancó los contenedores.
+  - Una consulta a PostgreSQL se quedó colgada y pasó a segundo plano por cómo iban las comillas dentro de `sh -c`. Se resolvió pasando la consulta en un archivo.
+  - La revisión de código del modelo no encontró nada crítico, pero sí dos fallos altos: un «lo pido» podía dejar una variante respondida sin cantidad, y responder con `model_copy` no volvía a comprobar el aviso. Se corrigieron con sus tests, junto con los medios (cantidades de formulario, franjas, variantes repetidas).
+  - **API keys, 401 en todo.** En las líneas de `motodemo` del `.env` estaban la clave vieja y la nueva juntas. Las de `motodemo02` y `motodemo03` estaban pegadas, pero sin guardar. Claude lo localizó sin ver los valores, probando cada clave contra cada base. Dejó solo la nueva en las líneas de `motodemo` y Pau guardó el resto.
+- **Qué he aprendido:** las bases copiadas comparten usuarios, pero cada una guarda sus propias claves. Al pegar una clave hay que sustituir la vieja, no añadirla, y guardar. Conceptos nuevos en `APRENDIZAJE.md`: alertas de SAP Business One, reglas de automatización y actividades de Odoo, reglas de reabastecimiento, duración de las claves, HTTP 401 y `model_copy`.
+- **Tiempo invertido:** 2 h 12 min, de 15:18 a 17:30. Criterio acordado el 14 nov: desde el primer mensaje del día hasta el cierre, con las horas de la conversación. Dentro hay dos huecos sin mensajes, que se cuentan: de 15:51 a 16:43 (Pau en Odoo; las claves se crearon de 16:09 a 16:16) y de 16:44 a 17:18. Si no se contaran, serían unos 46 min de conversación.
+- **Siguiente paso:** plan de la Fase 1 de la demo 03 (datos ficticios con familias, stock previo variado, artículos nuevos y entradas en varios días; en CSV y en `motodemo03`), pendiente de confirmar. Las API keys caducan el 22 de diciembre.
+
 ## 2026-11-18 · Demo 02 · Fase 5 (terminada)
 - **Qué hicimos:**
   - Construir la pantalla de la demo 02 (`app.py`) con tres vistas: oficina (previsión, resumen, historial y hoja de recuento ciega para descargar), recuento desde el móvil y resultado con validación.

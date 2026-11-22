@@ -221,3 +221,28 @@ Quien cuenta no ve la cifra del sistema, para que no influya en lo que cuenta (�
 
 ### La herramienta no elige
 Cuando dos explicaciones son igual de buenas, se enseñan las dos y decide la persona. En la pantalla eso incluye no dejar ninguna opción marcada por defecto: si no, un clic distraído elige por ella.
+
+### Alertas de usuario (SAP Business One)
+Una consulta guardada que SAP ejecuta con una frecuencia (minutos, horas, días…) y que avisa a unos usuarios de SAP si devuelve filas. No tiene estado: se repite mientras la consulta siga devolviendo filas. Según la documentación pública, sin probar en el SAP real. En Odoo, lo más parecido son las reglas de automatización.
+
+### Alerta de desviación del stock mínimo (SAP Business One)
+Alerta predefinida que salta al dar salida a un artículo por debajo del mínimo de su ficha. Avisa al sacar material, no al darle entrada, así que no sirve para el aviso de llegadas. Según la documentación pública.
+
+### Reglas de automatización (Odoo)
+Módulo `base_automation`, que viene en Community pero no está instalado en las bases de prácticas. Lanza una acción (crear una actividad, enviar un correo, llamar a un webhook) cuando un registro cambia, por ejemplo cuando una recepción pasa a «hecho». Equivalencia en SAP Business One: alertas de usuario, más el SDK o la Service Layer para lo que no cubren.
+
+### Actividades (Odoo)
+Tareas asignadas a una persona sobre un registro, como una recepción o un producto. La barra superior cuenta las pendientes. Es lo más parecido de serie al número en rojo de la PDA, pero sin respuesta con cantidades. Equivalencia en SAP Business One: actividades (OCLG).
+
+### Reglas de reabastecimiento (Odoo)
+`stock.warehouse.orderpoint`: mínimo y máximo por producto y ubicación, pensados para proponer compras. Equivalencia en SAP Business One: stock mínimo y máximo por almacén en los datos de almacén del artículo (OITW). En la demo 03, el mínimo va por familia y es de la herramienta, no del ERP.
+
+### Duración de las API keys (Odoo)
+Cada grupo de usuarios tiene un tope de días; el de usuario interno es de 90. La pantalla solo ofrece las duraciones que caben en ese tope: «1 día» y «1 mes», porque «1 año» lo supera. Las claves se guardan en cada base de datos, así que una base copiada de otra arrastra las mismas claves hasta que se cambian.
+
+### HTTP 401
+Respuesta de un servidor que dice «no sé quién eres»: la clave falta, está mal o ha caducado. Es distinto del 403, que dice «sé quién eres, pero no puedes hacer esto».
+
+### `model_copy` en pydantic
+Copia un modelo cambiando campos, pero **sin volver a validarlo**. Para crear una versión nueva de un objeto inmutable y que se compruebe, hay que construirlo otra vez (`model_validate`); en la demo 03 lo hace `Aviso.con_respuesta`.
+

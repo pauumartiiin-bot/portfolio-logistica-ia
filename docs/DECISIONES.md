@@ -206,6 +206,7 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Sin comprobar:** si Odoo valida el dígito de control del EAN al guardarlo. En el modelo de producto no se ve esa validación.
 - **Estado de los datos:** las 32 variantes tienen código de barras. La Fase 1 tendrá que crear artículos sin código (tipo A).
 - **API keys:** las dos caducan el 3 de diciembre de 2026 a las 00:00. Un usuario normal puede crear claves de hasta 90 días (`api_key_duration` del grupo de usuarios). No se prorrogan: se crea otra y se sustituye en `.env`. Con la clave caducada, el test de equivalencia falla (D-017).
+- **Corregido el 22 nov (D-036):** 90 días es el tope del grupo, pero la pantalla solo ofrece «1 día» y «1 mes»; «1 año» queda oculto porque supera el tope.
 
 ## D-021 · Demo de la PDA: modelo para leer la foto de la etiqueta · 2026-11-12
 - **Estado:** la demo de la PDA se canceló (D-022). Se conserva como referencia por si otra demo lee imágenes.
@@ -506,3 +507,12 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - Una respuesta no repite variantes; talla y color no pueden ir vacíos; una franja tiene que cortar antes de bajar (no a la misma hora) y sus horas van sin zona horaria.
   - **Sin cambiar, a propósito:** `pendientes` es una propiedad y no sale al convertir el aviso a JSON; si la web app lo necesita, se cambia en la Fase 3. Los códigos aceptan espacios en blanco, porque cambiarlo tocaría el modelo común de las demos 01 y 02. Las unidades recibidas siguen siendo decimales, como el resto de cantidades del ERP.
 - **Comprobado:** 48 tests nuevos; los 558 anteriores siguen pasando con Odoo en marcha (606 en total).
+
+## D-036 · Claves de Odoo renovadas: una pareja por base · 2026-11-22
+- **Contexto:** las claves del 3 nov caducaban el 3 de diciembre. `motodemo02` y `motodemo03` salieron de la copia limpia y compartían esas mismas claves con `motodemo`.
+- **Hecho:** Pau creó dos claves (lectura y carga) en cada base, borró las viejas y desactivó el planificador en `motodemo03`. Ahora cada clave funciona solo en su base. Se comprobó sin ver los valores: cada una se probó contra las tres bases y se preguntó a Odoo, sin escribir nada, si podía crear una recepción (lectura no, carga sí).
+- **Duración (opciones):** «1 mes», lo que ofrece la pantalla con el tope de 90 días del grupo de usuario interno, o subir ese tope a 365 días en cada base para que aparezca «1 año».
+- **Elección:** «1 mes». Las nuevas caducan el 22 de diciembre de 2026, en plena Fase 4–5 de la demo 03.
+- **Por qué:** no cambia la configuración de seguridad de Odoo. Subir el tope sería razonable en un entorno local con datos ficticios, pero en una empresa real convienen claves cortas.
+- **Corrige D-020:** decía «hasta 90 días». Es el tope, pero la pantalla no lo ofrece.
+
