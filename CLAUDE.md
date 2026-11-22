@@ -53,6 +53,8 @@ portfolio-logistica-ia/
       evaluacion.py
       README.md              # ficha de portfolio de la demo
     demo_02_conciliacion_negativos/  # reglas (historial, conciliacion, cruces, recuento, registro), resumen, ia, evaluaciones
+    demo_03_aviso_llegadas/  # reglas del aviso, estados, lista de bajada, evaluación (estructura en la Fase 0)
+  app_pda/                   # web app que simula una PDA: un módulo por demo (Llegadas; Recuento en enero)
   docs/
     BITACORA.md
     DECISIONES.md
@@ -235,6 +237,77 @@ Métricas: cuántos artículos quedan explicados antes del recuento y después; 
 
 Hitos orientativos: fases 0–3 hacia el 26 de noviembre de 2026, antes de la temporada alta; fases 4–5 en diciembre, al ritmo que permita.
 
+## Demo 03 · Aviso de llegadas para tienda
+
+Vive en `demos/demo_03_aviso_llegadas/`, sobre el mismo modelo común, y es el **primer módulo de la web app de la PDA** (sección siguiente). Las demos 01 y 02 están cerradas: sus tests tienen que seguir pasando en todo momento.
+
+### Caso real (anonimizado)
+La tienda no se entera a tiempo del material nuevo que llega al almacén:
+- Antes avisaba la oficina, pero lleva meses sin hacerlo. El almacén, con tanta entrada, tampoco suele comentarlo.
+- La tienda se entera por los clientes: alguien enseña en el móvil un producto de la web que no está en la tienda.
+- Entonces la tienda pide al almacén, a media mañana o a primera hora de la tarde, que baje «3 por talla y color» de ese modelo, justo cuando el almacén está hasta arriba. Una o dos personas tienen que dejar lo que hacen.
+- En la tienda hay que quitar bolsas, poner alarmas y colocar, sin haberlo previsto.
+
+**Dos dolores:** la información (la tienda no sabe lo que llega) y la organización (las bajadas llegan sueltas y en el peor momento).
+
+**Fuera del alcance, a propósito:** el stock del almacén y el de la tienda están **unificados** en el ERP, que no sabe qué hay en la tienda. Dividir ese stock no se propone en esta demo.
+
+### Qué hace la herramienta
+| Pieza | Qué hace | Capa |
+|---|---|---|
+| Disparador | Al validarse una entrada: artículo **nuevo** (su primera entrada) o **reposición** de una variante cuyo stock total antes de la entrada era 0 o menor que el mínimo (5 por defecto, ajustable por familia de producto) | Regla |
+| Aviso | Uno por **modelo**, no por variante, con las tallas y colores afectados desplegados. Si llegan dos entradas del mismo modelo, se actualiza el aviso, no se duplica | Regla |
+| Número en rojo | En la pantalla de inicio de la PDA, cuenta los modelos pendientes de revisar | Interfaz |
+| Respuesta de la tienda | «Lo pido» (con cantidades por talla y color), «ya lo tengo» o «no lo quiero». El número baja. Como el ERP no sabe qué hay en la tienda, esta respuesta completa lo que el sistema no sabe | Persona |
+| Lista de bajada | Las peticiones se juntan en una lista para el almacén por franja horaria acordada (por ejemplo, primera hora y después de comer), en lugar de llegar sueltas. Lo pedido fuera de franja pasa a la siguiente | Regla |
+| Resumen del día (opcional) | Una frase para la tienda: «Han llegado 3 modelos nuevos de chaqueta y reposición de 2 cascos» | IA, opcional |
+
+La IA aquí es secundaria y opcional: el aviso es una regla. Debe quedar explicado así en la ficha de la demo.
+
+**Regla 3 intacta:** nada se escribe en el ERP. El estado de los avisos y las peticiones vive fuera del ERP (SQLite local, fuera de Git) y la lista de bajada se puede imprimir o exportar.
+
+### Regla, IA y persona
+| Pieza | Qué hace |
+|---|---|
+| Regla (casi todo) | Detectar entradas validadas; decidir si es «nuevo» o «reposición» con el stock de antes y el mínimo de la familia; agrupar por modelo; actualizar el aviso sin duplicarlo; contar los pendientes; repartir las peticiones por franja |
+| IA (opcional) | Resumen del día en una frase, con el mismo control que en las demos 01 y 02: las cifras y los modelos los pone el código |
+| Persona | La tienda responde a cada aviso y pide cantidades; el almacén prepara la lista de bajada y la marca como bajada |
+
+### Casos de evaluación (mínimo)
+1. Artículo nuevo (primera entrada): aviso de tipo «nuevo».
+2. Reposición de una variante que estaba a 0.
+3. Reposición de una variante que estaba en 3 (por debajo del mínimo de 5).
+4. Entrada de una variante que ya tenía 8: sin aviso.
+5. Un modelo en 6 tallas y 3 colores: un solo aviso, con las variantes desplegadas.
+6. Dos entradas del mismo modelo el mismo día: el aviso se actualiza, no se duplica.
+7. Familia con un mínimo distinto (por ejemplo, cascos con mínimo 2).
+8. La tienda responde «ya lo tengo»: el número baja y no va a la lista de bajada.
+9. La tienda responde «lo pido» con cantidades: aparece en la lista de bajada de su franja.
+10. Petición fuera de franja: pasa a la siguiente.
+11. Entrada que no es de proveedor (por ejemplo, una devolución de cliente): no es «nuevo»; si avisa, lo decide Pau.
+12. Día sin entradas que cumplan el disparador: número a 0 y sin avisos inventados.
+
+Métricas: avisos que llegan antes de que pregunte un cliente; peticiones sueltas frente a bajadas planificadas; tiempo desde la entrada hasta que el material está en la tienda.
+
+### Fases (una cada vez, con parada para probar)
+- **Fase 0 · Diseño y comprobaciones.** Qué trae Odoo 20 Community de serie (actividades, avisos, reglas de automatización) y qué no; qué se sabe, por documentación pública, de la gestión de alertas de SAP Business One y qué no cubre; qué base de Odoo usar y cómo detectar en solo lectura las entradas validadas y el stock de antes; tecnología de la web app; carpetas `demos/demo_03_aviso_llegadas/` y `app_pda/`; ampliaciones del modelo común (por ejemplo `Aviso`, `PeticionTienda`, `ListaBajada`). Recordar las API keys, que caducan el 3 dic.
+- **Fase 1 · Datos ficticios.** Catálogo con familias (cascos, chaquetas, pantalones, guantes), stock previo variado (0, por debajo del mínimo y por encima), artículos nuevos y entradas repartidas en varios días. En CSV y en Odoo.
+- **Fase 2 · Reglas, sin IA.** Disparador, agrupación por modelo, estados del aviso, contador y lista de bajada por franja. Con tests.
+- **Fase 3 · Web app de la PDA.** Inicio con el número en rojo, lista de avisos, detalle por modelo, respuesta de la tienda y vista del almacén. Con tests de interfaz y probada en el móvil de Pau.
+- **Fase 4 · Adaptador de Odoo.** Detectar entradas validadas y stock previo por variante en solo lectura; mismo resultado que con el CSV (test de equivalencia).
+- **Fase 5 · Resumen opcional con IA y portfolio.** Ficha de la demo, capturas desde el móvil, guion del vídeo, propuesta de una página (si la gestión de alertas de SAP sirve, el primer nivel es configurarla) y logros.
+
+Hitos: se fijan al aprobar el plan de la Fase 0.
+
+## Web app de la PDA
+
+Una web app que simula una PDA y reúne los módulos de las demos. Vive en `app_pda/`. Nace con la demo 03 y en enero recibe el recuento de la demo 02 como segundo módulo, así que tiene que nacer preparada para varias secciones.
+- **Diseño propio**, para una pantalla de PDA o móvil (unos 360–480 px de ancho), con botones grandes y legibles con guantes. Es un «prototipo de PDA» con nombre y aspecto ficticios: **no imita la aplicación de SAP ni la imagen de ninguna empresa real**.
+- **Pantalla de inicio con secciones:** «Llegadas», con su número en rojo; un hueco preparado para «Recuento» (demo 02); y una vista para el almacén con la lista de bajada.
+- **Tecnología:** Python, para reutilizar el modelo común y los adaptadores. Propuesta de Pau: FastAPI con páginas HTML para el móvil y quizá HTMX. Se decide en la Fase 0 de la demo 03, comparada con alguna alternativa y según el nivel de Pau: el objetivo es aprender cómo funciona una web app de verdad, no solo que funcione.
+- **Desde el móvil:** se abre desde el móvil de Pau en la misma red Wi-Fi para probarla. Solo la web app queda visible en la red local; Odoo sigue escuchando solo en `127.0.0.1`. Sin datos reales y nunca expuesta fuera de casa.
+- **Misma regla 3:** la web app nunca escribe en el ERP. Su estado propio (avisos, respuestas, peticiones) va en un archivo local fuera de Git.
+
 ## Estado actual
 - Demo 01 · Fase 0: terminada el 3 nov (Odoo 20 Community en local, JSON-2 comprobado). Alcance ampliado el 3 nov a verificación en cadena (pedido, albarán, entrada y stock).
 - Demo 01 · Fase 1: terminada el 4 nov (generador, CSV y verificación contra Odoo; recepción a mano hecha, así que `PC-DEMO-008` ya no coincide con los CSV).
@@ -252,4 +325,5 @@ Hitos orientativos: fases 0–3 hacia el 26 de noviembre de 2026, antes de la te
 - Demo 02 · Fase 4: terminada el 17 nov (D-031). `leer_negativos` en el adaptador común, en solo lectura: mismo resultado desde Odoo que desde los CSV (431 movimientos campo a campo y las tres hojas en los dos momentos). Falla cerrada ante lo que no puede traducir sin riesgo. El lector va por 127.0.0.1: los tests de Odoo bajan de 65 a 14 s.
 - Demo 02 · Fase 5: terminada el 18 nov (D-032). Pantalla Streamlit con tres vistas (oficina, recuento desde el móvil y resultado con validación), IA solo bajo demanda, 27 tests de pantalla, capturas en `docs/capturas/demo02_*.png`, ficha de la demo, guion del vídeo (`docs/guion_video_demo02.md`) y propuesta (`docs/propuesta_mejora_demo02.md`). 558 tests con Odoo en marcha.
 - Pendiente: grabar los vídeos de las dos demos; medir el tiempo por hoja con hojas reales; decidir qué se publica en GitHub. Sigue abierto el caso 4: si la oficina conoce una devolución antes de registrarla.
-- Las API keys de Odoo caducan el 3 dic y son por base de datos: cuatro claves nuevas (lectura y carga en `motodemo` y en `motodemo02`); al crear las de `motodemo02`, sustituir las dos variables `..._NEGATIVOS` de `.env`.
+- Demo 03 · Aviso de llegadas para tienda · Fase 0: empezada el 22 nov. Es también el primer módulo de la web app de la PDA (`app_pda/`). Pendiente de que Pau apruebe el plan y la tecnología; sin código ni instalaciones.
+- Las API keys de Odoo caducan el 3 dic y son por base de datos: cuatro claves nuevas (lectura y carga en `motodemo` y en `motodemo02`); al crear las de `motodemo02`, sustituir las dos variables `..._NEGATIVOS` de `.env`. Si la demo 03 usa una base propia, dos claves más.
