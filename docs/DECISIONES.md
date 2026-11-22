@@ -607,5 +607,6 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - **Un solo proceso:** el cerrojo sirve con un servidor; con varios haría falta bloquear en la base de datos.
   - **Los avisos no caducan;** los de más de 7 días se marcan como «antiguo».
   - **Una familia con «/» en el nombre** no funcionaría en las direcciones de las bajadas; las del escenario no lo tienen.
-  - Falta probarla en un móvil real y en otros navegadores.
+  - Probada solo en el móvil de Pau y en el navegador del ordenador; falta probarla en otros navegadores.
+- **Prueba en el móvil de Pau (22 nov):** funciona en la Wi-Fi de casa y Pau la valida («va bien»). Para que cargara hicieron falta dos cosas de su lado: poner la red de Windows como privada y permitir Python en el firewall solo para redes privadas (había una regla antigua que lo permitía solo en públicas; ahora las públicas están desactivadas). La IP que se pone en el móvil es la del ordenador, no la del propio móvil.
 
