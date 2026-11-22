@@ -456,3 +456,53 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - Sin usuarios ni permisos: quien cuenta podría abrir la vista de oficina y ver la cifra del ERP.
   - El registro es un archivo local; en un uso real iría a una base de datos compartida.
   - Las capturas de móvil se hicieron con Edge sin ventana a 500 px de ancho, el mínimo que admite; no en un móvil real.
+
+## D-033 · Demo 03: qué trae Odoo 20 Community y qué cubre la gestión de alertas de SAP Business One · 2026-11-22
+- **Contexto:** no se construye lo que el ERP ya hace. Comprobado en la instalación local (código de los módulos y consultas de solo lectura a las bases) y, para SAP, solo con documentación pública: nunca el SAP real.
+- **Odoo 20 Community, lo que ya trae:**
+  - **Reglas de automatización** (`base_automation`): disparadores como «el estado pasa a», «al crear» o «al modificar», con acciones como crear una actividad, enviar un correo o llamar a un webhook. Viene en Community pero **no está instalado** en las bases de prácticas.
+  - **Actividades** (`mail.activity`): las recepciones y los productos admiten tareas asignadas a una persona, y la barra superior enseña un contador de actividades pendientes.
+  - **Reglas de reabastecimiento** (`stock.warehouse.orderpoint`): mínimo por producto y ubicación, pensado para comprar. Equivale al stock mínimo por almacén de SAP (OITW). Hay 0 en las bases.
+  - **Lotes de transferencias** (`stock.picking.batch`), dentro del módulo de Inventario.
+  - **Categorías de producto**: hoy solo existen las de serie («Bienes», «Servicios», «Expenses»).
+- **Odoo, lo que no trae:** un aviso agrupado por modelo; la respuesta de la tienda con cantidades («lo pido», «ya lo tengo», «no lo quiero»); la lista de bajada por franja. Una regla de automatización avisaría por recepción, no por modelo, y escribiría en Odoo.
+- **SAP Business One, según la documentación pública:**
+  - La alerta predefinida de **desviación del stock mínimo** salta al dar **salida** por debajo del mínimo: el momento contrario al de esta demo.
+  - Las **alertas de usuario** son una consulta guardada con una frecuencia (minutos, horas, días…) y unos destinatarios, que tienen que ser usuarios de SAP (mensaje interno, correo o SMS). Saltan si la consulta devuelve filas. Una consulta sobre las entradas de mercancía (OPDN y PDN1) cruzada con el diario de almacén (OINM) cubriría el disparador.
+  - **No cubre:** el estado de cada aviso (la alerta se repite mientras la consulta devuelva filas; hay que acotarla por fechas), la respuesta de la tienda, el contador de pendientes ni la lista de bajada. La tienda necesitaría usuario de SAP.
+- **Elección:** en la propuesta, el **primer nivel** es configurar una alerta de usuario en SAP (o una regla de automatización en Odoo). La herramienta aporta lo que viene después del aviso: agrupar, responder, contar y planificar la bajada.
+- **Sin comprobar:** el comportamiento de las alertas en la versión de SAP de la empresa; que la regla de automatización de Odoo salte una sola vez al validar una recepción (el estado es calculado).
+
+## D-034 · Demo 03: tecnología de la web app, base de datos y reglas acordadas · 2026-11-22
+- **Contexto:** la demo 03 es el primer módulo de una web app que simula una PDA. Pau aprobó el plan de la Fase 0 el 22 de noviembre; las propuestas de Claude quedan como reglas por defecto, ajustables.
+- **Tecnología (opciones):** Streamlit, Flask + Jinja2 + HTMX, FastAPI + Jinja2 + HTMX, o una SPA con React o Vue.
+- **Elección: FastAPI + Jinja2 + HTMX, con SQLite de la librería estándar.**
+  - **Por qué:** FastAPI valida con pydantic, como el modelo común; las rutas y los formularios se ven, así que se aprende cómo funciona una web de verdad (petición, ruta, plantilla, respuesta); los tests de interfaz van sin navegador con `TestClient`; HTMX es un solo archivo y evita casi todo el JavaScript. Funciones normales, sin `async`, para no añadir conceptos.
+  - **Descartadas:** Streamlit (reejecuta el script entero, no controla el HTML ni las direcciones y cuesta tener a la tienda y al almacén a la vez); Flask (válida, pero la validación con pydantic sería a mano); React o Vue (otro lenguaje y un paso de compilación).
+  - **SQLite sin ORM:** para aprender SQL y no añadir dependencias.
+  - **Por instalar en la Fase 3**, con el OK de Pau: `fastapi`, `uvicorn`, `jinja2`, `python-multipart` y el archivo de HTMX en `app_pda/estaticos/` (sin CDN).
+- **Base de datos `motodemo03`**, creada el 22 de noviembre desde la copia limpia. Cargar entradas en `motodemo` o `motodemo02` rompería sus tests de equivalencia (en la 02 se comparan 431 movimientos campo a campo). Trae activa la tarea «Procurement: run scheduler» (D-027) y las claves de la copia limpia, que caducan el 3 de diciembre.
+- **Reglas por defecto:**
+  - **Variante nueva:** una talla o color que entra por primera vez de un modelo que ya existía es «variante nueva», dentro del aviso del modelo.
+  - **Origen de la entrada (caso 11):** las compras a proveedor y los traspasos que llegan de franquicias pueden avisar; las devoluciones de cliente no, porque necesitan revisión antes de volver a la venta.
+  - **Aviso ya respondido:** una entrada nueva del mismo modelo lo reabre solo con las variantes que no se habían respondido; el número vuelve a subir.
+  - **Franjas:** cada una con hora de corte y hora de bajada. Ejemplo hasta saber las reales: pedidos hasta las 9:30 bajan a las 10:00, y hasta las 15:30 bajan a las 16:00. Lo pedido después del último corte va a la primera franja del día siguiente.
+  - **Mínimo:** 5 por defecto, configurable por familia en la demo, no en el ERP.
+- **Exposición en la red:** solo la web app escucha en la red local, para probarla desde el móvil; Odoo sigue en `127.0.0.1`. Sin usuarios ni contraseñas y con datos ficticios: aceptable en la Wi-Fi de casa, nunca fuera. La primera vez, Windows preguntará si permite Python en redes privadas: lo decide Pau.
+- **Hitos orientativos:** fases 0–2 hacia el 29 de noviembre; la 3, hacia el 6 de diciembre; la 4 y la 5, a mediados de diciembre.
+
+## D-035 · Demo 03: ampliación del modelo · 2026-11-22
+- **Contexto:** la demo necesita la familia de cada artículo, y la web app tiene que guardar avisos, respuestas y listas de bajada.
+- **Elección:**
+  - **Modelo común:** solo `Articulo.familia`, opcional. Es lo único que entrega un adaptador; las demos 01 y 02 no cambian.
+  - **Modelo de la demo** (`demos/demo_03_aviso_llegadas/modelo.py`): `Aviso` (uno por modelo, con sus `VarianteAvisada` y sus respuestas), `RespuestaTienda` (con `LineaPeticion` si es «lo pido»), `Franja` y `ListaBajada`. No van en el común porque no los entrega ningún adaptador: los producen las reglas y los guarda la web app, igual que los veredictos de la demo 02 (D-025).
+  - **Sin modelo propio para «entrada validada»:** el disparador usa `MovimientoStock`, que ya tiene fecha, tipo, documento y cantidad. El stock de antes de una entrada es el stock actual menos los movimientos hechos desde ella, incluida; no necesita punto de partida, a diferencia de la demo 02.
+  - **Inmutable:** responder crea un aviso nuevo con la respuesta añadida.
+- **Qué rechaza el modelo:** un aviso sin variantes o con variantes repetidas; actualizado antes de crearse; respuestas a variantes que no están, repetidas o anteriores al aviso; «lo pido» sin cantidades y «ya lo tengo» con ellas; cantidades no enteras o no positivas; una franja que corta después de bajar; una lista de bajada con variantes repetidas (la regla las suma).
+- **Tras la revisión de código** (ningún fallo crítico; dos altos y varios medios, corregidos con sus tests):
+  - «Lo pido» podía responder a dos variantes y dar cantidad solo a una: la otra quedaba respondida sin cantidad y desaparecía de las pendientes. Ahora cada variante de un «lo pido» necesita su cantidad; si la tienda quiere una y no otra, son dos respuestas.
+  - Responder con `model_copy` no volvía a comprobar el aviso. Ahora se responde con `Aviso.con_respuesta`, que lo comprueba entero.
+  - Las cantidades aceptan «3», que es lo que envía un formulario, y rechazan 2,5 y `True` (pydantic convertía `True` en 1).
+  - Una respuesta no repite variantes; talla y color no pueden ir vacíos; una franja tiene que cortar antes de bajar (no a la misma hora) y sus horas van sin zona horaria.
+  - **Sin cambiar, a propósito:** `pendientes` es una propiedad y no sale al convertir el aviso a JSON; si la web app lo necesita, se cambia en la Fase 3. Los códigos aceptan espacios en blanco, porque cambiarlo tocaría el modelo común de las demos 01 y 02. Las unidades recibidas siguen siendo decimales, como el resto de cantidades del ERP.
+- **Comprobado:** 48 tests nuevos; los 558 anteriores siguen pasando con Odoo en marcha (606 en total).

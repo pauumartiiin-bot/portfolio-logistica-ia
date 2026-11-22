@@ -100,6 +100,8 @@ class Articulo(ModeloInmutable):
     proveedor: str | None = None
     modelo: str | None = None
     """Agrupa las variantes de un mismo producto; sin él no se distingue «color distinto» de «otra línea»."""
+    familia: str | None = None
+    """Tipo de producto (cascos, chaquetas…). La demo 03 le asocia un stock mínimo; las demos 01 y 02 no la usan."""
 
 
 class Ubicacion(ModeloInmutable):

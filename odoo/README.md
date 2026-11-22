@@ -83,3 +83,20 @@ Invoke-Expression "$c start web"
 ### La tarea diaria de planificación
 
 Odoo ejecuta cada día «Procurement: run scheduler», que vuelve a reservar las líneas de las recepciones sin validar. En `motodemo` deshizo una línea que el generador de la demo 01 deja a 0 (D-027). En un entorno de prácticas sin reglas de reabastecimiento no aporta nada: se desactiva como administrador, con el modo desarrollador, en Ajustes → Técnico → Acciones planificadas. Está desactivada en las dos bases desde el 15 de noviembre; al restaurar una base desde la copia limpia vuelve a estar activa.
+
+## Base de la demo 03 (`motodemo03`)
+
+La demo 03 (aviso de llegadas para tienda) carga sus propias entradas. En `motodemo` o en `motodemo02` rompería los tests de equivalencia de las demos 01 y 02, así que usa otra base en los mismos contenedores (D-034). Se creó el 22 de noviembre desde la copia limpia, con los mismos comandos que `motodemo02` cambiando el nombre:
+
+```powershell
+$c = "docker compose --env-file .env -f odoo/docker-compose.yml"
+Invoke-Expression "$c cp odoo/copias/motodemo-limpia.dump db:/tmp/motodemo-limpia.dump"
+Invoke-Expression "$c exec -T db sh -c 'createdb -U `$POSTGRES_USER motodemo03 && pg_restore -U `$POSTGRES_USER -d motodemo03 --no-owner /tmp/motodemo-limpia.dump'"
+Invoke-Expression "$c exec -T web sh -c 'cp -r /var/lib/odoo/filestore/motodemo /var/lib/odoo/filestore/motodemo03'"
+```
+
+### Puesta en marcha
+
+1. **Tarea diaria de planificación.** Como administrador, con el modo desarrollador, desactivar «Procurement: run scheduler» en Ajustes → Técnico → Acciones planificadas (ver el apartado de abajo y D-027). Al crearla desde la copia limpia está activa.
+2. **API keys.** Entrando en `motodemo03` con cada usuario: Mi perfil → Seguridad de la cuenta → Nueva clave API. Guardarlas en `.env` como `ODOO_API_KEY_LECTURA_LLEGADAS` y `ODOO_API_KEY_CARGA_LLEGADAS`, y poner `ODOO_DB_LLEGADAS=motodemo03`. Mientras tanto, la base trae las claves de la copia limpia, que caducan el 3 de diciembre.
+3. **Carga y verificación.** Se añaden en la Fase 1.

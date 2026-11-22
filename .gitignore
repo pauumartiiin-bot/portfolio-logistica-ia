@@ -36,3 +36,7 @@ Desktop.ini
 
 # Decisiones registradas en la pantalla (datos locales)
 registros/
+
+# Estado de la web app de la PDA (avisos, respuestas y peticiones): local, fuera de Git
+app_pda/datos/
+*.sqlite3
