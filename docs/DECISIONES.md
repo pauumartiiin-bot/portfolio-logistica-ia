@@ -516,3 +516,27 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Por qué:** no cambia la configuración de seguridad de Odoo. Subir el tope sería razonable en un entorno local con datos ficticios, pero en una empresa real convienen claves cortas.
 - **Corrige D-020:** decía «hasta 90 días». Es el tope, pero la pantalla no lo ofrece.
 
+## D-037 · Demo 03: diseño del generador de datos ficticios (Fase 1) · 2026-11-22
+- **Contexto:** la Fase 1 pide un catálogo con familias, stock previo variado, artículos nuevos y entradas en varios días, en CSV y en Odoo, con los 12 casos de evaluación. Plan aprobado por Pau el 22 de noviembre.
+- **Elección:**
+  - **Una sola fuente:** `datos_ficticios/llegadas/escenario.py`, como en la demo 02 (D-028). De ahí salen los CSV y la carga en `motodemo03`.
+  - **Todo a mano, sin azar:** una compra inicial por modelo a primeros de septiembre y ventas repartidas hasta el 14 de noviembre, que dejan cada variante en el nivel de su caso (0, −2, 3, 5, 8…). La semana de evaluación va del lunes 16 al viernes 20 de noviembre.
+  - **Tamaño:** 8 modelos y 43 variantes en cuatro familias (cascos con mínimo 2; chaquetas, pantalones y guantes con 5), 26 documentos y 156 movimientos.
+  - **Lo esperado también va a mano:** los 7 avisos con sus variantes, tipo, stock de antes, unidades y documentos; las 6 listas de bajada; el contador en seis momentos. Es el examen de las reglas de la Fase 2, así que no se calcula con ellas. Los tests comprueban que el examen cuadra con los datos (stock de antes, unidades, tipos y contador).
+  - **Dos casos más:** el 13 (traspaso de una franquicia que repone una variante a 0) y el 14 (un aviso respondido que se reabre solo con un color nuevo), para probar las reglas de D-034.
+  - **Casos que distinguen una regla mal hecha** (tras la revisión de código): una venta posterior hace que «stock actual menos la entrada» dé 4 en el pantalón L, que tenía 6, así que una regla que no mire los movimientos de después daría un aviso falso; una petición justo a las 15:30, la hora de corte.
+  - **Sin pedidos de compra:** la demo solo necesita saber qué entró, cuándo y de dónde. Compras, devoluciones de cliente, traspasos y ventas usan los tipos de operación de serie y se distinguen por sus ubicaciones, como en la demo 02.
+  - **Familias = categorías de producto de Odoo**, creadas por el usuario de carga (comprobado con `has_access` antes de cargar). El mínimo no va a Odoo: es configuración de la herramienta.
+  - **CSV:** lo del ERP con el mismo formato que la demo 02, más la columna `familia`; aparte, mínimos, franjas, respuestas de la tienda, avisos y listas esperados, contador esperado y casos. El adaptador CSV común lee la familia como columna opcional (`leer_articulos`) y tiene `leer_llegadas`.
+  - **Reutilización:** la carga y la verificación usan funciones de las demos 01 y 02, también algunas privadas (`_cerrar`, `_transito`, `_ubicacion`, `_albaranes`…), sin moverlas. Moverlas tocaría el código de demos cerradas; si cambian, los tests de la demo 03 lo detectan.
+- **Resultado:** carga real en `motodemo03` en 16 segundos. La verificación con la clave de lectura da «todo correcto»: 3 proveedores, 43 artículos con su familia, 156 movimientos con su tipo y su fecha, ningún albarán sin validar ni cancelado, y el stock de 42 artículos (uno queda a cero). Una segunda carga se detiene sin escribir nada. 59 tests nuevos; 665 en total con Odoo en marcha.
+- **Tras la revisión de código** (ningún fallo crítico ni alto; el revisor recalculó a mano los avisos, las listas y el contador, y cuadran): se añadieron los dos casos que distinguen una regla mal hecha, el contador esperado en CSV, la verificación de los proveedores y de los albaranes en borrador o cancelados, y se corrigió el nombre de un test que prometía más de lo que probaba.
+- **Pendiente de decidir en la Fase 2:**
+  - Qué pasa con lo pedido el viernes por la tarde o el sábado: «el día siguiente» ¿es el siguiente día de bajada?
+  - Si una entrada de una variante que ya está en un aviso pendiente suma sus unidades aunque por sí sola no avisara. El escenario no lo usa, para no dar por buena una regla sin hablarla.
+  - El orden de las líneas en la lista de bajada (el examen sigue el de la entrada).
+- **Límites:**
+  - **Fechas en UTC**, como en la demo 02 (D-031): en la pantalla de Odoo se ven con una hora más. Las franjas y el contador dependen de la hora, así que la Fase 4 tendrá que tratarlo.
+  - Si la carga se interrumpe con Ctrl+C, no avisa de que hay que restaurar la base.
+  - Datos ficticios escritos por nosotros: las historias son las imaginadas, no las de una tienda real.
+

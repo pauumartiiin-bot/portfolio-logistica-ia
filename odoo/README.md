@@ -99,4 +99,7 @@ Invoke-Expression "$c exec -T web sh -c 'cp -r /var/lib/odoo/filestore/motodemo 
 
 1. **Tarea diaria de planificación.** Como administrador, con el modo desarrollador, desactivar «Procurement: run scheduler» en Ajustes → Técnico → Acciones planificadas (ver el apartado de abajo y D-027). Al crearla desde la copia limpia está activa.
 2. **API keys.** Entrando en `motodemo03` con cada usuario: Mi perfil → Seguridad de la cuenta → Nueva clave API. Guardarlas en `.env` como `ODOO_API_KEY_LECTURA_LLEGADAS` y `ODOO_API_KEY_CARGA_LLEGADAS`, y poner `ODOO_DB_LLEGADAS=motodemo03`. Mientras tanto, la base trae las claves de la copia limpia, que caducan el 3 de diciembre.
-3. **Carga y verificación.** Se añaden en la Fase 1.
+3. **Carga.** `.venv\Scripts\python -m datos_ficticios.llegadas.cargar_odoo`. Crea las familias (categorías de producto), los artículos y los movimientos con su fecha; no hace falta crear nada a mano. Tarda unos 20 segundos y no carga dos veces.
+4. **Verificación.** `.venv\Scripts\python -m datos_ficticios.llegadas.verificar_carga` debe terminar con «Resultado: todo correcto».
+
+Cargada el 22 de noviembre (D-037).

@@ -1,0 +1,15 @@
+﻿numero;titulo;referencias;que_pasa;esperado
+1;Artículo nuevo;CHV;La chaqueta Ventisca entra por primera vez el martes a las 8:30.;Aviso «nuevo» con sus 3 variantes.
+2;Reposición desde 0;PTR-S-NEG PTR-M-NEG;"El pantalón Ruta repone la S (estaba a 0) y la M (a −2); la L tenía 6.";"Aviso de reposición con la S y la M; la L, no."
+3;Reposición desde 3;GTV-M-NEG;"Los guantes Verano reponen la M, que tenía 3; la S tenía 5.";"Aviso de reposición de la M; la S, con 5 (igual al mínimo), no."
+4;Variante con 8;GTV-L-NEG;El viernes entran 6 guantes L, que ya tenían 8.;Sin aviso.
+5;Modelo de 6 tallas y 3 colores;CHU;La chaqueta Urbana entra por primera vez con sus 18 variantes.;Un solo aviso «nuevo» con las 18 variantes.
+6;Dos entradas del mismo modelo el mismo día;CIR;El casco Rally recibe la M a las 8:30 y la S a las 13:00.;Un solo aviso, creado a las 8:30 y actualizado a las 13:00.
+7;Familia con otro mínimo;CIR-M-NEG CIR-L-NEG;Cascos con mínimo 2: la M tenía 1 y la L tenía 2.;"Avisa la M; la L, no (con el mínimo de 5 habría avisado)."
+8;«Ya lo tengo»;PTR;La tienda responde «ya lo tengo» al pantalón Ruta.;El número baja y no va a la lista de bajada.
+9;«Lo pido» con cantidades;CHV;La tienda pide la Ventisca el martes a las 9:10.;Baja en la franja de primera hora del martes.
+10;Petición fuera de franja;GTV-M-NEG CJA-S-BLA;Guantes pedidos a las 11:10 y casco Jet a las 18:00 del martes.;"Los guantes bajan el martes después de comer; el casco, el miércoles a primera hora."
+11;Devolución de cliente;CJA-M-BLA;Un cliente devuelve un casco Jet M que estaba a 0.;Sin aviso: una devolución necesita revisión (D-034).
+12;Día sin avisos;;El viernes solo entra la variante con 8 y todo lo anterior está respondido.;Número a 0 y ningún aviso nuevo.
+13;Traspaso de franquicia;CJA-S-BLA;Llegan de una franquicia 3 cascos Jet S que estaban a 0.;Aviso de reposición (D-034).
+14;Reapertura de un aviso respondido;CHI-M-ROJ;La chaqueta Invierno, ya respondida el lunes, recibe el miércoles su primer rojo.;El aviso se reabre solo con el rojo, como variante nueva.

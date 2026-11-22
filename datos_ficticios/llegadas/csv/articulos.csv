@@ -1,0 +1,44 @@
+﻿ref_interna;ref_proveedor;descripcion;talla;color;ean;proveedor;modelo;familia
+CHV-M-NEG;BETA-3001;Chaqueta Demo Ventisca;M;Negro;2000000030012;BETA;CHV;Chaquetas
+CHV-L-NEG;BETA-3002;Chaqueta Demo Ventisca;L;Negro;2000000030029;BETA;CHV;Chaquetas
+CHV-XL-NEG;BETA-3003;Chaqueta Demo Ventisca;XL;Negro;2000000030036;BETA;CHV;Chaquetas
+CHU-XS-NEG;BETA-3004;Chaqueta Demo Urbana;XS;Negro;2000000030043;BETA;CHU;Chaquetas
+CHU-S-NEG;BETA-3005;Chaqueta Demo Urbana;S;Negro;2000000030050;BETA;CHU;Chaquetas
+CHU-M-NEG;BETA-3006;Chaqueta Demo Urbana;M;Negro;2000000030067;BETA;CHU;Chaquetas
+CHU-L-NEG;BETA-3007;Chaqueta Demo Urbana;L;Negro;2000000030074;BETA;CHU;Chaquetas
+CHU-XL-NEG;BETA-3008;Chaqueta Demo Urbana;XL;Negro;2000000030081;BETA;CHU;Chaquetas
+CHU-XXL-NEG;BETA-3009;Chaqueta Demo Urbana;XXL;Negro;2000000030098;BETA;CHU;Chaquetas
+CHU-XS-GRI;BETA-3010;Chaqueta Demo Urbana;XS;Gris;2000000030104;BETA;CHU;Chaquetas
+CHU-S-GRI;BETA-3011;Chaqueta Demo Urbana;S;Gris;2000000030111;BETA;CHU;Chaquetas
+CHU-M-GRI;BETA-3012;Chaqueta Demo Urbana;M;Gris;2000000030128;BETA;CHU;Chaquetas
+CHU-L-GRI;BETA-3013;Chaqueta Demo Urbana;L;Gris;2000000030135;BETA;CHU;Chaquetas
+CHU-XL-GRI;BETA-3014;Chaqueta Demo Urbana;XL;Gris;2000000030142;BETA;CHU;Chaquetas
+CHU-XXL-GRI;BETA-3015;Chaqueta Demo Urbana;XXL;Gris;2000000030159;BETA;CHU;Chaquetas
+CHU-XS-AZU;BETA-3016;Chaqueta Demo Urbana;XS;Azul;2000000030166;BETA;CHU;Chaquetas
+CHU-S-AZU;BETA-3017;Chaqueta Demo Urbana;S;Azul;2000000030173;BETA;CHU;Chaquetas
+CHU-M-AZU;BETA-3018;Chaqueta Demo Urbana;M;Azul;2000000030180;BETA;CHU;Chaquetas
+CHU-L-AZU;BETA-3019;Chaqueta Demo Urbana;L;Azul;2000000030197;BETA;CHU;Chaquetas
+CHU-XL-AZU;BETA-3020;Chaqueta Demo Urbana;XL;Azul;2000000030203;BETA;CHU;Chaquetas
+CHU-XXL-AZU;BETA-3021;Chaqueta Demo Urbana;XXL;Azul;2000000030210;BETA;CHU;Chaquetas
+CHI-M-NEG;BETA-3022;Chaqueta Demo Invierno;M;Negro;2000000030227;BETA;CHI;Chaquetas
+CHI-L-NEG;BETA-3023;Chaqueta Demo Invierno;L;Negro;2000000030234;BETA;CHI;Chaquetas
+CHI-M-ROJ;BETA-3024;Chaqueta Demo Invierno;M;Rojo;2000000030241;BETA;CHI;Chaquetas
+CHI-L-ROJ;BETA-3025;Chaqueta Demo Invierno;L;Rojo;2000000030258;BETA;CHI;Chaquetas
+PTR-S-NEG;GAMMA-3026;Pantalón Demo Ruta;S;Negro;2000000030265;GAMMA;PTR;Pantalones
+PTR-M-NEG;GAMMA-3027;Pantalón Demo Ruta;M;Negro;2000000030272;GAMMA;PTR;Pantalones
+PTR-L-NEG;GAMMA-3028;Pantalón Demo Ruta;L;Negro;2000000030289;GAMMA;PTR;Pantalones
+PTR-XL-NEG;GAMMA-3029;Pantalón Demo Ruta;XL;Negro;2000000030296;GAMMA;PTR;Pantalones
+PTV-40-AZU;GAMMA-3030;Pantalón Demo Vaquero;40;Azul;2000000030302;GAMMA;PTV;Pantalones
+PTV-42-AZU;GAMMA-3031;Pantalón Demo Vaquero;42;Azul;2000000030319;GAMMA;PTV;Pantalones
+PTV-44-AZU;GAMMA-3032;Pantalón Demo Vaquero;44;Azul;2000000030326;GAMMA;PTV;Pantalones
+GTV-S-NEG;GAMMA-3033;Guantes Demo Verano;S;Negro;2000000030333;GAMMA;GTV;Guantes
+GTV-M-NEG;GAMMA-3034;Guantes Demo Verano;M;Negro;2000000030340;GAMMA;GTV;Guantes
+GTV-L-NEG;GAMMA-3035;Guantes Demo Verano;L;Negro;2000000030357;GAMMA;GTV;Guantes
+GTV-XL-NEG;GAMMA-3036;Guantes Demo Verano;XL;Negro;2000000030364;GAMMA;GTV;Guantes
+CIR-S-NEG;ALFA-3037;Casco Demo Integral Rally;S;Negro;2000000030371;ALFA;CIR;Cascos
+CIR-M-NEG;ALFA-3038;Casco Demo Integral Rally;M;Negro;2000000030388;ALFA;CIR;Cascos
+CIR-L-NEG;ALFA-3039;Casco Demo Integral Rally;L;Negro;2000000030395;ALFA;CIR;Cascos
+CIR-XL-NEG;ALFA-3040;Casco Demo Integral Rally;XL;Negro;2000000030401;ALFA;CIR;Cascos
+CJA-S-BLA;ALFA-3041;Casco Demo Jet Abierto;S;Blanco;2000000030418;ALFA;CJA;Cascos
+CJA-M-BLA;ALFA-3042;Casco Demo Jet Abierto;M;Blanco;2000000030425;ALFA;CJA;Cascos
+CJA-L-BLA;ALFA-3043;Casco Demo Jet Abierto;L;Blanco;2000000030432;ALFA;CJA;Cascos

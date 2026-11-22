@@ -15,6 +15,7 @@ from comun.adaptadores.odoo_adapter import direccion_directa
 
 BASE_DEMO_01 = "motodemo"
 BASE_DEMO_02 = "motodemo02"
+BASE_DEMO_03 = "motodemo03"
 """Cada demo tiene su base en el Odoo local, y cada cargador solo admite la suya."""
 HOSTS_LOCALES = ("localhost", "127.0.0.1")
 SEGUNDOS_DE_ESPERA = 120

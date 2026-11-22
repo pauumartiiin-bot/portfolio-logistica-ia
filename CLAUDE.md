@@ -44,6 +44,7 @@ portfolio-logistica-ia/
     llm.py                   # proveedor de LLM intercambiable
   datos_ficticios/           # generador: carga en Odoo y exporta CSV
     negativos/               # escenario de la demo 02: movimientos, hojas, recuentos, CSV y carga
+    llegadas/                # escenario de la demo 03: historia, semana de llegadas, respuestas, lo esperado, CSV y carga
   demos/
     demo_01_verificacion_entradas/
       logica.py              # reglas (sin IA)
@@ -326,4 +327,5 @@ Una web app que simula una PDA y reúne los módulos de las demos. Vive en `app_
 - Demo 02 · Fase 5: terminada el 18 nov (D-032). Pantalla Streamlit con tres vistas (oficina, recuento desde el móvil y resultado con validación), IA solo bajo demanda, 27 tests de pantalla, capturas en `docs/capturas/demo02_*.png`, ficha de la demo, guion del vídeo (`docs/guion_video_demo02.md`) y propuesta (`docs/propuesta_mejora_demo02.md`). 558 tests con Odoo en marcha.
 - Pendiente: grabar los vídeos de las dos demos; medir el tiempo por hoja con hojas reales; decidir qué se publica en GitHub. Sigue abierto el caso 4: si la oficina conoce una devolución antes de registrarla.
 - Demo 03 · Aviso de llegadas para tienda · Fase 0: terminada el 22 nov (D-033 a D-035). Es también el primer módulo de la web app de la PDA (`app_pda/`): FastAPI + Jinja2 + HTMX y SQLite, por instalar en la Fase 3. Base `motodemo03` creada desde la copia limpia, con «Procurement: run scheduler» desactivado. Modelo de la demo en `demos/demo_03_aviso_llegadas/modelo.py` y `Articulo.familia` en el común; 606 tests con Odoo en marcha.
+- Demo 03 · Fase 1: terminada el 22 nov (D-037). Escenario a mano de 43 variantes en 4 familias, historia desde septiembre y semana de llegadas del 16 al 20 nov, con los 12 casos y dos más (traspaso de franquicia y reapertura). Lo esperado (7 avisos, 6 listas de bajada y el contador) va escrito a mano como examen de la Fase 2. CSV en `datos_ficticios/llegadas/csv/` y carga real en `motodemo03` (16 s; verificación «todo correcto»). 665 tests con Odoo en marcha.
 - API keys de Odoo renovadas el 22 nov (D-036): una pareja (lectura y carga) por base, en `.env` sin sufijo (`motodemo`), con `_NEGATIVOS` (`motodemo02`) y con `_LLEGADAS` (`motodemo03`). Caducan el **22 dic**; la pantalla solo ofrece «1 día» o «1 mes».

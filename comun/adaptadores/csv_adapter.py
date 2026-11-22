@@ -56,7 +56,8 @@ def leer_stock(ruta: Path) -> tuple[StockUbicacion, ...]:
     )
 
 
-def _leer_articulos(ruta: Path) -> tuple[Articulo, ...]:
+def leer_articulos(ruta: Path) -> tuple[Articulo, ...]:
+    """La columna `familia` es opcional: los CSV de las demos 01 y 02 no la traen."""
     return tuple(
         Articulo(
             ref_interna=f["ref_interna"],
@@ -67,6 +68,7 @@ def _leer_articulos(ruta: Path) -> tuple[Articulo, ...]:
             ean=_vacio_a_none(f["ean"]),
             proveedor=_vacio_a_none(f["proveedor"]),
             modelo=_vacio_a_none(f["modelo"]),
+            familia=_vacio_a_none(f.get("familia") or ""),
         )
         for f in _filas(ruta)
     )
@@ -103,7 +105,7 @@ def leer(carpeta: Path) -> DatosErp:
     """Lee una carpeta de exportación. El stock actual sale de `stock_final.csv`."""
     return DatosErp(
         proveedores=tuple(Proveedor(codigo=f["codigo"], nombre=f["nombre"]) for f in _filas(carpeta / "proveedores.csv")),
-        articulos=_leer_articulos(carpeta / "articulos.csv"),
+        articulos=leer_articulos(carpeta / "articulos.csv"),
         ubicaciones=tuple(Ubicacion(codigo=f["codigo"], almacen=f["almacen"]) for f in _filas(carpeta / "ubicaciones.csv")),
         pedidos=_leer_pedidos(carpeta / "pedidos.csv"),
         entradas=_leer_entradas(carpeta / "entradas.csv"),
@@ -178,9 +180,21 @@ def leer_negativos(carpeta: Path) -> DatosErp:
 
     No trae pedidos ni entradas aparte: lo pendiente de entrar viene como movimiento en estado «pendiente».
     """
+    return _leer_exportacion_de_movimientos(carpeta)
+
+
+def leer_llegadas(carpeta: Path) -> DatosErp:
+    """Lee la exportación de la demo 03: el mismo formato que la de la demo 02, con la familia de cada artículo.
+
+    El historial llega entero, desde la primera entrada: la demo necesita saber si un artículo ya había entrado.
+    """
+    return _leer_exportacion_de_movimientos(carpeta)
+
+
+def _leer_exportacion_de_movimientos(carpeta: Path) -> DatosErp:
     return DatosErp(
         proveedores=_leer_proveedores(carpeta / "proveedores.csv"),
-        articulos=_leer_articulos(carpeta / "articulos.csv"),
+        articulos=leer_articulos(carpeta / "articulos.csv"),
         ubicaciones=_leer_ubicaciones(carpeta / "ubicaciones.csv"),
         pedidos=(),
         entradas=(),
