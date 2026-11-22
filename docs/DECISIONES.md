@@ -553,6 +553,11 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - Una entrada de una variante que ya está en un aviso pendiente **suma sus unidades** al aviso, aunque por sí sola no avisara. Si esa variante ya estaba respondida, no lo reabre.
   - **Orden dentro de cada lista** (que ya es de una familia): modelo por orden alfabético de la descripción, color y talla en su orden natural (XS, S, M, L, XL, XXL; 40, 42, 44). Lo ideal sería ordenar por ubicación del almacén, pero aquí el stock está en una sola ubicación.
 - **Qué cambia en la demo:** lo que pide la tienda desde la PDA se suma a la lista del día de su familia, en vez de crear bajadas sueltas. Las franjas del modelo de la Fase 0 (corte y bajada el mismo día) no sirven: se sustituyen en la Fase 2 por un calendario de listas (hora de cierre, bajada a la mañana siguiente de apertura y sábados abiertos). Los datos de Odoo no cambian; solo las respuestas de la tienda y lo esperado del escenario, que no están en Odoo.
-- **Hipótesis de Claude, por confirmar:** si el algoritmo repone lo que se vende en la tienda, un artículo nuevo nunca entra en la lista porque no tiene ventas allí. Eso explicaría por qué la tienda se entera por los clientes, y es justo el hueco que cubre el aviso.
-- **Pendiente de Pau:** la hora a la que se cierra la lista; la hora de la bajada de la mañana; cuándo se cierra la lista del viernes cuando el sábado se abre; si hay festivos en los que no se baja; la lógica del algoritmo.
+- **Hipótesis de Claude, que la experiencia de Pau respalda:** si el algoritmo repone lo que se vende en la tienda (quizá con algún extra), un artículo nuevo nunca entra en la lista, porque allí no tiene ventas. Pau lo confirma por experiencia: los productos nuevos nunca aparecen en las listas. Eso explica por qué la tienda se entera por los clientes, y es justo el hueco que cubre el aviso. Falta confirmar la lógica del algoritmo.
+- **Horario (respuestas de Pau, 22 nov):**
+  - La lista de la tarde se cierra a las **20:00**, la hora de cierre de la tienda. Lo pedido después va a la lista del siguiente día de apertura.
+  - La bajada se hace a la mañana siguiente de apertura, **entre las 10:00 y las 12:00**.
+  - **Si el sábado se abre,** la lista del viernes se cierra hacia las **18:00** y se prepara esa misma tarde. La lista del sábado se cierra a las 20:00 y se baja el lunes.
+  - **Los festivos se cierra siempre:** cuentan como un domingo.
+- **Pendiente de Pau:** la lógica del algoritmo que hace las listas.
 

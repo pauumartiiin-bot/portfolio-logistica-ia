@@ -251,6 +251,8 @@ La tienda no se entera a tiempo del material nuevo que llega al almacén:
 
 **Dos dolores:** la información (la tienda no sabe lo que llega) y la organización (las bajadas llegan sueltas y en el peor momento).
 
+**Por qué pasa (D-038):** la tienda ya hace una lista de bajada al día por familia, generada por un algoritmo que parece reponer lo vendido. Un artículo nuevo no tiene ventas en la tienda, así que **nunca aparece en la lista**: Pau lo confirma por experiencia. Falta confirmar la lógica del algoritmo.
+
 **Fuera del alcance, a propósito:** el stock del almacén y el de la tienda están **unificados** en el ERP, que no sabe qué hay en la tienda. Dividir ese stock no se propone en esta demo.
 
 ### Qué hace la herramienta
@@ -260,7 +262,7 @@ La tienda no se entera a tiempo del material nuevo que llega al almacén:
 | Aviso | Uno por **modelo**, no por variante, con las tallas y colores afectados desplegados. Si llegan dos entradas del mismo modelo, se actualiza el aviso, no se duplica | Regla |
 | Número en rojo | En la pantalla de inicio de la PDA, cuenta los modelos pendientes de revisar | Interfaz |
 | Respuesta de la tienda | «Lo pido» (con cantidades por talla y color), «ya lo tengo» o «no lo quiero». El número baja. Como el ERP no sabe qué hay en la tienda, esta respuesta completa lo que el sistema no sabe | Persona |
-| Lista de bajada | Las peticiones se juntan en una lista para el almacén por franja horaria acordada (por ejemplo, primera hora y después de comer), en lugar de llegar sueltas. Lo pedido fuera de franja pasa a la siguiente | Regla |
+| Lista de bajada | Las peticiones se suman a la lista del día de su familia, la que ya hace la tienda, en lugar de llegar sueltas. La lista se cierra a las 20:00 y se baja a la mañana siguiente de apertura (10:00–12:00); si el sábado se abre, la del viernes se cierra a las 18:00 y se prepara esa tarde; los festivos se cierra. Lo pedido después del cierre va a la siguiente lista (D-038) | Regla |
 | Resumen del día (opcional) | Una frase para la tienda: «Han llegado 3 modelos nuevos de chaqueta y reposición de 2 cascos» | IA, opcional |
 
 La IA aquí es secundaria y opcional: el aviso es una regla. Debe quedar explicado así en la ficha de la demo.
@@ -284,7 +286,7 @@ La IA aquí es secundaria y opcional: el aviso es una regla. Debe quedar explica
 7. Familia con un mínimo distinto (por ejemplo, cascos con mínimo 2).
 8. La tienda responde «ya lo tengo»: el número baja y no va a la lista de bajada.
 9. La tienda responde «lo pido» con cantidades: aparece en la lista de bajada de su franja.
-10. Petición fuera de franja: pasa a la siguiente.
+10. Petición después del cierre de la lista (20:00): pasa a la del siguiente día de apertura; la del viernes, al lunes, salvo que el sábado se abra.
 11. Entrada que no es de proveedor (por ejemplo, una devolución de cliente): no es «nuevo»; si avisa, lo decide Pau.
 12. Día sin entradas que cumplan el disparador: número a 0 y sin avisos inventados.
 
