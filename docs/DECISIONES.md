@@ -610,3 +610,26 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - Probada solo en el móvil de Pau y en el navegador del ordenador; falta probarla en otros navegadores.
 - **Prueba en el móvil de Pau (22 nov):** funciona en la Wi-Fi de casa y Pau la valida («va bien»). Para que cargara hicieron falta dos cosas de su lado: poner la red de Windows como privada y permitir Python en el firewall solo para redes privadas (había una regla antigua que lo permitía solo en públicas; ahora las públicas están desactivadas). La IP que se pone en el móvil es la del ordenador, no la del propio móvil.
 
+## D-041 · Demo 03: lectura de Odoo en la hora de la tienda (Fase 4) · 2026-11-24
+- **Contexto:** la Fase 4 pide leer de Odoo, en solo lectura, las entradas validadas y el stock de antes por variante, con el mismo resultado que desde los CSV. Plan aprobado por Pau el 24 de noviembre, con las opciones B (horas) y 1 (código de modelo).
+- **Las horas: Odoo guarda en UTC.** Odoo guarda todas las fechas en UTC y las enseña en la hora del usuario: en noviembre, Madrid va una hora por delante; en septiembre, dos (horario de verano). La primera carga de `motodemo03` (D-037) escribió las horas de la tienda como si fueran UTC: en la pantalla de Odoo, la entrada de las 8:30 salía a las 9:30. En la demo 02 quedó como límite (D-031); aquí importa más, porque hay horas que mandan (el cierre de la lista a las 20:00 y que la tienda no responda antes de que llegue el material).
+- **Opciones de horas:** A) no convertir y documentarlo, como en la demo 02; B) convertir de UTC a la hora de la tienda al leer y corregir los datos de `motodemo03`. **Elegida B.**
+- **Elección:**
+  - **`hora_local` y `hora_utc`** en el adaptador común, con `zoneinfo` y la zona `Europe/Madrid` (horario de verano incluido). Rechazan una fecha que ya traiga zona.
+  - **`leer_llegadas`** en el adaptador común: reutiliza la lectura de la demo 02 desde la primera entrada y sin canales, y cambia tres cosas: las fechas a hora de la tienda, la **familia** (la ruta completa de la categoría de producto) y el **código de modelo**. Las demos 01 y 02 no cambian.
+  - **Código de modelo (opción 1):** la referencia sin sus dos últimos tramos, talla y color (`CHU-M-NEG` → `CHU`), igual en todas las variantes de la plantilla. Si no sale, o si dos plantillas darían el mismo código, se usa el número de la plantilla. Las respuestas de la tienda se guardan por modelo, así que el código tiene que ser el mismo leyendo de Odoo que del CSV.
+  - **Corrección de `motodemo03`:** `datos_ficticios/llegadas/corregir_fechas.py` reescribe con la clave de carga la fecha de validación de los 26 albaranes en UTC; Odoo la pasa a los movimientos y a sus líneas (comprobado con una consulta a la base). Tiene modo prueba, solo admite `motodemo03` y repetido no cambia nada. Aplicado el 24 de noviembre: 26 albaranes, 2 horas los de antes del 25 de octubre y 1 hora los de después. La carga escribe ya en UTC.
+  - **La PDA puede leer de Odoo** con `PDA_FUENTE=odoo`: guarda lo leído un minuto, lee bajo un cerrojo y, si Odoo deja de responder, sigue con lo último que leyó y lo avisa en la pantalla; si no tiene nada, enseña una pantalla propia (503) en vez de fallar. Los mínimos, el calendario y la puesta en marcha siguen en su CSV: son configuración de la herramienta.
+  - **El reloj real de la PDA usa la hora de Madrid**, aunque el ordenador esté en otra zona.
+  - **`--fuente odoo`** en la evaluación, como en la demo 02.
+- **Resultado:** desde Odoo y desde los CSV coinciden los proveedores, la ubicación, los 43 artículos (con familia y código de modelo), el stock, los 156 movimientos campo a campo en hora de la tienda y todas las llegadas del disparador. La evaluación de los 14 casos leyendo de Odoo da «todo lo esperado» (30 de 30 variantes, contador 6 de 6, 15 de 15 líneas) y la PDA enseña lo mismo con las dos fuentes. En la pantalla de Odoo, la entrada del lunes sale a las 8:30. 42 tests nuevos; 851 en total, 38 de ellos contra Odoo.
+- **Tras la revisión de código** (ningún fallo crítico; dos altos, corregidos con sus tests):
+  - Dos plantillas con el mismo código de modelo se habrían mezclado (avisos, respuestas y stock de antes cruzados). Ahora se quedan con su número de plantilla.
+  - Si Odoo dejaba de responder, la PDA daba error en todas las pantallas; además, leía Odoo a la vez desde varias pantallas. Ahora: cerrojo, lo último leído con aviso y espera de 10 s antes de reintentar sin datos.
+  - Además: familia con la ruta completa de la categoría; reloj real en la hora de Madrid; el script de corrección dice qué base toca; un `PDA_FUENTE` desconocido se dice al arrancar; un solo lector de Odoo para toda la app.
+- **Límites:**
+  - **La hora repetida del cambio de octubre** (de 2:00 a 3:00) sale igual dos veces en hora local; el orden se fija antes, con la hora UTC. Una hora inexistente de marzo se toma como de invierno.
+  - **El código de modelo depende de cómo se nombran las referencias** (modelo-talla-color). Si un modelo cambia de formato, pasa a su número de plantilla y no casa con las respuestas guardadas.
+  - **La demo 02 sigue sin convertir horas** (D-031): sus datos se cargaron igual que los de la primera carga de esta demo.
+  - **Un minuto de retraso** como mucho entre que se valida una entrada en Odoo y que sale en la PDA.
+

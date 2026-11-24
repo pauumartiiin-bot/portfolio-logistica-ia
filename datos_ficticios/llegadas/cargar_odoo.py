@@ -1,5 +1,8 @@
 """Capa: integración. Carga en la base de la demo 03 el escenario de llegadas, con sus fechas reales.
 
+Las fechas del escenario son horas de la tienda (Madrid); Odoo guarda en UTC, así que se convierten antes de
+escribirlas (D-041). En la pantalla de Odoo se ven a la hora de la tienda.
+
 No hace falta crear nada a mano: las familias son categorías de producto y las crea el usuario de carga, y los
 movimientos usan los tipos de operación de serie (se distinguen por sus ubicaciones, como en la demo 02).
 El almacén «MotoDemo Tienda» de la copia limpia no se usa: en esta demo el stock está unificado.
@@ -11,9 +14,9 @@ No carga dos veces: si ya hay datos, se detiene sin tocar nada.
 """
 
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
-from comun.adaptadores.odoo_adapter import codigo_corto
+from comun.adaptadores.odoo_adapter import ZONA_DE_LA_TIENDA, codigo_corto, hora_utc
 from comun.modelo import TipoMovimiento
 from datos_ficticios import cargar_odoo as demo_01
 from datos_ficticios.cliente_odoo import BASE_DEMO_03, ClienteOdoo
@@ -62,6 +65,11 @@ def ruta(documento: Documento, entorno: Entorno) -> tuple[int, int, int]:
     if documento.tipo not in rutas:
         raise ValueError(f"El escenario de la demo 03 no usa movimientos de tipo {documento.tipo.value}")
     return rutas[documento.tipo]
+
+
+def en_utc(documento: Documento) -> Documento:
+    """El mismo documento con la fecha en UTC, que es como la guarda Odoo."""
+    return replace(documento, fecha=hora_utc(documento.fecha, ZONA_DE_LA_TIENDA))
 
 
 def familias() -> tuple[str, ...]:
@@ -146,7 +154,7 @@ def cargar_albaran(odoo: ClienteOdoo, documento: Documento, entorno: Entorno, id
         },
     )
     odoo.llamar("stock.picking", "action_confirm", ids=[id_albaran])
-    demo_02._cerrar(odoo, id_albaran, documento)
+    demo_02._cerrar(odoo, id_albaran, en_utc(documento))
 
 
 def cargar_documentos(odoo: ClienteOdoo, entorno: Entorno, id_variantes: dict[str, int]) -> None:

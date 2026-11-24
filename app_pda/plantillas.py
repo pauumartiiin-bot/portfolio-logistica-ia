@@ -50,5 +50,6 @@ def pagina(request: Request, nombre: str, contexto: dict[str, Any] | None = None
         "pendientes": situacion.pendientes,
         "secciones": SECCIONES,
         "modo_demo": servicio.reloj.modo_demo,
+        "aviso_fuente": getattr(servicio.fuente, "aviso", None),
     }
     return plantillas.TemplateResponse(request, nombre, comun | (contexto or {}), status_code=estado)

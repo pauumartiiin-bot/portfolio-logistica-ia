@@ -23,6 +23,7 @@
       {% if modo_demo %}<a class="chip-demo" href="/demo">Demo</a>{% endif %}
     </div>
   </header>
+  {% if aviso_fuente %}<p class="aviso-fuente" role="status">{{ aviso_fuente }}</p>{% endif %}
   <main class="pantalla">
     {% block contenido %}{% endblock %}
   </main>

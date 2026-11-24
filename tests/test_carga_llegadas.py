@@ -86,3 +86,32 @@ def test_cada_articulo_tiene_su_coste():
 
     assert set(costes) == {a.ref_interna for a in escenario.articulos()}
     assert costes["CIR-M-NEG"] == 130.0
+
+
+# --- Fechas en UTC (D-041)
+
+
+def test_la_carga_escribe_en_odoo_la_hora_de_la_tienda_pasada_a_utc():
+    documento = Documento(numero="ENT/00007", fecha=datetime(2026, 11, 16, 8, 30), tipo=TipoMovimiento.ENTRADA_COMPRA, lineas=())
+
+    assert cargar_odoo.en_utc(documento).fecha == datetime(2026, 11, 16, 7, 30)
+    assert cargar_odoo.en_utc(documento).numero == "ENT/00007"
+
+
+def test_la_correccion_solo_cambia_los_albaranes_con_la_fecha_mal():
+    from datos_ficticios.llegadas import corregir_fechas
+
+    albaranes = [
+        {"id": 1, "name": "ENT/00007", "date_done": "2026-11-16 08:30:00"},  # cargado como si fuera UTC: mal
+        {"id": 2, "name": "ENT/00001", "date_done": "2026-09-01 08:00:00"},  # ya en UTC (10:00 en verano): bien
+        {"id": 3, "name": "OTRO/1", "date_done": "2026-11-16 08:30:00"},  # no es del escenario: no se toca
+    ]
+
+    assert corregir_fechas.fechas_a_corregir(albaranes) == [(1, "ENT/00007", "2026-11-16 08:30:00", "2026-11-16 07:30:00")]
+
+
+def test_la_correccion_dice_si_falta_algun_albaran_del_escenario():
+    from datos_ficticios.llegadas import corregir_fechas
+
+    with pytest.raises(ValueError, match="ENT/00001"):
+        corregir_fechas.fechas_a_corregir([{"id": 1, "name": "ENT/00007", "date_done": "2026-11-16 08:30:00"}], completo=True)

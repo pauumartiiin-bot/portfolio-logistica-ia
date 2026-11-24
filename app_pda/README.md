@@ -22,7 +22,9 @@ Para abrirla desde el móvil en la misma Wi-Fi (la red de Windows tiene que esta
 
 Y en el móvil, `http://<IP del ordenador>:8000` (la IP sale con `ipconfig`, «Dirección IPv4» de la Wi-Fi). Se para con Ctrl+C.
 
-Variables opcionales: `PDA_MODO_DEMO=0` quita el panel de demo y usa la hora real; `PDA_CARPETA_CSV` y `PDA_BASE_DATOS` cambian de dónde lee y dónde guarda.
+Variables opcionales: `PDA_MODO_DEMO=0` quita el panel de demo y usa la hora real (la de Madrid); `PDA_FUENTE=odoo` lee los datos del ERP de `motodemo03` en solo lectura, con Odoo en marcha (D-041); `PDA_CARPETA_CSV` y `PDA_BASE_DATOS` cambian de dónde lee la configuración y dónde guarda.
+
+En PowerShell, una variable se pone para esa ventana antes de arrancar: `$env:PDA_FUENTE = "odoo"`.
 
 ## Estructura
 
@@ -31,7 +33,7 @@ app_pda/
   main.py          crea la app, la seguridad mínima y monta un módulo por sección
   servicio.py      une las reglas, el registro y el reloj (las rutas no calculan nada)
   registro.py      SQLite: respuestas, bajadas marcadas y ajustes
-  fuente.py        datos del ERP (CSV; Odoo en la Fase 4)
+  fuente.py        datos del ERP: CSV u Odoo (un minuto en memoria; si Odoo no responde, lo último leído)
   reloj.py         hora real o simulada (demo)
   formato.py       fechas y textos en español
   plantillas.py    Jinja2 y lo común de todas las pantallas

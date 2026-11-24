@@ -1,4 +1,4 @@
-"""Capa: evaluación. Pasa el escenario por las reglas, leyendo solo CSV, y lo compara con lo esperado.
+"""Capa: evaluación. Pasa el escenario por las reglas y lo compara con lo esperado.
 
 Compara, variante a variante, los avisos (tipo, stock de antes, unidades, documentos y horas), el contador en los
 momentos previstos y las líneas de las listas de bajada, en su orden. Lo esperado se escribió a mano en el escenario
@@ -6,22 +6,36 @@ momentos previstos y las líneas de las listas de bajada, en su orden. Lo espera
 
 Uso, desde la raíz del repositorio:
     .venv\\Scripts\\python -m demos.demo_03_aviso_llegadas.evaluacion
+    .venv\\Scripts\\python -m demos.demo_03_aviso_llegadas.evaluacion --fuente odoo
+
+Con `--fuente odoo`, los artículos, el stock y los movimientos se leen de `motodemo03` en solo lectura, con las
+horas pasadas a la de la tienda (D-041). Los mínimos, el calendario, las respuestas de la tienda y lo esperado siguen
+saliendo del CSV: no son datos del ERP.
 """
 
+import argparse
 import csv
 import sys
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from comun.adaptadores import csv_adapter
-from comun.modelo import ModeloInmutable
+from comun.adaptadores import csv_adapter, odoo_adapter
+from comun.modelo import DatosErp, ModeloInmutable
 from datos_ficticios.exportar_csv import formatear_cantidad
 from datos_ficticios.llegadas.exportar_csv import CARPETA_CSV
 from demos.demo_03_aviso_llegadas import avisos, bajada, configuracion, disparador
 from demos.demo_03_aviso_llegadas.modelo import Aviso, ListaBajada
 
 SEPARADOR = ";"
+VARIABLE_BASE_ODOO = "ODOO_DB_LLEGADAS"
+VARIABLE_CLAVE_ODOO = "ODOO_API_KEY_LECTURA_LLEGADAS"
+
+
+def leer_de_odoo(lector: odoo_adapter.Lector | None = None) -> DatosErp:
+    """Los datos del ERP desde motodemo03, con la clave de lectura."""
+    lector = lector or odoo_adapter.LectorOdoo.desde_env(VARIABLE_BASE_ODOO, VARIABLE_CLAVE_ODOO)
+    return odoo_adapter.leer_llegadas(lector)
 
 
 class Caso(ModeloInmutable):
@@ -132,8 +146,9 @@ def _casos(carpeta: Path, con_fallo: set[str], contador_bien: bool) -> tuple[Cas
     return tuple(casos)
 
 
-def evaluar(carpeta: Path) -> Informe:
-    datos = csv_adapter.leer_llegadas(carpeta)
+def evaluar(carpeta: Path = CARPETA_CSV, datos: DatosErp | None = None) -> Informe:
+    """Con `datos`, los del ERP salen de ahí (por ejemplo, de Odoo); si no, del CSV de `carpeta`."""
+    datos = datos or csv_adapter.leer_llegadas(carpeta)
     config = configuracion.leer(carpeta)
     respuestas = configuracion.leer_respuestas(carpeta / "respuestas.csv")
     llegadas = disparador.llegadas(datos, config.minimos)
@@ -192,8 +207,11 @@ def imprimir(informe: Informe) -> None:
     print("Resultado: todo lo esperado" if informe.todo_bien else "Resultado: hay diferencias")
 
 
-def main() -> int:
-    informe = evaluar(CARPETA_CSV)
+def main(argumentos: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--fuente", choices=("csv", "odoo"), default="csv", help="de dónde leer los datos del ERP")
+    opciones = parser.parse_args(argumentos)
+    informe = evaluar(CARPETA_CSV, datos=leer_de_odoo() if opciones.fuente == "odoo" else None)
     imprimir(informe)
     return 0 if informe.todo_bien else 1
 

@@ -102,4 +102,4 @@ Invoke-Expression "$c exec -T web sh -c 'cp -r /var/lib/odoo/filestore/motodemo 
 3. **Carga.** `.venv\Scripts\python -m datos_ficticios.llegadas.cargar_odoo`. Crea las familias (categorías de producto), los artículos y los movimientos con su fecha; no hace falta crear nada a mano. Tarda unos 20 segundos y no carga dos veces.
 4. **Verificación.** `.venv\Scripts\python -m datos_ficticios.llegadas.verificar_carga` debe terminar con «Resultado: todo correcto».
 
-Cargada el 22 de noviembre (D-037).
+Cargada el 22 de noviembre (D-037). La carga escribe las horas en UTC, como las guarda Odoo (D-041). La primera carga las escribió sin convertir; se corrigieron el 24 de noviembre con `.venv\Scripts\python -m datos_ficticios.llegadas.corregir_fechas` (sin `--aplicar` solo enseña qué cambiaría; repetido no cambia nada).

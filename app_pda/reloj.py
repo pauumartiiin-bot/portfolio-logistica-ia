@@ -4,8 +4,10 @@ La hora simulada se guarda en el registro, así el móvil y el ordenador ven la 
 """
 
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from app_pda.registro import Registro
+from comun.adaptadores.odoo_adapter import ZONA_DE_LA_TIENDA
 
 CLAVE = "reloj_simulado"
 
@@ -22,7 +24,8 @@ class Reloj:
 
     def ahora(self) -> datetime:
         if not self.modo_demo:
-            return datetime.now().replace(microsecond=0)
+            # La hora de la tienda, aunque el ordenador esté en otra zona: las del ERP se leen en la de la tienda
+            return datetime.now(ZoneInfo(ZONA_DE_LA_TIENDA)).replace(tzinfo=None, microsecond=0)
         guardado = self._registro.leer_ajuste(CLAVE)
         return datetime.fromisoformat(guardado) if guardado else self._inicio_demo
 

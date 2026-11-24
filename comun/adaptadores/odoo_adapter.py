@@ -16,10 +16,11 @@ la lectura se detiene con un aviso en vez de seguir: falla cerrada.
 
 import os
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 import httpx
 from dotenv import load_dotenv
@@ -513,4 +514,83 @@ def leer_negativos(
         stock=_stock(lector, referencias, ubicaciones),
         movimientos=_movimientos(lector, almacen, referencias, desde, canales),
     )
+
+
+# --- Demo 03: entradas y stock de antes, en la hora de la tienda
+
+ZONA_DE_LA_TIENDA = "Europe/Madrid"
+DESDE_EL_PRINCIPIO = datetime(1970, 1, 1)
+TRAMOS_DE_TALLA_Y_COLOR = 2
+
+
+def _sin_zona(fecha: datetime) -> None:
+    if fecha.tzinfo is not None:
+        raise ValueError("La fecha ya trae zona horaria: aquí se esperan horas de Odoo o de la tienda, sin zona")
+
+
+def hora_local(fecha_utc: datetime, zona: str) -> datetime:
+    """Una hora de Odoo (UTC, sin zona) en la hora de la tienda, con su horario de verano.
+
+    En la noche del cambio de octubre, dos horas UTC distintas dan la misma hora local (02:30 y 02:30): se pierde cuál
+    fue antes. Por eso el orden de los movimientos se fija antes de convertir, con la hora UTC.
+    """
+    _sin_zona(fecha_utc)
+    return fecha_utc.replace(tzinfo=timezone.utc).astimezone(ZoneInfo(zona)).replace(tzinfo=None)
+
+
+def hora_utc(fecha_local: datetime, zona: str) -> datetime:
+    """Una hora de la tienda en UTC, como la guarda Odoo. En la hora repetida del cambio de hora, la primera.
+
+    Una hora que no existe (de 02:00 a 03:00 la noche del cambio de marzo) se toma como si aún fuera invierno.
+    """
+    _sin_zona(fecha_local)
+    return fecha_local.replace(tzinfo=ZoneInfo(zona)).astimezone(timezone.utc).replace(tzinfo=None)
+
+
+def codigo_de_modelo(referencias: list[str]) -> str | None:
+    """La referencia sin sus dos últimos tramos (talla y color): CHU-M-NEG → CHU. Todas las variantes deben coincidir.
+
+    En Odoo, una plantilla con varias variantes no tiene un código propio. Sin un código común, devuelve None.
+    """
+    modelos = {"-".join(r.split("-")[:-TRAMOS_DE_TALLA_Y_COLOR]) for r in referencias}
+    if len(modelos) != 1 or "" in modelos:
+        return None
+    return modelos.pop()
+
+
+def _familias(lector: Lector) -> dict[int, str | None]:
+    """Familia de cada plantilla: la ruta completa de su categoría («Moto / Cascos»), para no confundir dos iguales."""
+    categorias = _por_id(lector.buscar("product.category", [], ["id", "complete_name"]), "complete_name")
+    return {p["id"]: categorias.get(p["categ_id"]) for p in lector.buscar("product.template", [], ["id", "categ_id"])}
+
+
+def _codigos_de_modelo(articulos: tuple[Articulo, ...]) -> dict[str, str]:
+    """Código de modelo de cada plantilla. Si dos plantillas darían el mismo código, las dos se quedan con su número:
+    mezclarlas cruzaría avisos, respuestas de la tienda y stock de antes."""
+    referencias: dict[str, list[str]] = defaultdict(list)
+    for articulo in articulos:
+        referencias[articulo.modelo].append(articulo.ref_interna)
+    propuestos = {plantilla: codigo_de_modelo(refs) for plantilla, refs in referencias.items()}
+    repetidos = {c for c, n in Counter(propuestos.values()).items() if c is not None and n > 1}
+    return {plantilla: codigo if codigo and codigo not in repetidos else plantilla for plantilla, codigo in propuestos.items()}
+
+
+def leer_llegadas(lector: Lector, zona: str = ZONA_DE_LA_TIENDA, codigo_almacen: str = "WH") -> DatosErp:
+    """Lo que la demo 03 necesita de un almacén: artículos con familia y modelo, stock y toda la historia.
+
+    Lee como la demo 02, pero desde la primera entrada (para saber si algo es nuevo) y sin canales de venta. Cambia
+    dos cosas: el modelo de cada artículo es la parte común de sus referencias, no el número de la plantilla (las
+    respuestas de la tienda se guardan por modelo), y las fechas pasan de UTC a la hora de la tienda (D-041).
+    """
+    datos = leer_negativos(lector, DESDE_EL_PRINCIPIO, codigo_almacen, canales={})
+    familias = _familias(lector)
+    codigos = _codigos_de_modelo(datos.articulos)
+    articulos = tuple(
+        Articulo.model_validate(a.model_dump() | {"modelo": codigos[a.modelo], "familia": familias.get(int(a.modelo))})
+        for a in datos.articulos
+    )
+    movimientos = tuple(
+        MovimientoStock.model_validate(m.model_dump() | {"fecha": hora_local(m.fecha, zona)}) for m in datos.movimientos
+    )
+    return DatosErp.model_validate(datos.model_dump() | {"articulos": articulos, "movimientos": movimientos})
 

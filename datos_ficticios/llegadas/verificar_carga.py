@@ -11,6 +11,7 @@ import httpx
 
 from datos_ficticios.cliente_odoo import BASE_DEMO_03, ClienteOdoo, ErrorOdoo
 from datos_ficticios.llegadas import escenario
+from comun.adaptadores.odoo_adapter import ZONA_DE_LA_TIENDA, hora_utc
 from datos_ficticios.llegadas.cargar_odoo import VARIABLE_BASE
 from datos_ficticios.negativos.cargar_odoo import fecha_odoo
 # Ayudantes de lectura de la demo 02, reutilizados tal cual (D-037)
@@ -43,7 +44,7 @@ def comprobar_articulos(odoo: ClienteOdoo) -> bool:
 
 
 def comprobar_movimientos(odoo: ClienteOdoo) -> bool:
-    """Documento, artículo, cantidad, tipo y fecha: la fecha tiene que ser la del escenario, no la de la carga."""
+    """Documento, artículo, cantidad, tipo y fecha: la del escenario pasada a UTC (D-041), no la de la carga."""
     referencias, usos = _referencias(odoo), _usos(odoo)
     albaranes = _albaranes(odoo, ("done",))
     movimientos = odoo.buscar(
@@ -53,7 +54,10 @@ def comprobar_movimientos(odoo: ClienteOdoo) -> bool:
     )
     return informar(
         "movimientos hechos, con su tipo y su fecha",
-        [(m.documento, m.ref_interna, abs(m.cantidad), m.tipo.value, fecha_odoo(m.fecha)) for m in escenario.movimientos()],
+        [
+            (m.documento, m.ref_interna, abs(m.cantidad), m.tipo.value, fecha_odoo(hora_utc(m.fecha, ZONA_DE_LA_TIENDA)))
+            for m in escenario.movimientos()
+        ],
         [
             (albaranes[m["picking_id"]]["name"], referencias[m["product_id"]], m["quantity"], _tipo(m, usos), m["date"])
             for m in movimientos

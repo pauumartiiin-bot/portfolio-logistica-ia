@@ -405,3 +405,87 @@ def test_el_contador_se_anuncia_a_los_lectores_de_pantalla(cliente):
 
     assert 'aria-live="polite"' in contador and "modelos por revisar" in contador
 
+
+
+def test_la_fuente_de_odoo_guarda_lo_leido_un_rato_y_luego_vuelve_a_leer(monkeypatch):
+    """Sin Odoo: se simula la lectura y se cuenta cuántas veces se pide."""
+    from app_pda import fuente
+    from comun.adaptadores import csv_adapter
+
+    lecturas = []
+    monkeypatch.setattr(fuente.odoo_adapter, "leer_llegadas", lambda lector: lecturas.append(1) or csv_adapter.leer_llegadas(CARPETA_CSV))
+    reloj = iter([0.0, 30.0, 61.0, 61.0])  # hora al leer, al comprobar a los 30 s y a los 61 s, y al volver a leer
+    monkeypatch.setattr(fuente.time, "monotonic", lambda: next(reloj))
+    odoo = fuente.FuenteOdoo(CARPETA_CSV, crear_lector=lambda: None, segundos=60)
+
+    odoo.leer()  # lee (y apunta la hora 0)
+    odoo.leer()  # a los 30 s: de memoria
+    odoo.leer()  # a los 61 s: vuelve a leer
+
+    assert len(lecturas) == 2
+
+
+class _OdooQueFalla:
+    """Simula un Odoo que responde una vez y luego deja de responder."""
+
+    def __init__(self, respuestas_buenas: int) -> None:
+        self.buenas = respuestas_buenas
+
+    def __call__(self, lector):
+        from comun.adaptadores import csv_adapter, odoo_adapter
+
+        if self.buenas <= 0:
+            raise odoo_adapter.ErrorOdoo("HTTP 401: clave caducada")
+        self.buenas -= 1
+        return csv_adapter.leer_llegadas(CARPETA_CSV)
+
+
+def test_si_odoo_deja_de_responder_la_pda_sigue_con_lo_ultimo_que_leyo(monkeypatch):
+    from app_pda import fuente
+
+    monkeypatch.setattr(fuente.odoo_adapter, "leer_llegadas", _OdooQueFalla(1))
+    odoo = fuente.FuenteOdoo(CARPETA_CSV, crear_lector=lambda: None, segundos=0)
+
+    primera = odoo.leer()
+    segunda = odoo.leer()
+
+    assert segunda is primera
+    assert "clave caducada" in odoo.aviso
+
+
+def test_si_odoo_no_responde_desde_el_principio_la_pda_lo_dice_claro(tmp_path, monkeypatch):
+    from app_pda import fuente
+
+    monkeypatch.setattr(fuente.odoo_adapter, "leer_llegadas", _OdooQueFalla(0))
+    monkeypatch.setattr(fuente.odoo_adapter.LectorOdoo, "desde_env", classmethod(lambda cls, *a: None))
+    app = crear_app(Ajustes(carpeta_csv=CARPETA_CSV, base_datos=tmp_path / "pda.sqlite3", fuente="odoo"))
+
+    with TestClient(app) as c:
+        respuesta = c.get("/")
+
+    assert respuesta.status_code == 503
+    assert "No se puede leer el ERP" in respuesta.text and "clave caducada" in respuesta.text
+
+
+def test_con_datos_antiguos_la_pda_avisa_de_que_no_estan_al_dia(tmp_path, monkeypatch):
+    from app_pda import fuente
+
+    monkeypatch.setattr(fuente.odoo_adapter, "leer_llegadas", _OdooQueFalla(1))
+    monkeypatch.setattr(fuente.odoo_adapter.LectorOdoo, "desde_env", classmethod(lambda cls, *a: None))
+    monkeypatch.setattr(fuente, "SEGUNDOS_EN_MEMORIA", 0)
+    app = crear_app(Ajustes(carpeta_csv=CARPETA_CSV, base_datos=tmp_path / "pda.sqlite3", fuente="odoo"))
+
+    with TestClient(app) as c:
+        assert c.get("/").status_code == 200
+        pagina = c.get("/").text
+
+    assert "Datos del ERP sin actualizar" in pagina
+
+
+def test_una_fuente_desconocida_se_dice_al_arrancar(monkeypatch):
+    from app_pda.main import ajustes_desde_entorno
+
+    monkeypatch.setenv("PDA_FUENTE", "sap")
+
+    with pytest.raises(ValueError, match="PDA_FUENTE"):
+        ajustes_desde_entorno()

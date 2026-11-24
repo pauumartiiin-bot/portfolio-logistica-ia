@@ -17,6 +17,7 @@ import os
 from collections.abc import Awaitable, Callable
 from datetime import datetime
 from pathlib import Path
+from typing import Literal
 from urllib.parse import urlparse
 
 from fastapi import FastAPI, Request
@@ -25,9 +26,9 @@ from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app_pda.fuente import FuenteCsv
+from app_pda.fuente import FuenteCsv, FuenteOdoo, SinDatosDelErp
 from app_pda.modulos import bajadas, demo, llegadas
-from app_pda.plantillas import pagina
+from app_pda.plantillas import pagina, plantillas
 from app_pda.registro import Registro
 from app_pda.reloj import Reloj
 from app_pda.servicio import Servicio, SinAviso
@@ -62,13 +63,16 @@ class Ajustes(ModeloInmutable):
     base_datos: Path
     modo_demo: bool = True
     inicio_demo: datetime = INICIO_DE_LA_DEMO
+    fuente: Literal["csv", "odoo"] = "csv"
+    """De dónde salen los datos del ERP. La configuración de la herramienta sale siempre de `carpeta_csv`."""
 
 
 def crear_app(ajustes: Ajustes) -> FastAPI:
     app = FastAPI(title="Andén · prototipo de PDA", docs_url=None, redoc_url=None, openapi_url=None)
     registro = Registro(ajustes.base_datos)
     reloj = Reloj(registro, ajustes.modo_demo, ajustes.inicio_demo)
-    app.state.servicio = Servicio(FuenteCsv(ajustes.carpeta_csv), registro, reloj)
+    fuente = FuenteOdoo(ajustes.carpeta_csv) if ajustes.fuente == "odoo" else FuenteCsv(ajustes.carpeta_csv)
+    app.state.servicio = Servicio(fuente, registro, reloj)
     app.mount("/estaticos", StaticFiles(directory=CARPETA / "estaticos"), name="estaticos")
 
     @app.get("/", response_class=HTMLResponse)
@@ -89,6 +93,11 @@ def crear_app(ajustes: Ajustes) -> FastAPI:
         respuesta = await siguiente(request)
         respuesta.headers.update(CABECERAS_DE_SEGURIDAD)
         return respuesta
+
+    @app.exception_handler(SinDatosDelErp)
+    def sin_erp(request: Request, error: SinDatosDelErp) -> HTMLResponse:
+        """Sin datos del ERP no se puede pintar nada: una pantalla propia, que no los pide."""
+        return plantillas.TemplateResponse(request, "sin_erp.html", {"motivo": str(error)}, status_code=503)
 
     @app.exception_handler(SinAviso)
     def sin_aviso(request: Request, error: SinAviso) -> HTMLResponse:
@@ -111,11 +120,18 @@ def crear_app(ajustes: Ajustes) -> FastAPI:
     return app
 
 
+FUENTES = ("csv", "odoo")
+
+
 def ajustes_desde_entorno() -> Ajustes:
+    fuente = os.getenv("PDA_FUENTE", "csv")
+    if fuente not in FUENTES:
+        raise ValueError(f"PDA_FUENTE tiene que ser «csv» u «odoo», no «{fuente}»")
     return Ajustes(
         carpeta_csv=Path(os.getenv("PDA_CARPETA_CSV", str(CARPETA_CSV))),
         base_datos=Path(os.getenv("PDA_BASE_DATOS", str(CARPETA / "datos" / "pda.sqlite3"))),
         modo_demo=os.getenv("PDA_MODO_DEMO", "1") != "0",
+        fuente=fuente,
     )
 
 

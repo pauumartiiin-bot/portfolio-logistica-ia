@@ -9,7 +9,7 @@ responden a la vez al mismo aviso, el segundo ve la respuesta del primero y se r
 import threading
 from datetime import date, datetime
 
-from app_pda.fuente import DatosDeLaPda, FuenteCsv
+from app_pda.fuente import DatosDeLaPda, FuenteCsv, FuenteOdoo
 from app_pda.registro import Registro
 from app_pda.reloj import Reloj
 from comun.modelo import ModeloInmutable
@@ -48,7 +48,7 @@ def _cantidad(ref: str, texto: str) -> int:
 
 
 class Servicio:
-    def __init__(self, fuente: FuenteCsv, registro: Registro, reloj: Reloj) -> None:
+    def __init__(self, fuente: FuenteCsv | FuenteOdoo, registro: Registro, reloj: Reloj) -> None:
         self.fuente = fuente
         self.registro = registro
         self.reloj = reloj

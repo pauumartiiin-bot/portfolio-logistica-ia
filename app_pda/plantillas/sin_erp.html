@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sin datos del ERP · Andén</title>
+  <link rel="stylesheet" href="/estaticos/estilo.css">
+</head>
+<body>
+  <header class="barra"><a href="/" class="marca"><span class="marca-nombre">Andén</span></a></header>
+  <main class="pantalla">
+    <h1 class="titulo">No se puede leer el ERP</h1>
+    <p class="aviso-error" role="alert">{{ motivo }}</p>
+    <p class="nota">La PDA lee Odoo en solo lectura y ahora no responde. Comprueba que Odoo está en marcha y que la clave
+      de lectura no ha caducado, y vuelve a intentarlo en unos segundos.</p>
+    <a class="boton principal" href="/">Volver a intentarlo</a>
+  </main>
+</body>
+</html>

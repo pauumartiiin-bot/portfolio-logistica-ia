@@ -198,6 +198,7 @@ a { color: inherit; }
 
 .aviso-ok, .aviso-error { padding: 12px 14px; border-radius: var(--radio); font-weight: 700; border: var(--borde); }
 .aviso-ok { background: var(--verde-claro); }
+.aviso-fuente { margin: 0; padding: 8px var(--espacio); background: var(--ambar-claro); border-bottom: 2px solid var(--ambar); font-size: 0.9rem; font-weight: 700; }
 .aviso-error { background: #fde3e6; border-color: var(--rojo); }
 
 /* --- Detalle de un modelo */
