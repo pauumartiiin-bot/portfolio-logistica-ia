@@ -13,7 +13,7 @@ from app_pda.fuente import DatosDeLaPda, FuenteCsv, FuenteOdoo
 from app_pda.registro import Registro
 from app_pda.reloj import Reloj
 from comun.modelo import ModeloInmutable
-from demos.demo_03_aviso_llegadas import avisos, bajada
+from demos.demo_03_aviso_llegadas import avisos, bajada, resumen
 from demos.demo_03_aviso_llegadas.bajada import Bajada
 from demos.demo_03_aviso_llegadas.modelo import Aviso, LineaPeticion, ListaBajada, Respuesta, RespuestaTienda
 
@@ -73,6 +73,11 @@ class Servicio:
             lista = self._avisos(ahora, respuestas)
             self._ultimo_estado = (clave, Estado(ahora=ahora, avisos=lista, pendientes=avisos.pendientes_de_revisar(lista)))
         return self._ultimo_estado[1]
+
+    def resumen_del_dia(self) -> str:
+        """La frase de la pantalla de inicio: por plantilla, sin IA (D-042)."""
+        estado = self.estado()
+        return resumen.del_dia(estado.avisos, estado.ahora)
 
     def avisos_del_modelo(self, modelo: str) -> tuple[Aviso, ...]:
         delmodelo = tuple(a for a in self.estado().avisos if a.modelo == modelo)

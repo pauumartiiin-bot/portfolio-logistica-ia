@@ -633,3 +633,12 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - **La demo 02 sigue sin convertir horas** (D-031): sus datos se cargaron igual que los de la primera carga de esta demo.
   - **Un minuto de retraso** como mucho entre que se valida una entrada en Odoo y que sale en la PDA.
 
+## D-042 · Demo 03: resumen del día sin IA y portfolio (Fase 5) · 2026-11-24
+- **Contexto:** la Fase 5 dejaba como opción un resumen del día con IA («Han llegado 3 modelos nuevos de chaqueta y reposición de 2 cascos»), más la ficha, las capturas desde el móvil, el guion del vídeo, la propuesta y los logros. Plan aprobado por Pau el 24 de noviembre, con las opciones recomendadas.
+- **Opciones para el resumen:** A) plantilla, sin IA; B) IA (Claude Haiku) que redacta la frase con las cifras del código, a unos 0,0003 $ por resumen.
+- **Elección: A, sin IA.** Todos los datos de la frase (cuántos modelos, de qué familia y de qué tipo) ya los tienen las reglas, así que una plantilla la escribe siempre bien, gratis y sin poder inventar. La IA no aportaría nada y añadiría un riesgo. Es lo mismo que el resumen de la demo 02 (D-030) y lo que pide la regla 2. **La demo 03 no usa IA:** saber cuándo no hace falta también es parte del trabajo.
+- **El resumen** (`resumen.py`): lo llegado hoy hasta la hora, por tipo (nuevo, tallas o colores nuevos, reposición) y familia, y cuántos modelos quedan por revisar. Sale arriba en la pantalla de inicio de la PDA. 7 tests con el escenario.
+- **Portfolio:** ficha de la demo (`demos/demo_03_aviso_llegadas/README.md`), propuesta de una página (`docs/propuesta_mejora_demo03.md`), con la alerta de usuario de SAP Business One como primer nivel (D-033), guion del vídeo (`docs/guion_video_demo03.md`) y la demo 03 en el README del repositorio. También el icono de la PDA, que daba 404.
+- **Capturas:** desde el móvil de Pau (más creíbles que las simuladas de la demo 02, que no bajaban de 500 px), pendientes de añadir en `docs/capturas/demo03_*.png`.
+- **Horas al mes de la propuesta:** [MÉTRICA?]; se medirían en dos semanas apuntando cada bajada suelta.
+

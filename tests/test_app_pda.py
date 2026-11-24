@@ -489,3 +489,16 @@ def test_una_fuente_desconocida_se_dice_al_arrancar(monkeypatch):
 
     with pytest.raises(ValueError, match="PDA_FUENTE"):
         ajustes_desde_entorno()
+
+
+def test_el_inicio_ensena_el_resumen_del_dia(cliente):
+    assert "Llegadas de hoy: reposición de 1 modelo de pantalones. Queda 1 por revisar." in cliente.get("/").text
+
+
+def test_la_pda_tiene_icono_y_el_navegador_lo_encuentra(cliente):
+    assert 'rel="icon"' in cliente.get("/").text
+    for ruta in ("/favicon.ico", "/estaticos/icono.svg"):
+        icono = cliente.get(ruta)
+        assert icono.status_code == 200
+        assert icono.headers["content-type"].startswith("image/svg+xml")
+        assert "default-src 'self'" in icono.headers["content-security-policy"]

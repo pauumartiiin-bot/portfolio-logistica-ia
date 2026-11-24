@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block titulo %}Inicio{% endblock %}
 {% block contenido %}
+<p class="resumen" role="status">{{ resumen }}</p>
 <h1 class="titulo">¿Qué hacemos?</h1>
 <nav class="secciones" aria-label="Secciones de la PDA">
   {% for seccion in secciones %}

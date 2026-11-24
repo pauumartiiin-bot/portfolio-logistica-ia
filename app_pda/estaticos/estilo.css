@@ -126,6 +126,15 @@ a { color: inherit; }
 
 /* --- Inicio: secciones como etiquetas de estantería */
 
+.resumen {
+  margin: 4px 0 18px;
+  padding: 12px 14px;
+  border-left: 6px solid var(--ambar);
+  background: var(--superficie);
+  border-radius: 0 var(--radio) var(--radio) 0;
+  font-weight: 600;
+}
+
 .secciones { display: grid; gap: 14px; }
 
 .seccion {

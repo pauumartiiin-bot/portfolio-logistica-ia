@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -79,7 +79,13 @@ def crear_app(ajustes: Ajustes) -> FastAPI:
     def inicio(request: Request) -> HTMLResponse:
         servicio = request.app.state.servicio
         por_bajar = [l for l in servicio.listas() if (l.dia, l.familia) not in servicio.registro.bajadas_marcadas()]
-        return pagina(request, "inicio.html", {"lineas_por_bajar": sum(len(l.lineas) for l in por_bajar)})
+        contexto = {"lineas_por_bajar": sum(len(l.lineas) for l in por_bajar), "resumen": servicio.resumen_del_dia()}
+        return pagina(request, "inicio.html", contexto)
+
+    @app.get("/favicon.ico", include_in_schema=False)
+    def icono() -> FileResponse:
+        """Los navegadores piden el icono aquí aunque la página diga otra cosa: se sirve el mismo dibujo."""
+        return FileResponse(CARPETA / "estaticos" / "icono.svg", media_type="image/svg+xml")
 
     @app.get("/contador", response_class=HTMLResponse)
     def contador(request: Request) -> HTMLResponse:
