@@ -270,3 +270,15 @@ Cada aparato de la Wi-Fi tiene su número (el ordenador, la 89; el móvil, la 96
 ### Fecha de puesta en marcha
 Una herramienta que avisa de novedades tiene que saber desde cuándo avisa: lo anterior sirve de historia (para saber si algo es nuevo), pero no genera avisos que nadie va a revisar.
 
+### Odoo guarda las fechas en UTC
+Odoo guarda todas las fechas en hora universal (UTC) y las enseña en la hora de cada usuario. En España, en invierno van una hora por delante y en verano, dos. Una herramienta que lee de Odoo y no convierte ve todo una o dos horas antes. Equivalencia en SAP Business One: guarda la fecha y la hora del documento tal cual (hora local del servidor), sin conversión.
+
+### Operación idempotente
+La que, repetida, deja todo igual que la primera vez. El script que corrigió las fechas de Odoo solo cambia lo que está mal: si se lanza dos veces, la segunda no toca nada. Así se puede repetir sin miedo si falla a medias.
+
+### Guardar en memoria un rato y seguir con lo último leído
+Leer el ERP en cada pantalla sería lento: la PDA guarda lo leído un minuto. Si Odoo deja de responder, sigue enseñando lo último que leyó y lo avisa, en lugar de dejar de funcionar.
+
+### Cuándo no usar IA
+Si todos los datos de un texto ya los tiene el código, una plantilla lo escribe siempre bien, gratis y sin poder inventar. La IA tiene sentido donde no hay regla fija: leer documentos desordenados o proponer hipótesis.
+

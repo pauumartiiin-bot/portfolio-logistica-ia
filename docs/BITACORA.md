@@ -12,6 +12,22 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-11-24 · Demo 03 · Fases 4 y 5 (terminadas)
+- **Qué hicimos:**
+  - **Fase 4 · Lectura de Odoo:** `leer_llegadas` en el adaptador común, en solo lectura, con las horas de Odoo (UTC) pasadas a la de la tienda (Madrid, con horario de verano), la familia por categoría y el código de modelo por la referencia sin talla ni color. Se corrigieron con un script las fechas de `motodemo03`, que la primera carga escribió sin convertir (26 albaranes); la carga ya escribe en UTC. La evaluación de los 14 casos leyendo de Odoo da «todo lo esperado», y la PDA puede leer de Odoo (`PDA_FUENTE=odoo`).
+  - **Fase 5 · Resumen y portfolio:** resumen del día con una plantilla, sin IA, en la pantalla de inicio de la PDA; ficha de la demo, propuesta de una página (primer nivel: una alerta de usuario de SAP Business One), guion del vídeo, la demo 03 en el README, logros e icono de la PDA. Cinco capturas: cuatro desde el móvil de Pau y una de Odoo.
+- **Resultado:** 862 tests, 38 contra Odoo. En la pantalla de Odoo, la entrada del lunes sale ya a las 9:00, la hora de la tienda.
+- **Decisiones:** D-041 (horas, código de modelo y PDA leyendo de Odoo) y D-042 (resumen sin IA y portfolio).
+- **Errores y cómo se resolvieron:**
+  - **Revisión de código de la Fase 4** (ningún crítico): dos plantillas con el mismo código de modelo se habrían mezclado, y con Odoo caído la PDA daba error en todas las pantallas. Ahora cada plantilla repetida usa su número, y la PDA sigue con lo último leído y lo avisa.
+  - **Revisión de la Fase 5:** la frase del resumen encadenaba «y» con varios tipos a la vez, y con Odoo la familia habría salido como «moto / cascos». También se corrigió una frase de la ficha que mezclaba la prueba a mano en el móvil con el test automático.
+  - **Tres cifras mal contadas en tests escritos por Claude** (el contador del miércoles, la reposición del lunes y el orden de las horas de un test de caché): los tests lo detectaron antes de dar nada por bueno.
+  - **La PDA no cargaba en el móvil:** no estaba arrancada. Claude la arrancó en una pestaña de la terminal.
+  - **Las capturas del móvil** llegaron con doble terminación (`.png.jpeg`) y destaparon un fallo: Safari pintaba de azul los botones − y +. Corregido en el CSS.
+- **Qué he aprendido:** que Odoo guarda en UTC y enseña en la hora del usuario; qué es una operación idempotente; guardar datos un rato en memoria y seguir con lo último leído si la fuente falla; y que saber cuándo no hace falta la IA también es parte del trabajo. En `APRENDIZAJE.md`.
+- **Tiempo invertido:** 54 min de uso real, de 18:32 a 19:26, sacado de las horas de la conversación (criterio acordado: sin huecos de inactividad; hoy no hubo ninguno de más de 20 min).
+- **Siguiente paso:** grabar los vídeos de las tres demos; preguntar la lógica del algoritmo de las listas de la tienda; en enero, el recuento de la demo 02 como segundo módulo de la PDA. Las API keys de Odoo caducan el 22 de diciembre.
+
 ## 2026-11-22 · Demo 03 · Fases 1, 2 y 3 (terminadas)
 - **Qué hicimos:**
   - **Fase 1 · Datos ficticios:** escenario escrito a mano con 43 variantes en 4 familias, historia desde septiembre y una semana de llegadas (16–20 nov) con los 12 casos y dos más; lo esperado (avisos, listas y contador) como examen de la Fase 2. CSV y carga real en `motodemo03`, con verificación «todo correcto».
