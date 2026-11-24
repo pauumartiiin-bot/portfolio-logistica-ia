@@ -250,6 +250,7 @@ a { color: inherit; }
   border: var(--borde);
   border-radius: 10px;
   background: var(--papel);
+  color: var(--tinta); /* sin esto, Safari en el iPhone los pinta de azul */
   font-size: 1.5rem;
   font-weight: 900;
   line-height: 1;

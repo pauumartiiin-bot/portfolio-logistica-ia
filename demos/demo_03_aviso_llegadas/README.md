@@ -2,7 +2,11 @@
 
 > **Estado:** terminada como prototipo. Reglas sin IA, lectura desde Odoo 20 Community (solo lectura) y una web app que simula una PDA, evaluadas con datos ficticios y probada en un móvil real. Todos los datos son ficticios.
 
-<!-- Capturas desde el móvil: docs/capturas/demo03_*.png (pendientes de añadir) -->
+| Inicio de la PDA | Llegadas pendientes |
+|---|---|
+| ![Pantalla de inicio: resumen del día y número en rojo](../../docs/capturas/demo03_inicio.jpg) | ![Lista de avisos por modelo, del más antiguo al más nuevo](../../docs/capturas/demo03_llegadas.jpg) |
+
+*Capturas hechas en un móvil real, con la demo en el lunes 16 a las 9:00 y el miércoles 18 a las 8:30.*
 
 ## Caso real (anonimizado)
 
@@ -29,6 +33,14 @@ La tienda ya hace **una lista de bajada al día por familia**, generada por un a
 | **Lista de bajada** | Lo pedido se suma a **la lista del día de su familia**, la que ya hace la tienda, en vez de llegar suelto: cierra a las 20:00 y se baja a la mañana siguiente de apertura (la víspera de un sábado abierto, a las 18:00 y esa tarde; los festivos se cierra). Se imprime o se descarga en CSV |
 
 La PDA es una web app propia, **«Andén · prototipo de PDA»**, con nombre y aspecto ficticios: botones grandes para usar con guantes, pensada para el móvil y preparada para recibir otros módulos (el recuento de la demo 02, en enero).
+
+| Respuesta de la tienda | Lista de bajada para el almacén |
+|---|---|
+| ![Detalle de un modelo: lo que ha llegado por talla y color, con − y + para pedir](../../docs/capturas/demo03_detalle.jpg) | ![Lista de pantalones del miércoles, que se baja el jueves por la mañana](../../docs/capturas/demo03_bajadas.jpg) |
+
+La entrada en Odoo, leída en solo lectura y en la hora de la tienda (9:00):
+
+![Recepción ENT/00008 en Odoo 20 Community, validada el 16 de noviembre a las 9:00](../../docs/capturas/demo03_odoo_entrada.png)
 
 ## Regla, IA y persona
 
