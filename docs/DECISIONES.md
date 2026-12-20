@@ -650,3 +650,16 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Herramienta:** `git-filter-repo` se instaló en el `.venv` del proyecto, no en el Python global ni en `requirements.txt`: es de un solo uso y la demo no la necesita.
 - **Para los commits nuevos:** `user.email` del repositorio apunta al noreply.
 
+
+## D-044 · Repositorio: CLAUDE.md aligerado antes de publicar · 2026-12-21
+- **Contexto:** CLAUDE.md había crecido hasta unos 40.000 caracteres con el diseño y el historial de las tres demos. Se carga en cada sesión y se iba a publicar; Pau pidió dejarlo por debajo de 12.000 sin perder nada.
+- **Opciones:** A) resumir las secciones de las demos; B) moverlas tal cual a un archivo por demo y dejar en CLAUDE.md solo lo que vale para todas; C) un solo archivo de historial para todo.
+- **Elección: B.** Nada se resume ni se pierde, y cada demo tiene su diseño, sus casos, sus fases y su estado juntos en `demos/<demo>/ESTADO.md`. Lo que no es de una sola demo va a `docs/ESTADO_GENERAL.md`. Un script comprobó línea a línea, contra la versión anterior, que no falta ninguna (183 líneas, 0 perdidas). CLAUDE.md queda en 11.860 caracteres, con un «Estado» corto que dice dónde mirar.
+- **Para adelante:** el estado de cada demo se actualiza en su `ESTADO.md`, no en CLAUDE.md (apuntado en «Seguimiento»).
+
+## D-045 · Repositorio: privacidad y licencia antes de publicar · 2026-12-21
+- **Contexto:** revisión de solo lectura de los archivos publicables y de todo el historial: empresa, compañeros, correo, rutas, teléfonos, claves y metadatos de imágenes y PDF. Solo salieron dos rastros menores: una palabra corriente que coincide con el nombre de la empresa y una ruta con el usuario de Windows en la bitácora.
+- **Opciones:** A) arreglar los archivos actuales; B) además, reescribir el historial con `git filter-repo --replace-text` para que no quede en commits antiguos; C) no tocar nada.
+- **Elección: A, por ahora** (aprobado por Pau). El riesgo es bajo: esa palabra suelta es corriente y la ruta solo enseña el usuario de Windows. B sigue abierta y es barata mientras no haya remoto, pero cambia otra vez todos los hashes.
+- **Licencia:** sin archivo LICENSE; una sección en el README: el código se publica para consulta, todos los derechos reservados. Sin licencia, nadie puede reutilizar el código, que es lo que se quiere para un portfolio.
+- **Rama `claude/demos-rol-presentation-7e6553`:** fusionada y sin nada que no esté en main; su worktree solo tiene archivos ignorados. Se deja como está hasta que Pau decida. Subiendo solo `main`, no se publica.

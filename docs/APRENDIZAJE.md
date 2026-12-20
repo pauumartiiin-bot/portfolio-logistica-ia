@@ -291,3 +291,12 @@ Un bundle es el repositorio entero (todas las ramas y su historia) en un solo ar
 ### Cuándo no usar IA
 Si todos los datos de un texto ya los tiene el código, una plantilla lo escribe siempre bien, gratis y sin poder inventar. La IA tiene sentido donde no hay regla fija: leer documentos desordenados o proponer hipótesis.
 
+
+### `.gitignore` frente a `.git/info/exclude`
+Los dos le dicen a Git qué no seguir. `.gitignore` se sube con el repositorio y vale para todos los clones; `.git/info/exclude` es local y no se publica, útil para ignorar algo sin que se vea su nombre. Sin equivalencia en SAP Business One.
+
+### Metadatos de las fotos (EXIF)
+Una foto del móvil puede llevar dentro el modelo del teléfono, la fecha y la ubicación GPS. Antes de publicar capturas se comprueba que no los tengan (aquí, con la librería Pillow). Sin equivalencia en SAP Business One.
+
+### Código publicado sin licencia
+En GitHub, un repositorio sin licencia se puede ver, pero no reutilizar: todos los derechos son del autor. Se deja claro con una sección «Licencia» en el README. Sin equivalencia en SAP Business One.

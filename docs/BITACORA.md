@@ -12,6 +12,22 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-12-21 · Repositorio · Listo para publicar en GitHub (CLAUDE.md, perfil y privacidad)
+- **Qué hicimos:**
+  - **CLAUDE.md aligerado** de 39.739 a 11.655 caracteres. Las secciones de las tres demos y las líneas de «Estado actual» pasan, sin resumir, a `demos/<demo>/ESTADO.md`; lo general (demo de la PDA cancelada, API keys, pendientes comunes) va a `docs/ESTADO_GENERAL.md`. En CLAUDE.md queda un «Estado» de 4 líneas. Un script comprobó que las 183 líneas no vacías que salen están en alguno de los archivos nuevos: 0 perdidas.
+  - **Perfil actualizado** en CLAUDE.md, README.md («Sobre mí») y LOGROS_CV.md («Perfil»): SGA integrado con SAP Business One (no SAP directamente), Máster en Inteligencia Artificial de BIG school (título propio) y objetivo de perfil técnico de ERP para logística. Con el perfil, CLAUDE.md queda en 11.860 caracteres.
+  - **Revisión de privacidad** (solo lectura) de los archivos publicables y de los 46 commits: sin nombres de compañeros, sin correo personal (todos los commits con el *noreply*), sin teléfonos ni claves; capturas sin EXIF ni GPS y PDF solo con la fecha. `.env`, `.venv`, `app_pda/datos` y `presentacion` no se publicarían (`presentacion`, por `.git/info/exclude`) y `.env.example` no tiene valores, ni los tuvo.
+  - **Limpieza aprobada por Pau:** una palabra que coincide con el nombre de la empresa → «tienda de saldos» (ESTADO de la demo 02), la ruta local de la copia de seguridad fuera de esta bitácora y «como haría en SAP» → «como se haría en el ERP» (ESTADO de la demo 01).
+  - **Licencia:** sección al final del README: el código se publica para consulta, todos los derechos reservados. Sin archivo LICENSE.
+- **Decisiones:** D-044 (cómo aligerar CLAUDE.md) y D-045 (privacidad antes de publicar: arreglar los archivos y no reescribir el historial).
+- **Errores y cómo se resolvieron:**
+  - La primera comprobación dio una línea perdida: el encabezado «## Estado actual», que en los archivos nuevos se llamaba «## Estado». Se renombró y quedó en 0.
+  - Una frase de la parte 2 se propuso con el número equivocado en el botón («frase 2» en vez de la 4); se aclaró antes de tocarla.
+  - Otra sesión de Claude hizo dos commits en la misma carpeta mientras trabajábamos (`ebd5dba` y `82e5bb0`). No hubo choque: cada commit solo llevó sus archivos y la línea que esa sesión cambió en CLAUDE.md llegó a `ESTADO.md` de la demo 01.
+- **Qué he aprendido:** `.git/info/exclude` frente a `.gitignore`; que las fotos pueden llevar la ubicación en los metadatos (EXIF) y cómo comprobarlo; que, sin archivo de licencia, el código publicado no se puede reutilizar.
+- **Tiempo invertido:** 25 min de uso real (00:25–00:50 del 21 dic), sacado de las horas de la conversación; sin huecos de más de 20 min.
+- **Siguiente paso:** decidir si se reescribe el historial para quitar esa palabra y la ruta de los commits antiguos (opcional, D-045) y si se quita el worktree y su rama; crear el repositorio en GitHub, añadir el remoto y subir solo `main`.
+
 ## 2026-12-20 · Repositorio · Correo de autor antes de publicar en GitHub
 - **Qué hicimos:**
   - **Comprobaciones (solo lectura):** 42 commits, todos con el correo personal de Pau como autor y como committer; dos ramas (`main` y `claude/demos-rol-presentation-7e6553`, ya fusionada y en el mismo commit), un worktree limpio, sin remoto, sin etiquetas y sin cambios reales. El correo personal no aparecía en ningún archivo ni mensaje de commit: bastaba con cambiar autor y committer.
