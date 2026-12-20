@@ -12,6 +12,19 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-12-20 · Repositorio · Correo de autor antes de publicar en GitHub
+- **Qué hicimos:**
+  - **Comprobaciones (solo lectura):** 42 commits, todos con el correo personal de Pau como autor y como committer; dos ramas (`main` y `claude/demos-rol-presentation-7e6553`, ya fusionada y en el mismo commit), un worktree limpio, sin remoto, sin etiquetas y sin cambios reales. El correo personal no aparecía en ningún archivo ni mensaje de commit: bastaba con cambiar autor y committer.
+  - **Copia de seguridad** en una carpeta de copias fuera de OneDrive: un `git bundle` de todas las ramas (1,8 MB, verificado) y la carpeta entera con `.git` y `.env`, sin `.venv` ni `.pytest_cache` (160,9 MB). La carpeta lleva las claves: se queda solo en este ordenador.
+  - **Reescritura** con `git filter-repo` y un mailmap temporal fuera del repositorio (borrado al terminar): el correo nuevo es el *noreply* de GitHub y el nombre sigue siendo «Pau». Los mensajes no cambian (las líneas `Co-Authored-By` siguen).
+  - **Comprobación:** cero commits con el correo antiguo; cada rama, 42 commits y el mismo árbol que antes (`5bb3350…`): no se ha tocado el contenido, solo cambian los hashes. `git fsck` sin errores y los commits antiguos ya no están en el repositorio. `user.email` del repositorio apunta al noreply.
+- **Resultado:** 825 tests pasan y 37 se saltan: los que van contra Odoo, que no estaba en marcha. No se ha probado contra Odoo, pero el contenido es idéntico byte a byte (mismo árbol).
+- **Decisiones:** D-043 (cómo cambiar el correo y qué hacer con el worktree).
+- **Errores y cómo se resolvieron:** filter-repo se negó a trabajar sin `--force` porque el repositorio «no parece un clon recién hecho» (tenía objetos sin empaquetar). Pau lo aprobó tras la explicación: había copia comprobada, ningún remoto y nada sin commit. El primer hash citado en esta bitácora (`a788b1e`) se actualizó al nuevo.
+- **Qué he aprendido:** el correo *noreply* de GitHub; que reescribir el historial cambia todos los hashes aunque el contenido sea el mismo, y cómo demostrarlo comparando el árbol; qué es un `git bundle` y un mailmap. En `APRENDIZAJE.md`.
+- **Tiempo invertido:** 8 min de uso real hasta escribir esta entrada (22:24–22:25 del 20 dic y 00:18–00:26 del 21), sacado de las horas de la conversación. Se quitó un hueco de 1 h 53 min sin actividad entre las comprobaciones y el «sigue».
+- **Siguiente paso:** decidir qué se publica (por ejemplo, si `CLAUDE.md` sube tal cual), crear el repositorio en GitHub con la cuenta del noreply, añadir el remoto y hacer el primer push. Ojo: la carpeta `presentacion/` (la presentación, sus vídeos y audios) vive solo dentro del worktree y fuera de Git; si se limpia el worktree, solo queda en la copia. Conviene moverla a un sitio propio. Las API keys de Odoo caducan el 22 de diciembre.
+
 ## 2026-11-24 · Demo 03 · Fases 4 y 5 (terminadas)
 - **Qué hicimos:**
   - **Fase 4 · Lectura de Odoo:** `leer_llegadas` en el adaptador común, en solo lectura, con las horas de Odoo (UTC) pasadas a la de la tienda (Madrid, con horario de verano), la familia por categoría y el código de modelo por la referencia sin talla ni color. Se corrigieron con un script las fechas de `motodemo03`, que la primera carga escribió sin convertir (26 albaranes); la carga ya escribe en UTC. La evaluación de los 14 casos leyendo de Odoo da «todo lo esperado», y la PDA puede leer de Odoo (`PDA_FUENTE=odoo`).
@@ -289,7 +302,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:** plan de la Fase 1 (datos ficticios), pendiente de confirmar. Las API keys caducan el 2026-12-03.
 
 ## 2026-11-01 · Demo 01 · Fase 0 (preparación)
-- **Qué hicimos:** copiar `CLAUDE.md` a la raíz; revisar el plan y sus riesgos; comprobar los requisitos del equipo; crear el esqueleto del repositorio y el primer commit (`a788b1e`); preparar el plan de la Fase 0, pendiente de confirmar. Todavía no se ha instalado nada.
+- **Qué hicimos:** copiar `CLAUDE.md` a la raíz; revisar el plan y sus riesgos; comprobar los requisitos del equipo; crear el esqueleto del repositorio y el primer commit (`8368601`; era `a788b1e` antes de cambiar el correo de autor el 21 dic, D-043); preparar el plan de la Fase 0, pendiente de confirmar. Todavía no se ha instalado nada.
 - **Requisitos comprobados:** Windows 11 Home (build 26200), 15,8 GB de RAM, 247 GB libres en C:, Git 2.54 y Python 3.14.6. Faltan WSL2 y Docker Desktop.
 - **Decisiones:** ninguna técnica cerrada. Propuestas pendientes de confirmar: imagen `odoo:20.0-20261015`, `postgres:16` y dos usuarios de Odoo (carga y solo lectura).
 - **Errores y cómo se resolvieron:** Windows indica `VirtualizationFirmwareEnabled = False`, pero es engañoso con un hipervisor activo: `HypervisorPresent = True` y la seguridad basada en virtualización está en ejecución, así que la virtualización funciona. Falta confirmarlo al instalar WSL2.

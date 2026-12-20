@@ -279,6 +279,15 @@ La que, repetida, deja todo igual que la primera vez. El script que corrigió la
 ### Guardar en memoria un rato y seguir con lo último leído
 Leer el ERP en cada pantalla sería lento: la PDA guarda lo leído un minuto. Si Odoo deja de responder, sigue enseñando lo último que leyó y lo avisa, en lugar de dejar de funcionar.
 
+### Correo *noreply* de GitHub
+Una dirección que da GitHub (`número+usuario@users.noreply.github.com`) para firmar los commits sin enseñar el correo personal. GitHub enlaza igualmente cada commit con la cuenta. Sin equivalencia en SAP Business One.
+
+### Reescribir el historial: cambian los hashes, no el contenido
+El hash de un commit depende de su autor, su fecha y su commit padre, así que cambiar el correo cambia todos los hashes. El «árbol» (`rama^{tree}`) es la huella del contenido: si coincide antes y después, ningún archivo ha cambiado. Por eso solo se reescribe lo que no se ha publicado.
+
+### `git bundle` y mailmap
+Un bundle es el repositorio entero (todas las ramas y su historia) en un solo archivo, que se puede verificar y clonar. Un mailmap es una tabla «nombre y correo nuevos ← correo antiguo» que `git filter-repo` usa para cambiar autor y committer en todos los commits.
+
 ### Cuándo no usar IA
 Si todos los datos de un texto ya los tiene el código, una plantilla lo escribe siempre bien, gratis y sin poder inventar. La IA tiene sentido donde no hay regla fija: leer documentos desordenados o proponer hipótesis.
 

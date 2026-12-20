@@ -642,3 +642,11 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Capturas:** cuatro desde el móvil de Pau (un iPhone, más creíbles que las simuladas de la demo 02, que no bajaban de 500 px) y una de Odoo desde el ordenador, en `docs/capturas/demo03_*`. Revisadas: no sale nada personal (la IP es la interna de casa). Destaparon un fallo que el navegador del ordenador no enseñaba: Safari pintaba de azul los botones − y +; corregido en el CSS.
 - **Horas al mes de la propuesta:** [MÉTRICA?]; se medirían en dos semanas apuntando cada bajada suelta.
 
+## D-043 · Repositorio: correo *noreply* de GitHub en todo el historial · 2026-12-20
+- **Contexto:** antes de publicar el repositorio en GitHub, los 42 commits llevaban el correo personal de Pau como autor y committer. Al publicarlo, ese correo quedaría visible para cualquiera. El repositorio no tenía remoto, así que reescribir el historial no afectaba a nadie más.
+- **Opciones:** A) `git filter-repo` con un mailmap sobre el propio repositorio (necesita `--force`); B) lo mismo sobre un clon nuevo y sustituir la carpeta; C) `git filter-branch` (obsoleto y lento; la propia documentación de Git lo desaconseja); D) no reescribir y cambiar el correo solo para los commits nuevos (el antiguo seguiría en los 42 publicados).
+- **Elección: A.** Con una copia de seguridad comprobada (bundle y carpeta), sin remoto y sin cambios sin commit, `--force` no añade riesgo, y el clon nuevo (B) no traería `.env`, `.venv` ni el worktree con la presentación. Comprobado después: mismo número de commits y mismo árbol por rama, ningún correo antiguo y `git fsck` limpio.
+- **Worktree:** se dejó como estaba (opción menos destructiva). Su rama, ya fusionada, se reescribió con las demás y sigue limpia porque el contenido es idéntico.
+- **Herramienta:** `git-filter-repo` se instaló en el `.venv` del proyecto, no en el Python global ni en `requirements.txt`: es de un solo uso y la demo no la necesita.
+- **Para los commits nuevos:** `user.email` del repositorio apunta al noreply.
+

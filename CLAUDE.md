@@ -319,7 +319,7 @@ Una web app que simula una PDA y reúne los módulos de las demos. Vive en `app_
 - Demo 01 · Fase 3: terminada el 10 nov (extracción, emparejamiento y redacción con IA y reglas de control; Claude Haiku 5.5 por defecto y Groq como alternativa, decisión D-014).
 - Demo 01 · Fase 4: terminada el 11 nov (adaptador de Odoo de solo lectura; mismo resultado desde Odoo que desde CSV en los 16 casos; D-015 a D-017).
 - Demo 01 · Fase 5: terminada el 11 nov (pantalla Streamlit, ficha de la demo, capturas, borrador de propuesta y guion del vídeo; D-018).
-- Demo 01 · Pendiente: grabar el vídeo y decidir qué se publica en GitHub (`CLAUDE.md`, correo de los commits).
+- Demo 01 · Pendiente: grabar el vídeo y decidir qué se publica en GitHub (`CLAUDE.md`). El correo de los commits ya está resuelto: el 21 dic se cambió en todo el historial por el *noreply* de GitHub (D-043).
 - Demo de la PDA (codificación de material nuevo): cancelada el 14 nov (D-022). La PDA del ERP ya permite codificar; el problema es de adopción y va como propuesta de proceso. Solo hubo diseño y comprobaciones el 12 nov (D-019 a D-021); sin código. La regla 3 no cambia.
 - Demo 02 · Conciliación de stock negativo · Fase 0: terminada el 14 nov (comprobaciones en Odoo, D-023; decisiones de Pau, D-024; modelo común ampliado y carpeta de la demo, D-025). Sin instalar nada.
 - Demo 02 · Fase 1: terminada el 15 nov (D-026 y D-028). Escenario de 8 meses con los 12 casos y uno más, CSV en `datos_ficticios/negativos/csv/` y carga real en `motodemo02`: 47 s, y la verificación coincide en todo (artículos, pedidos, 422 movimientos con su tipo y su fecha, pendientes, 68 ventas por canal y stock). `motodemo02` usa de momento las mismas claves que `motodemo`.
