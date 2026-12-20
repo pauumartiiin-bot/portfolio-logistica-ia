@@ -93,3 +93,7 @@ app_pda/          web app que simula una PDA (Andén): un módulo por demo
 docs/             bitácora, decisiones, logros, aprendizaje y prompts
 tests/            pruebas
 ```
+
+## Licencia
+
+El código se publica para consulta. Todos los derechos reservados.

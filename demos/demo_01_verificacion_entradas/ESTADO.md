@@ -14,7 +14,7 @@ Dos entradas de tejanos de moto. El pedido de compra decía «negro» y llegó �
 Una sola pantalla pone en paralelo, línea a línea (artículo, talla y color), cuatro fuentes:
 1. **Pedido de compra** (lo que pedimos), en Odoo.
 2. **Albarán del proveedor** (lo que dice que manda): PDF o texto de correo; la foto de la etiqueta queda para más adelante.
-3. **Entrada** (lo que la persona ha contado y registra), en Odoo, hecha a mano por mí como haría en SAP.
+3. **Entrada** (lo que la persona ha contado y registra), en Odoo, hecha a mano por mí como se haría en el ERP.
 4. **Stock** del artículo en ese almacén: el de antes y el que quedará tras la entrada.
 
 Cada comparación destapa un error distinto:
