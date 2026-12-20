@@ -12,6 +12,18 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-12-21 · Repositorio · Historial sin los dos rastros de la revisión de privacidad
+- **Qué hicimos:**
+  - **Archivos actuales:** el cierre anterior había vuelto a escribir la palabra del nombre de la empresa en 4 líneas de esta bitácora y de D-045; se cambió por una descripción.
+  - **Copia de seguridad** en la carpeta de copias de siempre: `portfolio-2026-12-21.bundle` (1,9 MB, «is okay», historia completa de las dos ramas).
+  - **Reescritura** con `git filter-repo --replace-text` y `--replace-message`, con pares literales que dejan el mismo texto que ya tenían los archivos actuales: la palabra pasa a «tienda de saldos», la ruta de la copia pasa a «una carpeta de copias», y el mensaje de un commit se corrige. El archivo de pares, que llevaba la palabra y la ruta, estaba fuera del repositorio y se borró al terminar.
+  - **Comprobación:** cero coincidencias en los 48 commits y en los mensajes; **el árbol de `main` es idéntico al de antes** (`7542a77…`), así que el contenido de hoy no ha cambiado; `git fsck` sin errores; todos los commits siguen con el *noreply*. La rama del worktree sigue fusionada y, comparada con la copia, solo cambia la línea de CLAUDE.md esperada. Worktree alineado con `git reset --hard`; su `app_pda/datos` sigue en su sitio.
+- **Decisiones:** D-046.
+- **Errores y cómo se resolvieron:** el commit que arreglaba las 4 líneas desapareció en la reescritura: después de las sustituciones no cambiaba nada, y `filter-repo` quita los commits vacíos. Por eso hay 48 commits y no 49; el contenido es el mismo.
+- **Qué he aprendido:** `--replace-text` sustituye texto en todas las versiones de todos los archivos, y `--replace-message`, en los mensajes; si las sustituciones dejan el mismo texto que la versión actual, el árbol final no cambia y sirve de prueba.
+- **Tiempo invertido:** unos 5 min de uso real hasta escribir esta entrada (00:50–00:55 del 21 dic), sacado de las horas de la conversación; sin huecos.
+- **Siguiente paso:** crear el repositorio en GitHub, añadir el remoto y subir solo `main`; decidir si se quita el worktree y su rama; renovar las API keys de Odoo, que caducan el 22 dic.
+
 ## 2026-12-21 · Repositorio · Listo para publicar en GitHub (CLAUDE.md, perfil y privacidad)
 - **Qué hicimos:**
   - **CLAUDE.md aligerado** de 39.739 a 11.655 caracteres. Las secciones de las tres demos y las líneas de «Estado actual» pasan, sin resumir, a `demos/<demo>/ESTADO.md`; lo general (demo de la PDA cancelada, API keys, pendientes comunes) va a `docs/ESTADO_GENERAL.md`. En CLAUDE.md queda un «Estado» de 4 líneas. Un script comprobó que las 183 líneas no vacías que salen están en alguno de los archivos nuevos: 0 perdidas.
