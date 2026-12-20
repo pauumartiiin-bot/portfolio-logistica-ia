@@ -6,6 +6,12 @@ Serie de demos de logística con IA sobre un modelo de datos común, con Odoo Co
 
 Todos los datos son ficticios.
 
+## Sobre mí
+
+- Trabajo en el almacén de una empresa de retail: encargado de stock y segundo de entradas de material. Uso a diario un SGA integrado con SAP Business One (recepciones, inventario, revisión de stock y preparación de pedidos).
+- Formación: Máster en Inteligencia Artificial de BIG school (título propio).
+- Objetivo profesional: perfil técnico de ERP para logística, que construye herramientas, integraciones y automatizaciones, con SAP Business One de base y Odoo como puerta.
+
 ## Principios
 
 - **Regla e IA separadas.** Lo que se resuelve con una regla fija va en código determinista; la IA, solo donde no hay regla fija.

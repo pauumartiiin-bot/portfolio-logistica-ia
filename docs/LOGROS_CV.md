@@ -4,6 +4,14 @@ Solo logros reales. Fórmula: verbo de acción + qué + con qué + resultado. Si
 
 «Probado con Odoo X» solo si es verdad; para el resto, «diseñado para integrarse con…» o «funciona con exportaciones CSV de cualquier ERP».
 
+## Perfil
+
+- Trabajo en el almacén de una empresa de retail: encargado de stock y segundo de entradas de material. Uso a diario un SGA integrado con SAP Business One (recepciones, inventario, revisión de stock y preparación de pedidos).
+- Formación: Máster en Inteligencia Artificial de BIG school (título propio).
+- Objetivo profesional: perfil técnico de ERP para logística, que construye herramientas, integraciones y automatizaciones, con SAP Business One de base y Odoo como puerta.
+
+## Logros
+
 <!-- Plantilla:
 - AAAA-MM-DD · Demo NN: Verbo + qué + con qué + resultado.
 -->

@@ -1,10 +1,11 @@
 # Portfolio de logística con IA sobre Odoo
 
 ## Quién soy
-- Pau, España. Encargado de stock y segundo de entradas de material en el almacén de una cadena de retail de moto. Uso SAP Business One a diario (pedidos de compra, entradas de mercancía, recuentos, descuadres).
-- Máster universitario en IA (LLMs, IA generativa y aplicaciones prácticas).
-- Objetivo profesional: consultor junior de ERP (SAP Business One u Odoo) especializado en logística, con IA aplicada.
+- Pau, España. Trabajo en el almacén de una empresa de retail: encargado de stock y segundo de entradas de material. Uso a diario un SGA integrado con SAP Business One (recepciones, inventario, revisión de stock y preparación de pedidos).
+- Formación: Máster en Inteligencia Artificial de BIG school (título propio).
+- Objetivo profesional: perfil técnico de ERP para logística, que construye herramientas, integraciones y automatizaciones, con SAP Business One de base y Odoo como puerta.
 - Nivel técnico: Python inicial-intermedio (aprendo con este proyecto); Docker y Odoo, primera vez; Git básico; Windows. El proceso real de almacén lo domino.
+- En la documentación, no digas que uso SAP directamente (uso un SGA integrado con él) ni escribas «máster universitario».
 
 ## Cómo quiero que trabajes conmigo
 - En español. Explica lo justo para que aprenda: qué hace cada pieza y por qué. Si uso mal un término, corrígeme con naturalidad.
