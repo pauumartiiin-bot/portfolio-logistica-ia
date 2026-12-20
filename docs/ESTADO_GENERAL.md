@@ -1,0 +1,8 @@
+# Estado general del repositorio
+
+> Movido desde `CLAUDE.md` el 21 dic de 2026: las líneas de estado que no son de una sola demo.
+
+## Estado actual
+- Demo de la PDA (codificación de material nuevo): cancelada el 14 nov (D-022). La PDA del ERP ya permite codificar; el problema es de adopción y va como propuesta de proceso. Solo hubo diseño y comprobaciones el 12 nov (D-019 a D-021); sin código. La regla 3 no cambia.
+- Pendiente: grabar los vídeos de las dos demos; medir el tiempo por hoja con hojas reales; decidir qué se publica en GitHub. Sigue abierto el caso 4: si la oficina conoce una devolución antes de registrarla.
+- API keys de Odoo renovadas el 22 nov (D-036): una pareja (lectura y carga) por base, en `.env` sin sufijo (`motodemo`), con `_NEGATIVOS` (`motodemo02`) y con `_LLEGADAS` (`motodemo03`). Caducan el **22 dic**; la pantalla solo ofrece «1 día» o «1 mes».
