@@ -676,3 +676,12 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Opciones:** A) Pau crea el repositorio vacío en la web y Claude añade el remoto y sube; B) Claude lo crea en el navegador de la app; C) instalar `gh` y crearlo desde la terminal.
 - **Elección: A**, elegida por Pau: no instala nada y la cuenta la maneja solo Pau. Público, porque es un portfolio, con el nombre de la carpeta, en la cuenta del *noreply* (`pauumartiiin-bot`), para que los commits se enlacen con ella.
 - **Qué se sube:** solo `main` (`git push -u origin main`). La rama del worktree, ya fusionada, se queda en local.
+
+## D-048 · Claves de Odoo por un año: tope del grupo a 365 días · 2026-12-21
+- **Contexto:** las claves del 22 de noviembre (D-036) caducaban el 22 de diciembre a las 00:00 UTC, la 1:00 en España. Con «1 mes» habría que renovar seis claves cada mes.
+- **Opciones:** A) otra vez «1 mes»; B) subir el tope a 365 días y elegir «1 año».
+- **Elección: B** (decisión de Pau; cambia lo elegido en D-036). Odoo solo escucha en `127.0.0.1` y los datos son ficticios, así que una clave larga añade poco riesgo. En una empresa real convienen claves cortas.
+- **Cómo:** como administrador y con el modo desarrollador, Ajustes → Usuarios y compañías → Grupos → «Role / User» → pestaña Ajustes, casilla de días de las claves API. Odoo aplica el tope más alto de los grupos del usuario; el de 90 está en «Is regular user» y no se ha tocado.
+- **El tope se mira solo al crear la clave:** la caducidad queda guardada en ella. Por eso se recomienda devolverlo a 0 después; las claves creadas conservan su año.
+- **Límite:** al restaurar una base desde la copia limpia se pierden el tope y las claves nuevas.
+- **Para más adelante:** el código público de Odoo 20 ya tiene claves de solo lectura, que la versión instalada no trae. Encajarían con la regla 3 y con el límite de D-009; se probarán si se actualiza la imagen.

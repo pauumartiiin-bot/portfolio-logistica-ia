@@ -22,7 +22,7 @@ Los comandos se lanzan desde la raíz del repositorio, con Docker Desktop abiert
 4. **Segundo almacén.** Como administrador, en Inventario → Configuración → Almacenes, crear uno con nombre `MotoDemo Tienda` y código corto `TDA`. El usuario de carga no puede crearlo (D-008).
 5. **Usuario de carga.** Rol User, Compra e Inventario como Administrador, Productos como Crear.
 6. **Usuario de lectura.** Rol User y sin permisos de Compra, Inventario ni Productos. Con el modo desarrollador (`?debug=1`), en Ajustes → Usuarios y compañías → Grupos, añadirlo a «Mostrar funciones de contabilidad: solo lectura».
-7. **API keys.** Entrando con cada usuario: Mi perfil → Seguridad de la cuenta → Nueva clave API. Guardarlas en `.env` como `ODOO_API_KEY_LECTURA` y `ODOO_API_KEY_CARGA`. Caducan y se muestran una sola vez.
+7. **API keys.** Entrando con cada usuario: Mi perfil → Seguridad de la cuenta → Nueva clave API. Guardarlas en `.env` como `ODOO_API_KEY_LECTURA` y `ODOO_API_KEY_CARGA`. Caducan y se muestran una sola vez. La pantalla ofrece «1 día» y «1 mes»; para que salga «1 año», ver D-048 en `docs/DECISIONES.md`.
 8. **Prueba.** `.venv\Scripts\python odoo\probar_conexion.py` debe terminar con «Resultado: todo correcto».
 
 El usuario de lectura no queda bloqueado del todo: todo usuario interno puede escribir en `stock.move.line`. Ver D-002 y D-009 en `docs/DECISIONES.md`.

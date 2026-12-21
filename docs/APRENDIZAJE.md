@@ -303,3 +303,9 @@ En GitHub, un repositorio sin licencia se puede ver, pero no reutilizar: todos l
 
 ### Remoto y primer push
 Un remoto es la dirección de otra copia del repositorio; la de GitHub se llama, por costumbre, `origin` (`git remote add origin <url>`). `git push -u origin main` sube la rama y la deja enlazada, para que después baste con `git push` y `git status` diga si vas por delante o por detrás. Sin equivalencia en SAP Business One.
+
+### El tope de una API key se mira al crearla (Odoo)
+Odoo toma el tope más alto de los grupos del usuario y lo comprueba solo en el momento de crear la clave; después cuenta la fecha guardada, en hora UTC. Subir el tope, crear la clave y volver a bajarlo es válido. Sin equivalencia verificada en SAP Business One.
+
+### Comprobar que se usa lo nuevo
+Al cambiar una clave, lo viejo puede seguir funcionando un tiempo y dar una prueba buena por el motivo equivocado. Hay que comprobar cuál se está usando, no solo que funciona. Sirve igual para un recuento o una tarifa: primero, que sea la versión nueva.

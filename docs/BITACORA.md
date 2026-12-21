@@ -12,6 +12,20 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-12-21 · Odoo · API keys renovadas por un año
+- **Qué hicimos:**
+  - **Tope de duración:** Pau subió a 365 días el del grupo «Role / User» en `motodemo`, `motodemo02` y `motodemo03`, para que la pantalla ofreciera «1 año».
+  - **Seis claves nuevas**, creadas por Pau (lectura y carga en cada base) y guardadas en `.env`. Caducan el 21 de diciembre de 2027.
+  - **Comprobación sin ver los valores:** las seis de `.env` son las nuevas; cada una funciona en su base y Odoo la rechaza en las otras dos; lectura no puede crear recepciones y carga sí (preguntado a Odoo, sin escribir). 862 tests pasan con Odoo en marcha.
+- **Decisiones:** D-048.
+- **Errores y cómo se resolvieron:**
+  - Con el tope ya subido, la ventana seguía sin ofrecer «1 año». Por la API, Odoo sí lo ofrecía: era la copia que la pantalla guarda en el navegador. Se propuso entrar en una ventana de incógnito.
+  - La primera comprobación salió bien, pero con las claves viejas, que aún valían: `.env` estaba sin guardar en el Bloc de notas. Se vio al comparar qué clave de Odoo era la del archivo. Que algo funcione no demuestra que use lo nuevo.
+  - Claude propuso claves de solo lectura al verlas en el código público de Odoo 20, pero la versión instalada (`20.0-20261015`) no las trae.
+- **Qué he aprendido:** el tope de duración se mira solo al crear la clave, y Odoo guarda la caducidad en hora UTC (las viejas vencían a la 1:00 de aquí, no a medianoche).
+- **Tiempo invertido:** unos 26 min de uso real (21:51–21:53 y 23:23–23:47 del 21 dic), sacado de las horas de la conversación. Se quitó el hueco de 21:53 a 23:23; dentro de él, Pau subió el tope en `motodemo` (23:17), y ese rato no está contado.
+- **Siguiente paso:** borrar en Odoo las seis claves del 22 nov (caducan solas esta noche) y devolver el tope a 0 en las tres bases; grabar los vídeos.
+
 ## 2026-12-21 · Repositorio · Limpieza local tras publicar
 - **Qué hicimos:**
   - **Worktree y rama:** `git worktree remove` y `git branch -d claude/demos-rol-presentation-7e6553`. La rama estaba fusionada y el worktree no tenía cambios; solo archivos ignorados. Su `launch.json` es idéntico al de `main`, y su base local de la PDA es más antigua que la de `main` y está en la copia de seguridad. Ahora solo quedan `main` y `origin/main`.
