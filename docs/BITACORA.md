@@ -12,6 +12,18 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-12-21 · Repositorio · Limpieza local tras publicar
+- **Qué hicimos:**
+  - **Worktree y rama:** `git worktree remove` y `git branch -d claude/demos-rol-presentation-7e6553`. La rama estaba fusionada y el worktree no tenía cambios; solo archivos ignorados. Su `launch.json` es idéntico al de `main`, y su base local de la PDA es más antigua que la de `main` y está en la copia de seguridad. Ahora solo quedan `main` y `origin/main`.
+  - **Presentación:** antes se comprobó que la carpeta de la raíz tenía todo lo del worktree, byte a byte. Se copió el único archivo que faltaba (`presentacion_rol_sin_videos.pptx`) y la copia duplicada del worktree se mandó a la papelera de Windows.
+  - **filter-repo fuera:** desinstalado del `.venv` y borrada `.git/filter-repo` (la tabla de hashes viejos y nuevos). Con el repositorio público, reescribir el historial obligaría a un push forzado y rompería los enlaces a los commits.
+  - **Comprobación:** `git fsck` sin errores (solo un objeto suelto sin uso, que no se publica y Git limpia solo); `main` igual que en GitHub.
+- **Decisiones:** actualización de D-045 (la rama del worktree).
+- **Errores y cómo se resolvieron:** ninguno.
+- **Qué he aprendido:** que `git branch -d` se niega a borrar una rama sin fusionar (`-D` la forzaría) y que `git worktree remove` se niega si hay cambios: dos frenos de seguridad.
+- **Tiempo invertido:** unos 4 min de uso real hoy (15:40–15:44), sacado de las horas de la conversación. El paso de la presentación, la madrugada del 21 (00:26–00:35, unos 9 min), no entró en el cierre del 20 dic.
+- **Siguiente paso:** comprobar en GitHub (*Settings → Emails*) que están activados «Keep my email addresses private» y «Block command line pushes that expose my email»; renovar las API keys de Odoo (en otro chat); grabar los vídeos.
+
 ## 2026-12-21 · Repositorio · Publicado en GitHub
 - **Qué hicimos:**
   - **Repositorio público** `pauumartiiin-bot/portfolio-logistica-ia`, creado vacío por Pau en la web de GitHub (sin README, .gitignore ni licencia).

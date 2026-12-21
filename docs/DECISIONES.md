@@ -662,7 +662,7 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Opciones:** A) arreglar los archivos actuales; B) además, reescribir el historial con `git filter-repo --replace-text` para que no quede en commits antiguos; C) no tocar nada.
 - **Elección: A, por ahora** (aprobado por Pau). El riesgo es bajo: esa palabra suelta es corriente y la ruta solo enseña el usuario de Windows. B sigue abierta y es barata mientras no haya remoto, pero cambia otra vez todos los hashes. **Actualización:** B se hizo el mismo día (D-046).
 - **Licencia:** sin archivo LICENSE; una sección en el README: el código se publica para consulta, todos los derechos reservados. Sin licencia, nadie puede reutilizar el código, que es lo que se quiere para un portfolio.
-- **Rama `claude/demos-rol-presentation-7e6553`:** fusionada y sin nada que no esté en main; su worktree solo tiene archivos ignorados. Se deja como está hasta que Pau decida. Subiendo solo `main`, no se publica.
+- **Rama `claude/demos-rol-presentation-7e6553`:** fusionada y sin nada que no esté en main; su worktree solo tiene archivos ignorados. Se deja como está hasta que Pau decida. Subiendo solo `main`, no se publica. **Actualización:** quitados el 21 dic, ya publicado el repositorio (rama con `git branch -d`, que solo borra lo fusionado).
 
 ## D-046 · Repositorio: historial sin los dos rastros de la revisión de privacidad · 2026-12-21
 - **Contexto:** tras D-045, la palabra que coincide con el nombre de la empresa seguía en 31 versiones antiguas de CLAUDE.md y del `ESTADO.md` de la demo 02, la ruta con el usuario de Windows en 4 versiones de la bitácora, y la palabra en el mensaje de un commit. Pau pidió quitarlos antes del primer push.
