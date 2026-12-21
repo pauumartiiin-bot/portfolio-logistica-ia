@@ -27,6 +27,12 @@ Todos los datos son ficticios.
 | [02 · Conciliación de stock negativo](demos/demo_02_conciliacion_negativos/README.md) | Prepara el historial y una conciliación previa de cada artículo en negativo, recoge el recuento por zona desde el móvil y da un veredicto con una acción propuesta | Prototipo terminado: pantalla, reglas, IA bajo demanda y lectura desde Odoo, evaluados con datos ficticios |
 | [03 · Aviso de llegadas para tienda](demos/demo_03_aviso_llegadas/README.md) | Avisa a la tienda, por modelo, del material nuevo y de las reposiciones; la tienda responde desde una PDA y lo que pide se suma a la lista de bajada del día | Prototipo terminado: reglas sin IA, lectura desde Odoo en la hora de la tienda y web app de PDA probada en un móvil real |
 
+Cada una, en un vídeo de 30 segundos hecho con las pantallas reales y datos ficticios:
+
+| 01 · Verificación de entradas | 02 · Conciliación de stock negativo | 03 · Aviso de llegadas para tienda |
+|---|---|---|
+| [![Ver el vídeo de la demo 01](docs/videos/demo_01_portada.jpg)](docs/videos/demo_01_30s.mp4) | [![Ver el vídeo de la demo 02](docs/videos/demo_02_portada.jpg)](docs/videos/demo_02_30s.mp4) | [![Ver el vídeo de la demo 03](docs/videos/demo_03_portada.jpg)](docs/videos/demo_03_30s.mp4) |
+
 Propuestas de una página: [demo 01](docs/propuesta_mejora.md), [demo 02](docs/propuesta_mejora_demo02.md) y [demo 03](docs/propuesta_mejora_demo03.md). Guiones de vídeo: [demo 01](docs/guion_video.md), [demo 02](docs/guion_video_demo02.md) y [demo 03](docs/guion_video_demo03.md).
 
 ## Compatibilidad

@@ -2,6 +2,10 @@
 
 > **Estado:** terminada como prototipo. Reglas, IA acotada, lectura desde Odoo 20 Community (solo lectura) y pantalla, evaluadas con datos ficticios. Todos los datos son ficticios.
 
+**Vídeo de 30 segundos** (con efectos de sonido, sin voz):
+
+[![Ver el vídeo de la demo 02: Conciliación de stock negativo](../../docs/videos/demo_02_portada.jpg)](../../docs/videos/demo_02_30s.mp4)
+
 ![Vista de oficina: cada línea de la hoja con su previsión antes de contar](../../docs/capturas/demo02_oficina.png)
 
 ## Caso real (anonimizado)

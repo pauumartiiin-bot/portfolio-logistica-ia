@@ -31,6 +31,9 @@ Desktop.ini
 .claude/settings.local.json
 .claude/launch.json
 
+# Proyectos editables de los vídeos: locales (llevan sonidos sueltos que no se redistribuyen)
+docs/videos/*_proyecto/
+
 # Registros
 *.log
 

@@ -112,7 +112,7 @@ Una web app que simula una PDA y reúne los módulos de las demos. Vive en `app_
 - **Misma regla 3:** la web app nunca escribe en el ERP. Su estado propio (avisos, respuestas, peticiones) va en un archivo local fuera de Git.
 
 ## Estado
-- Las tres demos están terminadas (fases 0–5): 01 verificación de entradas, 02 conciliación de stock negativo y 03 aviso de llegadas (primer módulo de la web app de la PDA). Pendiente en todas: grabar el vídeo.
+- Las tres demos están terminadas (fases 0–5): 01 verificación de entradas, 02 conciliación de stock negativo y 03 aviso de llegadas (primer módulo de la web app de la PDA). Las tres tienen su vídeo de 30 s en `docs/videos/`; pendiente, si se quiere, grabar el largo con voz (guiones en `docs/`).
 - Diseño, casos y estado de cada una: `demos/demo_01_verificacion_entradas/ESTADO.md`, `demos/demo_02_conciliacion_negativos/ESTADO.md` y `demos/demo_03_aviso_llegadas/ESTADO.md`.
 - Lo general (demo de la PDA cancelada, API keys de Odoo, pendientes comunes): `docs/ESTADO_GENERAL.md`.
 - Las demos cerradas no se tocan sin motivo: sus tests tienen que seguir pasando en todo momento.

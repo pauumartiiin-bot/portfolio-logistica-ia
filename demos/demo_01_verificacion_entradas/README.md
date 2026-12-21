@@ -2,6 +2,10 @@
 
 > **Estado:** terminada como prototipo. Reglas, IA, lectura desde Odoo 20 Community (solo lectura) y pantalla, evaluadas con datos ficticios.
 
+**Vídeo de 30 segundos** (con efectos de sonido, sin voz):
+
+[![Ver el vídeo de la demo 01: Verificación de entradas](../../docs/videos/demo_01_portada.jpg)](../../docs/videos/demo_01_30s.mp4)
+
 ![Caso 2: el pedido dice negro y el albarán azul](../../docs/capturas/caso_2.png)
 
 ## Caso real (anonimizado)

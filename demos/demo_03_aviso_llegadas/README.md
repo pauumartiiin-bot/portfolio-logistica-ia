@@ -2,6 +2,10 @@
 
 > **Estado:** terminada como prototipo. Reglas sin IA, lectura desde Odoo 20 Community (solo lectura) y una web app que simula una PDA, evaluadas con datos ficticios y probada en un móvil real. Todos los datos son ficticios.
 
+**Vídeo de 30 segundos** (con efectos de sonido, sin voz):
+
+[![Ver el vídeo de la demo 03: Aviso de llegadas para tienda](../../docs/videos/demo_03_portada.jpg)](../../docs/videos/demo_03_30s.mp4)
+
 | Inicio de la PDA | Llegadas pendientes |
 |---|---|
 | ![Pantalla de inicio: resumen del día y número en rojo](../../docs/capturas/demo03_inicio.jpg) | ![Lista de avisos por modelo, del más antiguo al más nuevo](../../docs/capturas/demo03_llegadas.jpg) |
