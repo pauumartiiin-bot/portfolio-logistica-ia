@@ -12,6 +12,17 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-12-21 · Repositorio · Publicado en GitHub
+- **Qué hicimos:**
+  - **Repositorio público** `pauumartiiin-bot/portfolio-logistica-ia`, creado vacío por Pau en la web de GitHub (sin README, .gitignore ni licencia).
+  - **Remoto y push:** `git remote add origin …` y `git push -u origin main`. Solo `main`; la rama del worktree no se sube. Sin instalar nada: Git ya trae Git Credential Manager para iniciar sesión.
+  - **Comprobación:** en GitHub, `main` apunta al mismo commit que en local (`60cfaca`), 49 commits, todos con el *noreply* y enlazados a la cuenta; ningún archivo ignorado subido (`.env`, `.venv`, `presentacion`, `app_pda/datos`, `odoo/copias`, `.claude`). La página se ve sin iniciar sesión.
+- **Decisiones:** D-047.
+- **Errores y cómo se resolvieron:** ninguno. La descripción del repositorio en GitHub empieza con una comilla «, copiada de la propuesta; se corrige desde «About» en la página del repositorio.
+- **Qué he aprendido:** qué es un remoto (`origin`) y qué hace `-u` en el primer push.
+- **Tiempo invertido:** unos 6 min de uso real hasta escribir esta entrada (15:27–15:33 del 21 dic), sacado de las horas de la conversación; se quitó el hueco de 00:55 a 15:27, sin actividad.
+- **Siguiente paso:** corregir la descripción en GitHub; renovar las API keys de Odoo, que caducan el 22 dic; decidir si se quita el worktree y su rama; grabar los vídeos.
+
 ## 2026-12-21 · Repositorio · Historial sin los dos rastros de la revisión de privacidad
 - **Qué hicimos:**
   - **Archivos actuales:** el cierre anterior había vuelto a escribir la palabra del nombre de la empresa en 4 líneas de esta bitácora y de D-045; se cambió por una descripción.

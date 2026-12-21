@@ -300,3 +300,6 @@ Una foto del móvil puede llevar dentro el modelo del teléfono, la fecha y la u
 
 ### Código publicado sin licencia
 En GitHub, un repositorio sin licencia se puede ver, pero no reutilizar: todos los derechos son del autor. Se deja claro con una sección «Licencia» en el README. Sin equivalencia en SAP Business One.
+
+### Remoto y primer push
+Un remoto es la dirección de otra copia del repositorio; la de GitHub se llama, por costumbre, `origin` (`git remote add origin <url>`). `git push -u origin main` sube la rama y la deja enlazada, para que después baste con `git push` y `git status` diga si vas por delante o por detrás. Sin equivalencia en SAP Business One.

@@ -670,3 +670,9 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Elección: A.** Con pares literales se controla el texto exacto que queda, y se eligieron para que coincidiera con el de los archivos actuales: así el árbol final de `main` no cambia (comprobado: `7542a77…` antes y después) y nada de hoy se toca. Sin remoto, reescribir no afecta a nadie; copia previa en un bundle verificado.
 - **Resultado:** cero coincidencias en los 48 commits y en los mensajes; `git fsck` sin errores. El commit que había arreglado los archivos actuales quedó vacío y `filter-repo` lo quitó.
 - **Worktree:** su rama se reescribió (solo cambia la línea de CLAUDE.md) y su carpeta se alineó con `git reset --hard`, sin cambios propios que perder; los archivos ignorados no se tocaron.
+
+## D-047 · Repositorio: publicación en GitHub · 2026-12-21
+- **Contexto:** con el repositorio revisado (D-044 a D-046), tocaba publicarlo. `gh` (GitHub CLI) no está instalado; Git trae Git Credential Manager.
+- **Opciones:** A) Pau crea el repositorio vacío en la web y Claude añade el remoto y sube; B) Claude lo crea en el navegador de la app; C) instalar `gh` y crearlo desde la terminal.
+- **Elección: A**, elegida por Pau: no instala nada y la cuenta la maneja solo Pau. Público, porque es un portfolio, con el nombre de la carpeta, en la cuenta del *noreply* (`pauumartiiin-bot`), para que los commits se enlacen con ella.
+- **Qué se sube:** solo `main` (`git push -u origin main`). La rama del worktree, ya fusionada, se queda en local.
