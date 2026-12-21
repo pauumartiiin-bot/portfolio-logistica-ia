@@ -12,6 +12,21 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-12-22 · Repositorio · Vídeos de 30 segundos de las tres demos
+- **Qué hicimos:**
+  - **Herramientas** (capa: integración), en el usuario de Windows y no en este repositorio: HyperFrames 0.10.59 (convierte HTML en MP4) y claude-video 0.3.2 (saca fotogramas y subtítulos de un vídeo), con FFmpeg, yt-dlp y Deno. claude-video queda en modo local, sin enviar nada fuera, y HyperFrames con el envío de datos de uso desactivado.
+  - **Tres vídeos** (capa: diseño) de 30 s a 1920×1080, con el mismo esquema: caso real → problema → herramienta que avisa → persona que decide → una cifra de la evaluación. Usan las pantallas reales, capturadas a 2,5–4×, y datos ficticios. Llevan efectos de sonido; ni música ni voz.
+  - **Publicación:** en `docs/videos/`, el MP4, la portada y una versión animada WebP de cada uno; enlazados en el README y al principio de cada ficha. Comprobado en la página pública, sin iniciar sesión.
+  - **Comprobación:** validación de HyperFrames sin errores en los tres; 825 tests pasan y 37 se saltan.
+- **Decisiones:** D-049.
+- **Errores y cómo se resolvieron:**
+  - GitHub no reproduce los MP4 guardados en el repositorio: al pulsar la portada solo ofrecía descargarlo. Se vio al abrir la página ya publicada, y se arregló con la versión animada dentro de la ficha.
+  - Por defecto, claude-video buscaba claves en el `.env` de la carpeta actual y habría enviado el audio a Groq. Se vio leyendo su código antes de usarlo; por eso quedó en modo local.
+  - En los borradores había óvalos que pisaban letras, una fila cortada y restos de texto bajo la franja; se corrigieron mirando fotogramas.
+- **Qué he aprendido:** que un vídeo se puede hacer con HTML y una línea de tiempo; qué es un WebP animado; que lo publicado hay que probarlo como lo verá otra persona. En `APRENDIZAJE.md`.
+- **Tiempo invertido:** unos 38 min de uso real (23:50 del 21 dic – 00:28 del 22 dic), sacado de las horas de la conversación; sin huecos.
+- **Siguiente paso:** escuchar los tres vídeos (nadie ha oído todavía el sonido); si se quiere, grabar los largos con voz; en enero, el módulo «Recuento» de la PDA.
+
 ## 2026-12-21 · Odoo · API keys renovadas por un año
 - **Qué hicimos:**
   - **Tope de duración:** Pau subió a 365 días el del grupo «Role / User» en `motodemo`, `motodemo02` y `motodemo03`, para que la pantalla ofreciera «1 año».

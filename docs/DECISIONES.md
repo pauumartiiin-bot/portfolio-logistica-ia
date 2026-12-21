@@ -685,3 +685,11 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **El tope se mira solo al crear la clave:** la caducidad queda guardada en ella. Por eso se recomienda devolverlo a 0 después; las claves creadas conservan su año.
 - **Límite:** al restaurar una base desde la copia limpia se pierden el tope y las claves nuevas.
 - **Para más adelante:** el código público de Odoo 20 ya tiene claves de solo lectura, que la versión instalada no trae. Encajarían con la regla 3 y con el límite de D-009; se probarán si se actualiza la imagen.
+
+## D-049 · Repositorio: vídeos de 30 segundos hechos con HTML · 2026-12-22
+- **Contexto:** faltaban los vídeos de las tres demos. Los guiones eran para grabar la pantalla con voz, de 2 minutos o más.
+- **Opciones para hacerlos:** A) grabar la pantalla con Clipchamp; B) generarlos con HyperFrames, a partir de HTML y capturas reales.
+- **Elección: B** para los cortos. Los tres salen con el mismo aspecto, se corrigen cambiando texto y se vuelven a generar en menos de un minuto. A sigue abierta para los largos con la voz de Pau.
+- **Cómo se ven en GitHub:** el MP4 del repositorio no se reproduce en la página. Opciones: enlazar a un servicio externo, subirlo desde el editor web de GitHub o usar una imagen animada. Se eligió un **WebP animado** en cada ficha (960×540, 1–1,4 MB, sin sonido), que no depende de nadie más, con enlace para descargar el MP4 con sonido.
+- **Qué no se sube:** los proyectos editables (`docs/videos/*_proyecto/`, en `.gitignore`). Llevan efectos de sonido sueltos de Pixabay; su licencia permite usarlos dentro de un vídeo, y no está claro que permita redistribuirlos como archivos.
+- **Honestidad:** cada cifra lleva «de prueba» y sale de la ficha de su demo.

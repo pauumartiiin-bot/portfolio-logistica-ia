@@ -309,3 +309,12 @@ Odoo toma el tope más alto de los grupos del usuario y lo comprueba solo en el 
 
 ### Comprobar que se usa lo nuevo
 Al cambiar una clave, lo viejo puede seguir funcionando un tiempo y dar una prueba buena por el motivo equivocado. Hay que comprobar cuál se está usando, no solo que funciona. Sirve igual para un recuento o una tarifa: primero, que sea la versión nueva.
+
+### Vídeo a partir de HTML
+Una página web con una línea de tiempo se puede convertir en vídeo: un navegador sin ventana la fotografía fotograma a fotograma (30 por segundo) y FFmpeg une las fotos en un MP4. Para cambiar un texto se edita el HTML y se vuelve a generar, sin grabar de nuevo. Sin equivalencia en SAP Business One.
+
+### WebP animado
+Un formato de imagen que admite animación, como el GIF, pero con mejor color y mucho menos peso. No lleva sonido. Sirve para enseñar un vídeo corto donde solo se admiten imágenes, como la página de un repositorio de GitHub. Sin equivalencia en SAP Business One.
+
+### Probar lo publicado como lo verá otra persona
+Que un archivo esté bien en el ordenador no asegura que se vea bien donde se publica. Hay que abrir la página final, sin iniciar sesión, y pulsar los enlaces. Es lo mismo que comprobar una entrada ya contabilizada en el ERP y no solo el borrador.
