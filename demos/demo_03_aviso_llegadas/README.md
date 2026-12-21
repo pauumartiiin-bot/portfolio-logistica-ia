@@ -2,9 +2,9 @@
 
 > **Estado:** terminada como prototipo. Reglas sin IA, lectura desde Odoo 20 Community (solo lectura) y una web app que simula una PDA, evaluadas con datos ficticios y probada en un móvil real. Todos los datos son ficticios.
 
-**Vídeo de 30 segundos** (con efectos de sonido, sin voz):
+**La demo en 30 segundos** ([descargar el vídeo en alta calidad y con sonido](https://github.com/pauumartiiin-bot/portfolio-logistica-ia/raw/main/docs/videos/demo_03_30s.mp4)):
 
-[![Ver el vídeo de la demo 03: Aviso de llegadas para tienda](../../docs/videos/demo_03_portada.jpg)](../../docs/videos/demo_03_30s.mp4)
+![Vídeo de la demo 03: Aviso de llegadas para tienda](../../docs/videos/demo_03_30s.webp)
 
 | Inicio de la PDA | Llegadas pendientes |
 |---|---|
