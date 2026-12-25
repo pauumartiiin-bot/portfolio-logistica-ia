@@ -318,3 +318,15 @@ Un formato de imagen que admite animación, como el GIF, pero con mejor color y 
 
 ### Probar lo publicado como lo verá otra persona
 Que un archivo esté bien en el ordenador no asegura que se vea bien donde se publica. Hay que abrir la página final, sin iniciar sesión, y pulsar los enlaces. Es lo mismo que comprobar una entrada ya contabilizada en el ERP y no solo el borrador.
+
+### Política de contenido (CSP)
+Una lista, al principio de una página web, de lo que puede ejecutar y a dónde puede enviar datos. Lo que no está en la lista, el navegador lo bloquea. Es una segunda barrera: si se colara código extraño, no podría ejecutarse ni mandar una clave a otro sitio. Recuerda a las autorizaciones de SAP Business One, que limitan lo que puede hacer un usuario aunque haya entrado.
+
+### Superficie expuesta
+Todo lo que se puede llamar desde fuera, se use o no. Una página antigua que nadie abre sigue siendo una puerta. En Apps Script, si el proyecto sirve una página web, el navegador puede llamar a las funciones cuyo nombre no termina en `_`. La forma más segura de proteger lo que no se usa es retirarlo. Es como un usuario del ERP que ya no trabaja en la empresa: se da de baja.
+
+### El historial de Git también se publica
+Borrar un dato de un archivo lo quita de la última versión, no de las anteriores. GitHub, además, guarda copias de las *pull requests*. Por eso hay que revisar antes de publicar. Se parece a corregir un documento contabilizado en SAP Business One: la corrección no borra el registro original.
+
+### Tope de uso
+Un contador por persona y día que corta las llamadas de pago al llegar a un límite. No impide que roben una clave, pero limita lo que cuesta. Necesita un cerrojo: sin él, muchas peticiones a la vez podrían contar como una. Es el mismo problema que dos personas descontando a la vez la última unidad de un artículo.

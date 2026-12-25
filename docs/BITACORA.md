@@ -12,6 +12,24 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Siguiente paso:**
 -->
 
+## 2026-12-25 · Proyectos personales · Diseño, privacidad, seguridad y widget
+> Sesión del 22 al 25 de diciembre sobre las apps personales («Ruta» y la de gastos). En las demos de este repositorio no se ha tocado nada.
+- **Qué hicimos:**
+  - **Diseño** (capa: diseño): seis prototipos navegables con datos inventados, tres por app, y los dos elegidos pasados a las apps publicadas. El contraste del texto se calculó en el peor caso de cada fondo.
+  - **Comando `/buzon`** (capa: IA/prompting): revisa los vídeos guardados en Notion, comprueba lo que afirman y rellena una ficha por vídeo; aprobar o descartar sigue siendo de Pau. Primera pasada con ocho vídeos. Límite de «Aplicar ya»: de una a tres ideas al mes.
+  - **Privacidad:** la documentación pública de la app de gastos tenía datos personales. Se cambiaron por datos inventados, en las evaluaciones se quitaron los importes, y el repositorio público se rehízo sin historial (D-050).
+  - **Seguridad** (capas: evaluación e integración): repaso de las dos apps con una lista de 14 pruebas. En la de gastos se cerró una página antigua del servidor, y se añadieron una política de contenido (CSP) y un tope diario de uso de la IA.
+  - **Widget del iPhone** (capa: integración): próximo hito, días que faltan y tareas que vencen, leídos de una hoja de cálculo en solo lectura (D-051). Pau lo ha probado en su móvil y funciona.
+- **Decisiones:** D-050 y D-051.
+- **Errores y cómo se resolvieron:**
+  - La página antigua de Apps Script permitía llamar desde el navegador a 71 funciones, y varias no pedían token. Se vio leyendo la página, sin ejecutar ninguna. Se retiró `doGet` y se comprobó desde fuera que ya no responde.
+  - El plan de limpieza era reescribir el historial de Git, pero GitHub guarda una copia de cada *pull request* que no se puede borrar desde Git. Se cambió por un repositorio nuevo.
+  - La lectura de la hoja solo devuelve una muestra de las tablas largas. El widget usa la pestaña de resumen, que es corta y ya trae calculado lo siguiente que vence.
+- **Qué he aprendido:** qué hace una CSP; que una función «interna» puede estar expuesta si el servidor sirve una página; que borrar un dato del archivo no lo borra del historial. En `APRENDIZAJE.md`.
+- **Sin probar todavía:** no hay confirmación de haber dictado un gasto real después de poner la CSP y el tope.
+- **Tiempo invertido:** unas 2 h 15 min de uso real, sacadas de las horas de la conversación (22 dic, unos 20 min; 23 dic, 34 min; 25 dic, 11:21–12:44), quitando los huecos de más de 20 min.
+- **Siguiente paso:** desde el 4 de enero, SAP; en enero, el módulo «Recuento» de la PDA; del 25 al 31, confirmar los huecos de los módulos de Odoo.
+
 ## 2026-12-22 · Repositorio · Vídeos de 30 segundos de las tres demos
 - **Qué hicimos:**
   - **Herramientas** (capa: integración), en el usuario de Windows y no en este repositorio: HyperFrames 0.10.59 (convierte HTML en MP4) y claude-video 0.3.2 (saca fotogramas y subtítulos de un vídeo), con FFmpeg, yt-dlp y Deno. claude-video queda en modo local, sin enviar nada fuera, y HyperFrames con el envío de datos de uso desactivado.

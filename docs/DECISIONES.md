@@ -693,3 +693,16 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Cómo se ven en GitHub:** el MP4 del repositorio no se reproduce en la página. Opciones: enlazar a un servicio externo, subirlo desde el editor web de GitHub o usar una imagen animada. Se eligió un **WebP animado** en cada ficha (960×540, 1–1,4 MB, sin sonido), que no depende de nadie más, con enlace para descargar el MP4 con sonido.
 - **Qué no se sube:** los proyectos editables (`docs/videos/*_proyecto/`, en `.gitignore`). Llevan efectos de sonido sueltos de Pixabay; su licencia permite usarlos dentro de un vídeo, y no está claro que permita redistribuirlos como archivos.
 - **Honestidad:** cada cifra lleva «de prueba» y sale de la ficha de su demo.
+
+## D-050 · Proyectos personales: repositorio nuevo en vez de reescribir el historial · 2026-12-25
+- **Contexto:** la documentación de un repositorio público personal tenía datos reales, también en versiones antiguas.
+- **Opciones:** A) limpiar solo la versión actual; B) reescribir el historial y forzar la subida; C) pasar el repositorio a privado y crear uno público nuevo con la versión limpia.
+- **Elección: C.** Con A, los datos siguen en el historial. Con B, siguen en las copias que GitHub guarda de cada *pull request*, que solo puede quitar su soporte. C los retira del todo y conserva el historial en privado.
+- **Coste:** el repositorio público pierde sus unos 200 commits a la vista (el README lo explica) y la app dejó de abrirse unos minutos. La dirección no cambió.
+- **Regla que queda:** en documentos, pruebas y commits, datos inventados. En los resultados de una evaluación los importes se **omiten**, no se inventan, para no publicar un resultado falso.
+
+## D-051 · Widget del iPhone: leer la hoja con un conector, no con la clave de la app · 2026-12-25
+- **Contexto:** el widget necesita los hitos y las tareas de una hoja de cálculo privada.
+- **Opciones:** A) llamar al servidor de la app «Ruta» con su clave; B) copiar los datos en el widget; C) leer la hoja con el conector de Google Drive de Claude.
+- **Elección: C.** Con A, la clave quedaría escrita dentro del widget. Con B, los datos se quedan viejos. C no guarda ninguna clave, solo lee y se renueva cada dos horas, más o menos.
+- **Límite:** depende de los títulos y del formato de fecha de la hoja; si cambian, el widget deja de cargar en vez de enseñar un dato equivocado.
