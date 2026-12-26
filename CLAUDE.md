@@ -14,7 +14,8 @@
 - Comandos para PowerShell en Windows; la primera vez que uses uno, explica qué hace.
 - No instales nada en mi equipo sin preguntarme.
 - Si llevamos más de ~1 h atascados con el entorno, para y propón una alternativa.
-- Si ves un riesgo o una idea mejor, dímelo aunque no te lo haya pedido.
+- Si ves un riesgo, dímelo aunque no te lo haya pedido. Si ves otra mejora, apúntala al final y no la toques.
+- Ejecuta una vez las pruebas de lo que hayas cambiado y la batería completa una vez al final.
 
 ## Objetivo del repositorio
 Una serie de demos de logística con IA sobre un **modelo de datos común**, con **Odoo Community** como ERP de prácticas. Cada demo sigue el mismo esquema: caso real anonimizado → problema → herramienta que avisa o propone → persona que decide.
@@ -70,11 +71,11 @@ portfolio-logistica-ia/
 Modelo común mínimo: `Proveedor`, `Articulo` (ref. interna, ref. proveedor, descripción, talla, color, EAN opcional), `PedidoCompra` + `LineaPedido`, `Albaran` + `LineaAlbaran` (documento del proveedor), `Entrada` + `LineaEntrada` (lo que registra la persona: artículo, cantidad, almacén o ubicación, estado borrador o contabilizada, pedido base si lo hay), `StockUbicacion` (artículo, almacén o ubicación, cantidad), `Discrepancia` (comparación que falla, tipo, línea, esperado, recibido, gravedad, origen posible, explicación), `Decision` (acción, nota, fecha). Para la demo 02: `MovimientoStock` (fecha, artículo, almacén, tipo —compra, venta, traspaso, devolución de cliente o a proveedor, ajuste—, cantidad con signo, documento, estado hecho o pendiente, canal si es una venta), `HojaNegativos` + `LineaHojaNegativos` (código, descripción, stock actual) y `Recuento` + `LineaRecuento` (código, zona física, cantidad).
 
 ## Stack
-- **Odoo Community**: la última versión estable con imagen oficial en Docker Hub (comprueba la etiqueta exacta antes de usarla; a noviembre de 2026 debería ser la 20.0). Módulos: Inventario y Compras. Idioma es_ES, moneda EUR. Base de datos propia **sin** los datos de demostración de Odoo: los cargamos nosotros.
+- **Odoo Community**: versión 20.0, con la imagen fijada en `odoo/docker-compose.yml`. Módulos: Inventario y Compras. Idioma es_ES, moneda EUR. Base de datos propia **sin** los datos de demostración de Odoo: los cargamos nosotros.
 - **Docker Desktop** con WSL2.
 - **Python** 3.12 o superior, entorno virtual, `requirements.txt`. Librerías orientativas: pydantic, pandas, httpx, streamlit, pytest, pdfplumber.
-- **API de Odoo: JSON-2** (`/json/2/<modelo>/<método>`, con API key en la cabecera `Authorization: bearer`). XML-RPC y JSON-RPC están obsoletos desde Odoo 19. Confírmalo en la documentación oficial de la versión instalada antes de escribir el adaptador.
-- **LLM**: una interfaz única con el proveedor intercambiable; salida JSON validada con pydantic; temperatura 0. Empezamos con **Groq** (ya tengo clave; capa gratuita). En la fase 3 valoramos juntos si compensa pasar a la API de Anthropic: compara calidad en la evaluación, coste y latencia, y apúntalo en `DECISIONES.md`. La clave va en `.env` como `GROQ_API_KEY`.
+- **API de Odoo: JSON-2** (`/json/2/<modelo>/<método>`, con API key en la cabecera `Authorization: bearer`). XML-RPC y JSON-RPC están obsoletos desde Odoo 19.
+- **LLM**: una interfaz única con el proveedor intercambiable; salida JSON validada con pydantic. Por defecto, **Claude Haiku 5.5** (`--proveedor anthropic`), que no admite temperatura 0; **Groq** queda como alternativa (`--proveedor groq`, temperatura 0). La comparación está en D-014. Las claves van en `.env`.
 
 ## Vocabulario SAP Business One ↔ Odoo
 Mantenlo y amplíalo en `docs/APRENDIZAJE.md`. Verifica cada equivalencia antes de darla por buena.
@@ -92,7 +93,7 @@ Mantenlo y amplíalo en `docs/APRENDIZAJE.md`. Verifica cada equivalencia antes 
 
 ## Seguimiento para currículum y portfolio (obligatorio)
 Al final de cada sesión, o cuando diga «cerramos»:
-1. **docs/BITACORA.md**: entrada nueva con fecha, fase, qué hicimos, decisiones, errores y cómo se resolvieron, qué he aprendido, **tiempo invertido (pregúntamelo, no lo inventes)** y siguiente paso.
+1. **docs/BITACORA.md**: entrada nueva con fecha, fase, qué hicimos, decisiones, errores y cómo se resolvieron, qué he aprendido, **tiempo invertido (el uso real según las horas de la conversación, sin los huecos de inactividad; no lo inventes)** y siguiente paso.
 2. **docs/DECISIONES.md**: una entrada por decisión técnica relevante: contexto, opciones, elección y por qué.
 3. **docs/PROMPTS.md**: los prompts del LLM que funcionaron, con su versión y su resultado en la evaluación.
 4. **docs/LOGROS_CV.md**: solo cuando haya un logro real. Fórmula: verbo de acción + qué + con qué + resultado. Sin cifra, escribe `[MÉTRICA?]`. Palabras clave reales (Odoo, Inventario, Compras, recepción de mercancía, exactitud de inventario, Python, API, Docker, LLM, evaluación). Nada inflado.
