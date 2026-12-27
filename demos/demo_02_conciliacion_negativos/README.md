@@ -6,6 +6,8 @@
 
 ![Vídeo de la demo 02: Conciliación de stock negativo](../../docs/videos/demo_02_30s.webp)
 
+[Versión vertical, 16 s](https://github.com/pauumartiiin-bot/portfolio-logistica-ia/raw/main/docs/videos/demo_02_vertical_16s.mp4) (descarga, con sonido).
+
 ![Vista de oficina: cada línea de la hoja con su previsión antes de contar](../../docs/capturas/demo02_oficina.png)
 
 ## Caso real (anonimizado)
