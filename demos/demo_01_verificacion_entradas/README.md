@@ -6,6 +6,8 @@
 
 ![Vídeo de la demo 01: Verificación de entradas](../../docs/videos/demo_01_30s.webp)
 
+[Versión vertical, 16 s](https://github.com/pauumartiiin-bot/portfolio-logistica-ia/raw/main/docs/videos/demo_01_vertical_16s.mp4) (descarga, con sonido).
+
 ![Caso 2: el pedido dice negro y el albarán azul](../../docs/capturas/caso_2.png)
 
 ## Caso real (anonimizado)

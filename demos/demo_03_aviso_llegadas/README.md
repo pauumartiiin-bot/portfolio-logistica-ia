@@ -6,6 +6,8 @@
 
 ![Vídeo de la demo 03: Aviso de llegadas para tienda](../../docs/videos/demo_03_30s.webp)
 
+[Versión vertical, 16 s](https://github.com/pauumartiiin-bot/portfolio-logistica-ia/raw/main/docs/videos/demo_03_vertical_16s.mp4) (descarga, con sonido).
+
 | Inicio de la PDA | Llegadas pendientes |
 |---|---|
 | ![Pantalla de inicio: resumen del día y número en rojo](../../docs/capturas/demo03_inicio.jpg) | ![Lista de avisos por modelo, del más antiguo al más nuevo](../../docs/capturas/demo03_llegadas.jpg) |
