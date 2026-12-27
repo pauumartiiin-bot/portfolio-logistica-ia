@@ -1,6 +1,6 @@
 # Bitácora
 
-Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau; no se estima.
+Una entrada por sesión, la más reciente arriba. El tiempo invertido es el uso real según las horas de la conversación, sin huecos; no se estima.
 
 <!-- Plantilla:
 ## AAAA-MM-DD · Demo NN · Fase N
@@ -11,6 +11,15 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido lo da Pau;
 - **Tiempo invertido:**
 - **Siguiente paso:**
 -->
+
+## 2026-12-26 · Repositorio · Reglas de CLAUDE.md al día
+- **Qué hicimos:** revisión de CLAUDE.md (capa: IA/prompting). Se actualizaron las reglas de Odoo, API, LLM y tiempo de la bitácora, y se añadieron dos: apuntar otras mejoras sin tocarlas y pasar las pruebas una vez.
+- **Decisiones:** ninguna técnica nueva; el proveedor de LLM ya estaba en D-014.
+- **Errores y cómo se resolvieron:** el comando de auditoría no arrancó, porque la consola no tenía la sesión iniciada; se siguió su guía a mano.
+- **Qué he aprendido:** las reglas también caducan: conviene quitar las de decisiones ya tomadas.
+- **Sin probar todavía:** los vídeos verticales sirvieron de prueba parcial; faltan la batería completa y los cambios de Odoo y LLM.
+- **Tiempo invertido:** unos 11 min de uso real (26 dic, 20:42–20:49; 27 dic, 12:33–12:37), compartidos con otros dos repositorios.
+- **Siguiente paso:** cerrar la sesión de los vídeos verticales.
 
 ## 2026-12-25 · Proyectos personales · Diseño, privacidad, seguridad y widget
 > Sesión del 22 al 25 de diciembre sobre las apps personales («Ruta» y la de gastos). En las demos de este repositorio no se ha tocado nada.
