@@ -23,7 +23,8 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido es el uso 
 - **Errores y cómo se resolvieron:** el plan decía que un recuento terminado no se podía cambiar, pero la propia herramienta propone «Repetir el recuento» cuando sale dudoso. Se dejó volver a contar solo lo dudoso y lo no contado.
 - **Qué he aprendido:** que vacío no es cero y cómo evitar que dos personas se pisen al guardar. En `APRENDIZAJE.md`.
 - **Tiempo invertido:** unos 6 min de uso real (13:07–13:14), sacado de las horas de la conversación, sin huecos.
-- **Siguiente paso:** probarlo en el móvil de Pau; desde el 4 de enero, SAP.
+- **Prueba en el móvil:** hecha por Pau el mismo día; todo bien.
+- **Siguiente paso:** desde el 4 de enero, SAP.
 
 ## 2026-12-27 · Repositorio · Vídeos verticales de 16 segundos
 - **Qué hicimos:**

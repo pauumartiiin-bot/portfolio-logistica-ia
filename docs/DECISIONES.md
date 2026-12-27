@@ -717,5 +717,5 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - **Dos personas a la vez:** cada pantalla recuerda las cifras que vio al abrirse. Si al guardar son otras, se rechaza y se enseñan las nuevas.
   - **La hoja se identifica por nombre y exportación:** la de «Cascos» del mes siguiente empieza de cero.
 - **Descartado por ahora:** validar la acción y la causa en la PDA (sigue en la oficina), cargar el recuento en la pantalla de la demo 02 y leer los negativos de Odoo, que están en otra base.
-- **Resultado:** las tres hojas dan en la PDA el mismo veredicto que en la demo 02, artículo a artículo. 24 tests nuevos. Recorrido en el navegador a 390 px de ancho; sin probar todavía en un móvil real.
+- **Resultado:** las tres hojas dan en la PDA el mismo veredicto que en la demo 02, artículo a artículo. 24 tests nuevos. Recorrido en el navegador a 390 px de ancho; probado por Pau en su móvil el mismo día.
 - **Límite:** sin usuarios, no queda registrado quién contó. Quien tenga acceso a la pantalla de oficina sigue pudiendo ver la cifra.
