@@ -41,13 +41,13 @@ def _responder(cliente: TestClient, modelo: str, accion: Respuesta, cantidades: 
 # --- Inicio y contador
 
 
-def test_el_inicio_tiene_las_tres_secciones_y_recuento_esta_desactivado(cliente):
+def test_el_inicio_tiene_las_tres_secciones_activas(cliente):
     pagina = cliente.get("/").text
 
     assert "Andén" in pagina
     assert 'href="/llegadas"' in pagina
     assert 'href="/bajadas"' in pagina
-    assert "Recuento" in pagina and 'aria-disabled="true"' in pagina
+    assert 'href="/recuento"' in pagina and "aria-disabled" not in pagina
 
 
 def test_el_contador_empieza_con_el_pantalon_del_lunes_a_las_845(cliente):

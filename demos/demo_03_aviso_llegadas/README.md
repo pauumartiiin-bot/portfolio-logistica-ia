@@ -38,7 +38,7 @@ La tienda ya hace **una lista de bajada al día por familia**, generada por un a
 | **Respuesta de la tienda** | «Lo pido» (con cantidades por talla y color), «ya lo tengo» o «no lo quiero». Completa lo que el ERP no sabe: qué hay en la tienda |
 | **Lista de bajada** | Lo pedido se suma a **la lista del día de su familia**, la que ya hace la tienda, en vez de llegar suelto: cierra a las 20:00 y se baja a la mañana siguiente de apertura (la víspera de un sábado abierto, a las 18:00 y esa tarde; los festivos se cierra). Se imprime o se descarga en CSV |
 
-La PDA es una web app propia, **«Andén · prototipo de PDA»**, con nombre y aspecto ficticios: botones grandes para usar con guantes, pensada para el móvil y preparada para recibir otros módulos (el recuento de la demo 02, en enero).
+La PDA es una web app propia, **«Andén · prototipo de PDA»**, con nombre y aspecto ficticios: botones grandes para usar con guantes, pensada para el móvil y preparada para varios módulos (el recuento de la demo 02 es otro).
 
 | Respuesta de la tienda | Lista de bajada para el almacén |
 |---|---|

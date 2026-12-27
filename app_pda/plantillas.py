@@ -13,6 +13,7 @@ from fastapi.templating import Jinja2Templates
 
 from app_pda import formato
 from comun.modelo import ModeloInmutable
+from demos.demo_02_conciliacion_negativos.resumen import resumir
 
 CARPETA = Path(__file__).parent / "plantillas"
 
@@ -29,7 +30,7 @@ class Seccion(ModeloInmutable):
 SECCIONES = (
     Seccion(nombre="Llegadas", ruta="/llegadas", descripcion="Material nuevo y reposiciones", activa=True),
     Seccion(nombre="Bajadas", ruta="/bajadas", descripcion="Listas para bajar a la tienda", activa=True),
-    Seccion(nombre="Recuento", ruta=None, descripcion="Próximamente: negativos (demo 02)", activa=False),
+    Seccion(nombre="Recuento", ruta="/recuento", descripcion="Contar los negativos por zona", activa=True),
 )
 
 plantillas = Jinja2Templates(directory=CARPETA)
@@ -38,6 +39,10 @@ for nombre in ("dia", "dia_con_mes", "reloj", "hora", "bajada", "cantidad"):
 plantillas.env.filters["ruta"] = lambda texto: quote(str(texto), safe="")
 plantillas.env.globals["TIPOS"] = formato.TIPOS
 plantillas.env.globals["RESPUESTAS"] = formato.RESPUESTAS
+plantillas.env.globals["VEREDICTOS"] = formato.VEREDICTOS
+plantillas.env.globals["ACCIONES"] = formato.ACCIONES
+plantillas.env.globals["GRAVEDADES"] = formato.GRAVEDADES
+plantillas.env.globals["resumir"] = resumir
 plantillas.env.globals["hace"] = formato.hace
 
 

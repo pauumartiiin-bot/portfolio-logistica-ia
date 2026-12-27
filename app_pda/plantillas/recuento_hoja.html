@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}{{ en_curso.hoja.nombre }}{% endblock %}
+{% block contenido %}
+{% set ruta_hoja = "/recuento/" ~ (en_curso.hoja.nombre | ruta) %}
+<a class="volver" href="/recuento">‹ Recuento</a>
+<h1 class="titulo">{{ en_curso.hoja.nombre }}</h1>
+
+{% if error %}<p class="aviso-error" role="alert">{{ error }}</p>{% endif %}
+
+<p class="donde" role="status">
+  {% if en_curso.terminada %}Recuento terminado.
+  {% elif not en_curso.sin_contar %}Todo contado. Ya puedes terminar.
+  {% else %}{{ en_curso.contados }} de {{ en_curso.articulos | length }} contados.{% endif %}
+</p>
+
+<ul class="tarjetas">
+  {% for a in en_curso.articulos %}
+    <li>
+      <a class="tarjeta{% if a.contado %} hecha{% endif %}" href="{{ ruta_hoja }}/articulo/{{ a.codigo | ruta }}">
+        <span class="tarjeta-cabeza">
+          <span class="familia">{{ a.codigo }}</span>
+          <span class="cuando">{% if a.contado %}Contado{% else %}Sin contar{% endif %}</span>
+        </span>
+        <span class="tarjeta-nombre">{{ a.descripcion }}</span>
+        {% if a.otra_variante %}<span class="por-revisar">Otra talla o color: se cuenta por si hay un cruce</span>{% endif %}
+        {% if a.contado %}
+          <span class="por-revisar">{% for zona, n in a.zonas %}{{ zona | capitalize }} {{ "–" if n is none else n }}{% if not loop.last %} · {% endif %}{% endfor %}</span>
+        {% endif %}
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+<div class="acciones separadas">
+  {% if en_curso.terminada %}
+    <a class="boton principal" href="{{ ruta_hoja }}/resultado">Ver el resultado</a>
+  {% elif en_curso.contados %}
+    <a class="boton principal" href="{{ ruta_hoja }}/terminar">Terminar el recuento</a>
+  {% endif %}
+</div>
+{% endblock %}

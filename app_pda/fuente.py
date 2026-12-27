@@ -15,7 +15,7 @@ from pathlib import Path
 import httpx
 
 from comun.adaptadores import csv_adapter, odoo_adapter
-from comun.modelo import Articulo, DatosErp, ModeloInmutable
+from comun.modelo import Articulo, DatosErp, HojaNegativos, ModeloInmutable
 from demos.demo_03_aviso_llegadas import configuracion, disparador
 from demos.demo_03_aviso_llegadas.configuracion import Configuracion
 from demos.demo_03_aviso_llegadas.disparador import Llegada
@@ -51,6 +51,30 @@ class FuenteCsv:
             self._datos = DatosDeLaPda(datos=datos, configuracion=config, llegadas=disparador.llegadas(datos, config.minimos))
             self._firma = firma
         return self._datos
+
+
+ARCHIVOS_NEGATIVOS = ("articulos.csv", "movimientos.csv", "stock.csv", "ubicaciones.csv", "proveedores.csv", "hojas_negativos.csv")
+
+
+class DatosDeNegativos(ModeloInmutable):
+    datos: DatosErp
+    hojas: tuple[HojaNegativos, ...]
+
+
+class FuenteNegativos:
+    """Las hojas de negativos y los datos de la demo 02, siempre del CSV: en Odoo están en otra base (motodemo02)."""
+
+    def __init__(self, carpeta: Path) -> None:
+        self._carpeta = carpeta
+        self._leido: tuple[tuple[float, ...], DatosDeNegativos] | None = None
+
+    def leer(self) -> DatosDeNegativos:
+        firma = tuple((self._carpeta / nombre).stat().st_mtime for nombre in ARCHIVOS_NEGATIVOS)
+        if self._leido is None or self._leido[0] != firma:
+            datos = csv_adapter.leer_negativos(self._carpeta)
+            hojas = csv_adapter.leer_hojas_negativos(self._carpeta / "hojas_negativos.csv")
+            self._leido = (firma, DatosDeNegativos(datos=datos, hojas=hojas))
+        return self._leido[1]
 
 
 SEGUNDOS_EN_MEMORIA = 60

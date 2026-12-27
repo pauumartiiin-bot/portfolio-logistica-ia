@@ -13,7 +13,7 @@ CLAVE = "reloj_simulado"
 
 
 class RelojAtras(ValueError):
-    """No se puede volver a una hora anterior a una respuesta ya guardada: la tienda habría contestado antes de tiempo."""
+    """No se puede volver a una hora anterior a algo ya guardado: se habría contestado o contado antes de tiempo."""
 
 
 class Reloj:
@@ -39,4 +39,7 @@ class Reloj:
             raise RelojAtras(
                 f"Ya hay una respuesta del {respuestas[-1][1].fecha:%d/%m %H:%M}: para volver atrás, reinicia la demo."
             )
+        conteo = self._registro.ultimo_conteo()
+        if conteo is not None and momento < conteo:
+            raise RelojAtras(f"Ya hay un recuento del {conteo:%d/%m %H:%M}: para volver atrás, reinicia la demo.")
         self._registro.guardar_ajuste(CLAVE, momento.replace(second=0, microsecond=0).isoformat())

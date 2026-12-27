@@ -330,3 +330,9 @@ Borrar un dato de un archivo lo quita de la última versión, no de las anterior
 
 ### Tope de uso
 Un contador por persona y día que corta las llamadas de pago al llegar a un límite. No impide que roben una clave, pero limita lo que cuesta. Necesita un cerrojo: sin él, muchas peticiones a la vez podrían contar como una. Es el mismo problema que dos personas descontando a la vez la última unidad de un artículo.
+
+### Vacío no es cero
+«No he contado» y «he contado y no hay nada» son dos datos distintos. En una base de datos, lo primero es la ausencia de dato (`NULL` o ninguna fila) y lo segundo, un 0. Si se mezclan, un artículo sin contar parecería agotado. Equivalencia con el recuento de inventario de SAP Business One: sin verificar.
+
+### Control de cambios al guardar (concurrencia optimista)
+Dos personas abren el mismo artículo y las dos guardan: sin control, la segunda borra lo de la primera sin saberlo. La pantalla recuerda lo que había al abrirse y, si al guardar ha cambiado, avisa en vez de pisar. Se llama optimista porque no bloquea a nadie mientras cuenta.

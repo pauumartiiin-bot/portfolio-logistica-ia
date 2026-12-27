@@ -2,6 +2,8 @@
 
 from datetime import date, datetime
 
+from comun.modelo import Gravedad
+from demos.demo_02_conciliacion_negativos.conciliacion import Accion, Veredicto
 from demos.demo_03_aviso_llegadas.bajada import Bajada, MomentoBajada
 from demos.demo_03_aviso_llegadas.modelo import Respuesta, TipoAviso
 
@@ -9,6 +11,30 @@ DIAS = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "doming
 MESES = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
 TIPOS = {TipoAviso.NUEVO: "Nuevo", TipoAviso.VARIANTE_NUEVA: "Variante nueva", TipoAviso.REPOSICION: "Reposición"}
 RESPUESTAS = {Respuesta.LO_PIDO: "Pedido", Respuesta.YA_LO_TENGO: "Ya lo tiene", Respuesta.NO_LO_QUIERO: "No lo quiere"}
+VEREDICTOS = {
+    Veredicto.EXPLICADO: "Explicado",
+    Veredicto.PARCIAL: "Parcialmente explicado",
+    Veredicto.PATRON_CONOCIDO: "Patrón conocido",
+    Veredicto.SIN_EXPLICAR: "Sin explicar",
+    Veredicto.YA_RESUELTO: "Ya resuelto",
+    Veredicto.RECUENTO_DUDOSO: "Recuento dudoso",
+    Veredicto.SIN_CONTAR: "Sin contar",
+    Veredicto.CODIGO_DESCONOCIDO: "Código desconocido",
+}
+ACCIONES = {
+    Accion.DAR_ENTRADA: "Dar entrada a lo pendiente",
+    Accion.RECIBIR_TRASPASO: "Recibir el traspaso",
+    Accion.REGISTRAR_DEVOLUCION: "Registrar la devolución",
+    Accion.REGISTRAR_SALIDA: "Registrar la salida",
+    Accion.REVISAR_VARIANTE: "Revisar la talla o el color",
+    Accion.INVESTIGAR: "Investigar y, si no aparece, proponer un ajuste",
+    Accion.REPETIR_RECUENTO: "Repetir el recuento",
+    Accion.REVISAR_CODIGO: "Revisar el código con la oficina",
+    Accion.CONTAR: "Contarlo",
+    Accion.NINGUNA: "Nada que hacer",
+}
+GRAVEDADES = {Gravedad.GRAVE: "grave", Gravedad.AVISO: "aviso", Gravedad.INFORMATIVA: "bien"}
+"""La clase de estilo de cada gravedad. El texto del veredicto dice lo mismo: el color no va solo."""
 MINUTOS_POR_HORA, HORAS_POR_DIA = 60, 24
 
 

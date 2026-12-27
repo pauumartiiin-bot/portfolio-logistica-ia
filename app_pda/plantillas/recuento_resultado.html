@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Resultado de {{ en_curso.hoja.nombre }}{% endblock %}
+{% block contenido %}
+{% set ruta_hoja = "/recuento/" ~ (en_curso.hoja.nombre | ruta) %}
+<a class="volver" href="/recuento">‹ Recuento</a>
+<h1 class="titulo">Resultado · {{ en_curso.hoja.nombre }}</h1>
+<p class="nota">Contado el {{ en_curso.fecha | reloj }}. La herramienta propone; la acción y la causa se deciden en la oficina.</p>
+
+{% if en_curso.incompletos %}
+  <p class="aviso-error">Zonas vacías tomadas como 0: {% for a in en_curso.incompletos %}{{ a.codigo }} ({{ a.zonas_vacias | join(", ") }}){% if not loop.last %}; {% endif %}{% endfor %}.</p>
+{% endif %}
+
+<ul class="tarjetas">
+  {% for r in resultados %}
+    <li class="tarjeta veredicto-{{ GRAVEDADES[r.gravedad] }}">
+      <span class="familia">{{ r.codigo }}</span>
+      <h2 class="tarjeta-nombre">{{ r.descripcion }}</h2>
+      <span class="etiquetas"><span class="etiqueta">{{ VEREDICTOS[r.veredicto] }}</span></span>
+      <span>{{ resumir(r) }}</span>
+      {% if r.acciones %}<span class="propuesta">Propuesta: {% for a in r.acciones %}{{ ACCIONES[a] }}{% if not loop.last %}; {% endif %}{% endfor %}</span>{% endif %}
+      {% if r.codigo in contables %}
+        <a class="boton" href="{{ ruta_hoja }}/articulo/{{ r.codigo | ruta }}">{% if r.fisico is none %}Contarlo{% else %}Volver a contarlo{% endif %}</a>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+
+<div class="acciones separadas">
+  <a class="boton" href="{{ ruta_hoja }}">Ver lo contado</a>
+  <a class="boton" hx-boost="false" href="{{ ruta_hoja }}/recuento.csv">Descargar el recuento (CSV)</a>
+</div>
+{% endblock %}

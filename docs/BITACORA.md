@@ -12,6 +12,19 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido es el uso 
 - **Siguiente paso:**
 -->
 
+## 2026-12-27 · PDA · Módulo «Recuento»
+- **Qué hicimos:**
+  - **Lógica:** qué falta por contar, cuándo se cierra un recuento y qué se puede repetir. El veredicto lo dan las reglas de la demo 02, sin copiarlas.
+  - **Integración:** rutas nuevas en la PDA, lectura de las hojas de negativos en CSV y dos tablas en SQLite.
+  - **Diseño:** cinco pantallas (hojas, artículos, contar, terminar y resultado), con botones de 60 px.
+  - **Evaluación:** 24 tests nuevos; las tres hojas dan el mismo veredicto que en la demo 02. Batería completa: 849 pasan y 37 se saltan (necesitan Odoo). Recorrido en el navegador a tamaño de móvil.
+  - **Además:** el tope de las claves de Odoo se queda en 365 días, por decisión de Pau.
+- **Decisiones:** D-052.
+- **Errores y cómo se resolvieron:** el plan decía que un recuento terminado no se podía cambiar, pero la propia herramienta propone «Repetir el recuento» cuando sale dudoso. Se dejó volver a contar solo lo dudoso y lo no contado.
+- **Qué he aprendido:** que vacío no es cero y cómo evitar que dos personas se pisen al guardar. En `APRENDIZAJE.md`.
+- **Tiempo invertido:** unos 6 min de uso real (13:07–13:14), sacado de las horas de la conversación, sin huecos.
+- **Siguiente paso:** probarlo en el móvil de Pau; desde el 4 de enero, SAP.
+
 ## 2026-12-27 · Repositorio · Vídeos verticales de 16 segundos
 - **Qué hicimos:**
   - **Dos vídeos nuevos** (capa: diseño), de las demos 01 y 03, en vertical (1080×1920), con sonido y en español. Parten de la plantilla del vertical de la demo 02, que se hizo en otra sesión. Pau aprobó los textos antes de montarlos.

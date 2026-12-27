@@ -15,6 +15,8 @@
           {% include "_contador.html" %}
         {% elif seccion.nombre == "Bajadas" %}
           <span class="cifra">{{ lineas_por_bajar }}<span class="oculto"> líneas por bajar</span></span>
+        {% elif seccion.nombre == "Recuento" %}
+          <span class="cifra">{{ hojas_por_contar }}<span class="oculto"> hojas por contar</span></span>
         {% endif %}
       </a>
     {% else %}

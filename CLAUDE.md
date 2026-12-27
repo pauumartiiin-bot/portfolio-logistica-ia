@@ -58,7 +58,7 @@ portfolio-logistica-ia/
       ESTADO.md              # diseño, casos, fases y estado de la demo (cada demo tiene el suyo)
     demo_02_conciliacion_negativos/  # reglas (historial, conciliacion, cruces, recuento, registro), resumen, ia, evaluaciones
     demo_03_aviso_llegadas/  # modelo, disparador, avisos (y contador), bajada (calendario y listas), configuracion, evaluacion
-  app_pda/                   # web app que simula una PDA: un módulo por demo (Llegadas; Recuento en enero)
+  app_pda/                   # web app que simula una PDA: un módulo por demo (Llegadas y Bajadas; Recuento)
   docs/
     ESTADO_GENERAL.md        # estado que no es de una sola demo (claves de Odoo, pendientes comunes)
     BITACORA.md
@@ -104,11 +104,11 @@ Si una sesión termina sin este cierre, recuérdamelo.
 
 ## Web app de la PDA
 
-Una web app que simula una PDA y reúne los módulos de las demos. Vive en `app_pda/`. Nace con la demo 03 y en enero recibe el recuento de la demo 02 como segundo módulo, así que tiene que nacer preparada para varias secciones.
+Una web app que simula una PDA y reúne los módulos de las demos. Vive en `app_pda/`. Nació con la demo 03 y desde el 27 dic tiene también el recuento de la demo 02.
 - **Diseño propio**, para una pantalla de PDA o móvil (unos 360–480 px de ancho), con botones grandes y legibles con guantes. Es un «prototipo de PDA» con nombre y aspecto ficticios: **no imita la aplicación de SAP ni la imagen de ninguna empresa real**.
-- **Pantalla de inicio con secciones:** «Llegadas», con su número en rojo; un hueco preparado para «Recuento» (demo 02); y una vista para el almacén con la lista de bajada.
+- **Pantalla de inicio con secciones:** «Llegadas», con su número en rojo; «Bajadas», la lista para el almacén; y «Recuento», las hojas de negativos (demo 02).
 - **Tecnología (decidida, D-034 y D-040):** FastAPI 0.165 + Jinja2 + HTMX 2.0.11 (en `app_pda/estaticos/`, sin CDN) + SQLite de la librería estándar, en Python para reutilizar el modelo común y los adaptadores. Se eligió frente a Streamlit, Flask y React o Vue porque enseña cómo funciona una web app de verdad. Nombre y aspecto ficticios: «Andén · prototipo de PDA».
-- **Estado:** módulos «Llegadas» y «Bajadas» hechos (demo 03); «Recuento» desactivado hasta enero (demo 02). La app solo guarda las respuestas de la tienda, las bajadas marcadas y la hora de la demo; los avisos se recalculan con las reglas. Cómo arrancarla: `app_pda/README.md`.
+- **Estado:** módulos «Llegadas», «Bajadas» y «Recuento» hechos (D-052). La app solo guarda las respuestas de la tienda, las bajadas marcadas, lo contado y la hora de la demo; avisos y veredictos se recalculan con las reglas. Cómo arrancarla: `app_pda/README.md`.
 - **Desde el móvil:** se abre desde el móvil de Pau en la misma red Wi-Fi para probarla, en `http://192.168.1.89:8000` (la IP del ordenador; puede cambiar). Hace falta que la red de Windows sea privada y que el firewall permita Python solo en redes privadas (hecho el 22 nov). Solo la web app queda visible en la red local; Odoo sigue escuchando solo en `127.0.0.1`. Sin datos reales, sin usuarios y nunca expuesta fuera de casa. Seguridad mínima: CSRF por origen, CSP y sin `/docs`.
 - **Misma regla 3:** la web app nunca escribe en el ERP. Su estado propio (avisos, respuestas, peticiones) va en un archivo local fuera de Git.
 

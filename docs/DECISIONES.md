@@ -706,3 +706,16 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
 - **Opciones:** A) llamar al servidor de la app «Ruta» con su clave; B) copiar los datos en el widget; C) leer la hoja con el conector de Google Drive de Claude.
 - **Elección: C.** Con A, la clave quedaría escrita dentro del widget. Con B, los datos se quedan viejos. C no guarda ninguna clave, solo lee y se renueva cada dos horas, más o menos.
 - **Límite:** depende de los títulos y del formato de fecha de la hoja; si cambian, el widget deja de cargar en vez de enseñar un dato equivocado.
+
+## D-052 · PDA: el módulo «Recuento» · 2026-12-27
+- **Contexto:** la demo 02 ya tenía recuento desde el móvil en Streamlit. Faltaba llevarlo a la PDA, previsto para enero; Pau decidió adelantarlo.
+- **Elección:**
+  - **Sin reglas nuevas:** la hoja ciega sale de `hoja_de_recuento` y el veredicto de `conciliar_hoja`, las funciones de la demo 02. La PDA solo decide qué falta por contar y cuándo se cierra.
+  - **Ciego hasta terminar:** ninguna pantalla enseña la cifra del ERP con el recuento abierto. El resultado y el CSV solo existen después.
+  - **Vacío no es 0:** una zona sin escribir no tiene fila en la base. Si el artículo tiene otra zona contada, la vacía vale 0 y se avisa, como en la demo 02.
+  - **Terminado, no se cambia**, salvo lo dudoso y lo que quedó sin contar. Sin esa excepción, la propuesta «Repetir el recuento» no se podría cumplir.
+  - **Dos personas a la vez:** cada pantalla recuerda las cifras que vio al abrirse. Si al guardar son otras, se rechaza y se enseñan las nuevas.
+  - **La hoja se identifica por nombre y exportación:** la de «Cascos» del mes siguiente empieza de cero.
+- **Descartado por ahora:** validar la acción y la causa en la PDA (sigue en la oficina), cargar el recuento en la pantalla de la demo 02 y leer los negativos de Odoo, que están en otra base.
+- **Resultado:** las tres hojas dan en la PDA el mismo veredicto que en la demo 02, artículo a artículo. 24 tests nuevos. Recorrido en el navegador a 390 px de ancho; sin probar todavía en un móvil real.
+- **Límite:** sin usuarios, no queda registrado quién contó. Quien tenga acceso a la pantalla de oficina sigue pudiendo ver la cifra.

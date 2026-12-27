@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Terminar {{ en_curso.hoja.nombre }}{% endblock %}
+{% block contenido %}
+{% set ruta_hoja = "/recuento/" ~ (en_curso.hoja.nombre | ruta) %}
+<a class="volver" href="{{ ruta_hoja }}">‹ {{ en_curso.hoja.nombre }}</a>
+<h1 class="titulo">¿Terminar el recuento?</h1>
+<p class="donde">{{ en_curso.contados }} de {{ en_curso.articulos | length }} contados. Al terminar sale el resultado y lo contado ya no se puede cambiar, salvo lo dudoso.</p>
+
+{% if en_curso.sin_contar %}
+  <h2 class="color">Sin contar</h2>
+  <ul class="lineas">
+    {% for a in en_curso.sin_contar %}
+      <li><span class="linea-texto"><span class="linea-nombre">{{ a.descripcion }}</span><span class="linea-ref">{{ a.codigo }}</span></span></li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% if en_curso.incompletos %}
+  <h2 class="color">Con zonas vacías, que contarán como 0</h2>
+  <ul class="lineas">
+    {% for a in en_curso.incompletos %}
+      <li><span class="linea-texto"><span class="linea-nombre">{{ a.descripcion }}</span><span class="linea-ref">{{ a.codigo }} · vacía: {{ a.zonas_vacias | join(", ") }}</span></span></li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<form method="post" action="{{ ruta_hoja }}/terminar">
+  <div class="acciones">
+    {% if en_curso.contados %}<button class="boton principal">Sí, terminar</button>{% endif %}
+    <a class="boton" href="{{ ruta_hoja }}">Seguir contando</a>
+  </div>
+</form>
+{% endblock %}

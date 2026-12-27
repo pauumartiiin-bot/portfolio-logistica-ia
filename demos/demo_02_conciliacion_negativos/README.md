@@ -80,7 +80,7 @@ Tres hojas ficticias (cascos, chaquetas y pantalones) con 16 líneas, que cubren
 - **Zona de devoluciones (caso 4):** se toma como devolución sin registrar, y por eso es un patrón que confirma la persona. Sigue abierto si la oficina conoce las devoluciones antes de registrarlas.
 - **Odoo:** fechas en UTC, una sola compañía y artículos en su propia unidad de medida (D-031).
 - **El registro de recuentos validados** es un archivo local; en un uso real iría a una base de datos compartida.
-- **La pantalla no tiene usuarios ni permisos:** quien cuenta podría abrir la vista de oficina y ver la cifra del ERP.
+- **La pantalla no tiene usuarios ni permisos:** quien cuenta podría abrir la vista de oficina y ver la cifra del ERP. En el módulo «Recuento» de la [PDA](../../app_pda/README.md), la cifra no sale hasta terminar de contar; el recuento de la PDA se descarga en CSV y no se carga solo en esta pantalla.
 
 ## Cómo ejecutarla
 

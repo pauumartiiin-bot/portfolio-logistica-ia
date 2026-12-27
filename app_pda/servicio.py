@@ -36,7 +36,7 @@ class Estado(ModeloInmutable):
     pendientes: int
 
 
-def _cantidad(ref: str, texto: str) -> int:
+def leer_cantidad(ref: str, texto: str) -> int:
     texto = texto.strip()
     if not texto:
         return 0
@@ -87,7 +87,7 @@ class Servicio:
 
     def _peticion(self, aviso: Aviso, cantidades: dict[str, str]) -> tuple[tuple[str, ...], tuple[LineaPeticion, ...]]:
         pendientes = {v.ref_interna for v in aviso.pendientes}
-        pedidas = {ref: _cantidad(ref, texto) for ref, texto in cantidades.items()}
+        pedidas = {ref: leer_cantidad(ref, texto) for ref, texto in cantidades.items()}
         if ajenas := sorted(ref for ref, n in pedidas.items() if n and ref not in pendientes):
             raise ErrorDeRespuesta(f"No se puede pedir lo que no está pendiente: {', '.join(ajenas)}.")
         lineas = tuple(

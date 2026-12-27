@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}{{ articulo.codigo }}{% endblock %}
+{% block contenido %}
+{% set ruta_hoja = "/recuento/" ~ (en_curso.hoja.nombre | ruta) %}
+<a class="volver" href="{{ ruta_hoja }}">‹ {{ en_curso.hoja.nombre }}</a>
+<p class="familia">{{ articulo.codigo }} · {{ posicion }} de {{ en_curso.articulos | length }}</p>
+<h1 class="titulo">{{ articulo.descripcion }}</h1>
+{% if articulo.otra_variante %}<p class="nota">Otra talla o color del mismo modelo: se cuenta por si hay un cruce.</p>{% endif %}
+
+{% if error %}<p class="aviso-error" role="alert">{{ error }}</p>{% endif %}
+
+{% if se_puede %}
+<form method="post" action="{{ ruta_hoja }}/articulo/{{ articulo.codigo | ruta }}">
+  <input type="hidden" name="version" value="{{ articulo.version }}">
+  <ul class="variantes">
+    {% for zona, _ in articulo.zonas %}
+      <li class="celda zona">
+        <label class="llegan" for="zona-{{ loop.index }}">{{ zona | capitalize }}</label>
+        <span class="paso grande">
+          <button type="button" data-paso="-1" aria-label="Una menos en {{ zona }}">−</button>
+          <input id="zona-{{ loop.index }}" name="cantidad_{{ zona }}" value="{{ valores[zona] }}" placeholder="–"
+                 inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+          <button type="button" data-paso="1" aria-label="Una más en {{ zona }}">+</button>
+        </span>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="nota">Si no hay nada, pon 0 (con el botón −). Una zona vacía cuenta como 0 y se avisa.</p>
+  <div class="acciones">
+    <button class="boton principal">Guardar</button>
+    <a class="boton" href="{{ ruta_hoja }}">Dejarlo para luego</a>
+  </div>
+</form>
+{% else %}
+  <ul class="lineas">
+    {% for zona, n in articulo.zonas %}
+      <li><span class="linea-nombre">{{ zona | capitalize }}</span><span class="linea-cantidad">{{ "–" if n is none else n }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="nota">Este recuento está terminado: ya no se puede cambiar.</p>
+{% endif %}
+{% endblock %}

@@ -1,9 +1,9 @@
 """Capa: integración. Panel de demo: mover la hora simulada y empezar de cero. Solo existe en modo demo.
 
 - GET  /demo             el panel
-- POST /demo/reloj       pone una hora concreta (no antes de la última respuesta)
+- POST /demo/reloj       pone una hora concreta (no antes de la última respuesta o recuento)
 - POST /demo/siguiente   adelanta la hora hasta la próxima entrada del ERP
-- POST /demo/reiniciar   borra respuestas, bajadas marcadas y hora
+- POST /demo/reiniciar   borra respuestas, bajadas marcadas, recuentos y hora
 """
 
 from datetime import datetime

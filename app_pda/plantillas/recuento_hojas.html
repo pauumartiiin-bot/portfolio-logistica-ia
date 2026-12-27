@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Recuento{% endblock %}
+{% block contenido %}
+<a class="volver" href="/">‹ Inicio</a>
+<h1 class="titulo">Recuento</h1>
+<p class="nota">Hojas de negativos que pasa la oficina. Se cuentan por zonas, sin ver la cifra del ERP.</p>
+
+{% if not hojas %}
+  <p class="vacio">No hay ninguna hoja por contar.</p>
+{% endif %}
+
+<ul class="tarjetas">
+  {% for h in hojas %}
+    <li>
+      <a class="tarjeta{% if h.terminada %} hecha{% endif %}" href="/recuento/{{ h.hoja.nombre | ruta }}{% if h.terminada %}/resultado{% endif %}">
+        <span class="tarjeta-cabeza">
+          <span class="familia">Hoja del {{ h.hoja.fecha_exportacion | dia_con_mes }}</span>
+          {% if h.terminada %}<span class="cuando">Terminada</span>{% endif %}
+        </span>
+        <span class="tarjeta-nombre">{{ h.hoja.nombre }}</span>
+        <span class="por-revisar">{{ h.contados }} de {{ h.articulos | length }} contados</span>
+        <progress class="avance" max="{{ h.articulos | length }}" value="{{ h.contados }}" aria-hidden="true"></progress>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

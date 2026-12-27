@@ -26,14 +26,17 @@ from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app_pda.fuente import FuenteCsv, FuenteOdoo, SinDatosDelErp
-from app_pda.modulos import bajadas, demo, llegadas
+from app_pda.fuente import FuenteCsv, FuenteNegativos, FuenteOdoo, SinDatosDelErp
+from app_pda.modulos import bajadas, demo, llegadas, recuento
 from app_pda.plantillas import pagina, plantillas
 from app_pda.registro import Registro
 from app_pda.reloj import Reloj
 from app_pda.servicio import Servicio, SinAviso
+from app_pda.servicio_recuento import ServicioRecuento, SinHoja
 from comun.modelo import ModeloInmutable
 from datos_ficticios.llegadas.exportar_csv import CARPETA_CSV
+from datos_ficticios.negativos.exportar_csv import CARPETA_CSV as CARPETA_NEGATIVOS
+from demos.demo_02_conciliacion_negativos.registro import ARCHIVO_REGISTRO
 
 CARPETA = Path(__file__).parent
 INICIO_DE_LA_DEMO = datetime(2026, 11, 16, 8, 45)
@@ -65,6 +68,10 @@ class Ajustes(ModeloInmutable):
     inicio_demo: datetime = INICIO_DE_LA_DEMO
     fuente: Literal["csv", "odoo"] = "csv"
     """De dónde salen los datos del ERP. La configuración de la herramienta sale siempre de `carpeta_csv`."""
+    carpeta_negativos: Path = CARPETA_NEGATIVOS
+    """Las hojas de negativos y los datos de la demo 02, siempre en CSV."""
+    archivo_validados: Path = ARCHIVO_REGISTRO
+    """Los recuentos validados en la oficina (demo 02): la PDA solo los lee."""
 
 
 def crear_app(ajustes: Ajustes) -> FastAPI:
@@ -73,13 +80,20 @@ def crear_app(ajustes: Ajustes) -> FastAPI:
     reloj = Reloj(registro, ajustes.modo_demo, ajustes.inicio_demo)
     fuente = FuenteOdoo(ajustes.carpeta_csv) if ajustes.fuente == "odoo" else FuenteCsv(ajustes.carpeta_csv)
     app.state.servicio = Servicio(fuente, registro, reloj)
+    app.state.recuento = ServicioRecuento(
+        FuenteNegativos(ajustes.carpeta_negativos), registro, reloj, ajustes.archivo_validados
+    )
     app.mount("/estaticos", StaticFiles(directory=CARPETA / "estaticos"), name="estaticos")
 
     @app.get("/", response_class=HTMLResponse)
     def inicio(request: Request) -> HTMLResponse:
         servicio = request.app.state.servicio
         por_bajar = [l for l in servicio.listas() if (l.dia, l.familia) not in servicio.registro.bajadas_marcadas()]
-        contexto = {"lineas_por_bajar": sum(len(l.lineas) for l in por_bajar), "resumen": servicio.resumen_del_dia()}
+        contexto = {
+            "lineas_por_bajar": sum(len(l.lineas) for l in por_bajar),
+            "hojas_por_contar": request.app.state.recuento.por_terminar(),
+            "resumen": servicio.resumen_del_dia(),
+        }
         return pagina(request, "inicio.html", contexto)
 
     @app.get("/favicon.ico", include_in_schema=False)
@@ -109,6 +123,10 @@ def crear_app(ajustes: Ajustes) -> FastAPI:
     def sin_aviso(request: Request, error: SinAviso) -> HTMLResponse:
         return pagina(request, "no_encontrado.html", {"que": f"No hay ningún aviso de «{error}»."}, estado=404)
 
+    @app.exception_handler(SinHoja)
+    def sin_hoja(request: Request, error: SinHoja) -> HTMLResponse:
+        return pagina(request, "no_encontrado.html", {"que": str(error)}, estado=404)
+
     @app.exception_handler(StarletteHTTPException)
     def error_http(request: Request, error: StarletteHTTPException) -> HTMLResponse:
         """Los errores se ven como una pantalla más, no como JSON (HTMX los pinta tal cual)."""
@@ -121,6 +139,7 @@ def crear_app(ajustes: Ajustes) -> FastAPI:
 
     app.include_router(llegadas.router)
     app.include_router(bajadas.router)
+    app.include_router(recuento.router)
     if ajustes.modo_demo:
         app.include_router(demo.router)
     return app
