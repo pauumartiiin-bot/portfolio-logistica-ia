@@ -12,6 +12,20 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido es el uso 
 - **Siguiente paso:**
 -->
 
+## 2026-12-27 · Repositorio · Vídeos verticales de 16 segundos
+- **Qué hicimos:**
+  - **Dos vídeos nuevos** (capa: diseño), de las demos 01 y 03, en vertical (1080×1920), con sonido y en español. Parten de la plantilla del vertical de la demo 02, que se hizo en otra sesión. Pau aprobó los textos antes de montarlos.
+  - **Un solo ejemplo por vídeo:** el tejano pedido en negro que figura en azul en el albarán (demo 01) y la chaqueta nueva que la tienda pide desde la PDA (demo 03). Cada cifra sale de la ficha o de una captura.
+  - **Publicación:** los tres verticales, en `docs/videos/`, enlazados en la ficha de cada demo.
+  - **Comprobación** (capa: evaluación): validación de HyperFrames sin errores y con 5 avisos sobre cómo se reparten las escenas en archivos; un fotograma por segundo de cada vídeo; volumen medido, no escuchado. 825 tests pasan y 37 se saltan.
+- **Decisiones:** ninguna técnica nueva; siguen el método de D-049. El vídeo de la demo 01 no dice que la IA lee el albarán, porque en sus capturas está marcada la opción sin IA.
+- **Errores y cómo se resolvieron:**
+  - La validación hizo falta más de una vez: la primera falló en la demo 03, porque faltaba copiar dos capturas, y se repitió después de los retoques.
+  - En la primera versión de la demo 03, una nota pisaba el botón «Imprimir», la lista de tallas se cortaba después de la M y quedaba fondo vacío. Las capturas que había no llegaban más abajo de esa talla: se sacó una completa de la PDA en marcha, con los CSV ficticios y sin Odoo.
+- **Qué he aprendido:** pendiente de Pau.
+- **Tiempo invertido:** unos 26 min de uso real (12:36–13:02), sacado de las horas de la conversación; sin huecos de más de 20 min. No incluye el vertical de la demo 02.
+- **Siguiente paso:** escuchar los verticales de las demos 01 y 03; en enero, el módulo «Recuento» de la PDA.
+
 ## 2026-12-26 · Repositorio · Reglas de CLAUDE.md al día
 - **Qué hicimos:** revisión de CLAUDE.md (capa: IA/prompting). Se actualizaron las reglas de Odoo, API, LLM y tiempo de la bitácora, y se añadieron dos: apuntar otras mejoras sin tocarlas y pasar las pruebas una vez.
 - **Decisiones:** ninguna técnica nueva; el proveedor de LLM ya estaba en D-014.
