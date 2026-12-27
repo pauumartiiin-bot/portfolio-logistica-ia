@@ -35,7 +35,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido es el uso 
 - **Errores y cómo se resolvieron:**
   - La validación hizo falta más de una vez: la primera falló en la demo 03, porque faltaba copiar dos capturas, y se repitió después de los retoques.
   - En la primera versión de la demo 03, una nota pisaba el botón «Imprimir», la lista de tallas se cortaba después de la M y quedaba fondo vacío. Las capturas que había no llegaban más abajo de esa talla: se sacó una completa de la PDA en marcha, con los CSV ficticios y sin Odoo.
-- **Qué he aprendido:** pendiente de Pau.
+- **Qué he aprendido:** que una plantilla ahorra el montaje, pero hay que recalcular los encuadres con cada captura; y que conviene mirar fotogramas a tamaño real, porque la validación automática no ve un texto tapado.
 - **Tiempo invertido:** unos 26 min de uso real (12:36–13:02), sacado de las horas de la conversación; sin huecos de más de 20 min. No incluye el vertical de la demo 02.
 - **Siguiente paso:** escuchar los verticales de las demos 01 y 03; en enero, el módulo «Recuento» de la PDA.
 
