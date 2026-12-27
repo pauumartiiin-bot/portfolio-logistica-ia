@@ -36,7 +36,7 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido es el uso 
 - **Errores y cómo se resolvieron:**
   - La validación hizo falta más de una vez: la primera falló en la demo 03, porque faltaba copiar dos capturas, y se repitió después de los retoques.
   - En la primera versión de la demo 03, una nota pisaba el botón «Imprimir», la lista de tallas se cortaba después de la M y quedaba fondo vacío. Las capturas que había no llegaban más abajo de esa talla: se sacó una completa de la PDA en marcha, con los CSV ficticios y sin Odoo.
-- **Qué he aprendido:** que una plantilla ahorra el montaje, pero hay que recalcular los encuadres con cada captura; y que conviene mirar fotogramas a tamaño real, porque la validación automática no ve un texto tapado.
+- **Qué he aprendido:** Creía que, con la plantilla hecha, los otros dos vídeos serían cambiar textos y capturas. Pero cada captura pide su encuadre: en el de la PDA, una nota tapaba el botón «Imprimir» y la lista de tallas se cortaba en la M. La comprobación automática no avisó de nada de eso; hubo que mirar el vídeo con calma. Y me quedo con otra cosa: un vídeo solo debe contar lo que se ve. En el de los albaranes no digo que los lee la IA, porque en esas capturas no estaba activada.
 - **Tiempo invertido:** unos 26 min de uso real (12:36–13:02), sacado de las horas de la conversación; sin huecos de más de 20 min. No incluye el vertical de la demo 02.
 - **Siguiente paso:** escuchar los verticales de las demos 01 y 03; en enero, el módulo «Recuento» de la PDA.
 
