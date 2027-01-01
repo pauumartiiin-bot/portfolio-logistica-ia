@@ -16,6 +16,10 @@ def test_solo_se_cruzan_variantes_del_mismo_modelo():
     assert repartir({"M": 7}, {"J": 7}, MODELOS).cruces == ()
 
 
+def test_dos_articulos_sin_modelo_no_se_cruzan_entre_si():
+    assert repartir({"A": 7}, {"B": 7}, {"A": None, "B": None}).cruces == ()
+
+
 def test_un_donante_que_no_llega_explica_lo_que_tiene():
     assert repartir({"M": 7}, {"L": 4}, MODELOS).cruces == (Cruce(receptor="M", donante="L", unidades=4),)
 

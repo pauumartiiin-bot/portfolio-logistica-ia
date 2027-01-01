@@ -12,6 +12,17 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido es el uso 
 - **Siguiente paso:**
 -->
 
+## 2027-01-01 · Demos 02 y 03 · Una prueba más por regla
+- **Qué hicimos:** dos tests nuevos (capa: evaluación), sin cambiar las reglas.
+  - **Demo 02:** dos artículos sin modelo nunca se cruzan entre sí, aunque a uno le falte lo que le sobra al otro.
+  - **Demo 03:** una respuesta de la tienda dada justo en el momento del cálculo ya cuenta.
+  - **Comprobación:** cada regla se rompió en memoria, sin tocar su archivo, y en su archivo de tests solo falló la prueba nueva. Batería completa: 861 pasan y 37 se saltan (necesitan Odoo).
+- **Decisiones:** ninguna técnica nueva.
+- **Errores y cómo se resolvieron:** ninguno en las reglas; lo que había era un hueco en los tests. Con la regla de la demo 02 rota, seguían pasando los 103 tests de cruces, conciliación, escenario y evaluación. Con la de la demo 03 rota, fallaban 4 de la PDA, pero ninguno de los de la propia regla.
+- **Qué he aprendido:** Que pasen muchos tests no quiere decir que todo esté protegido: rompimos una regla de la demo 02 y 103 tests siguieron en verde. También que conviene probar el caso justo en el límite, como una respuesta a la misma hora del cálculo, porque ahí un `<` en lugar de un `<=` cambia el resultado. Y que es mejor que falle el test de la propia regla que uno de la pantalla, porque te lleva directo al fallo.
+- **Tiempo invertido:** unos 4 min de uso real (12:13–12:18), sacado de las horas de la conversación, sin huecos de más de 20 min.
+- **Siguiente paso:** desde el 4 de enero, SAP.
+
 ## 2026-12-27 · Demo 02 · La oficina carga sola el recuento de la PDA
 - **Qué hicimos:**
   - **Integración:** `recuento_pda.py` lee la base local de la PDA en solo lectura y devuelve el recuento terminado de una hoja.

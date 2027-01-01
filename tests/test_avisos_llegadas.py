@@ -145,6 +145,12 @@ def test_lo_que_pasa_despues_del_momento_no_cuenta():
     assert [v.ref_interna for v in aviso.variantes] == ["CAS-M-NEG"]
 
 
+def test_una_respuesta_justo_en_el_momento_del_calculo_ya_cuenta():
+    (aviso,) = _avisos([_llegada("CAS-M-NEG", LUNES_8, "ENT/1")], [_ya_lo_tengo(LUNES_10, "CAS-M-NEG")], LUNES_10)
+
+    assert not aviso.esta_pendiente
+
+
 def test_una_respuesta_a_una_variante_que_no_esta_pendiente_se_rechaza():
     llegadas = [_llegada("CAS-M-NEG", LUNES_8, "ENT/1")]
 
