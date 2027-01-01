@@ -12,6 +12,17 @@ Una entrada por sesión, la más reciente arriba. El tiempo invertido es el uso 
 - **Siguiente paso:**
 -->
 
+## 2026-12-27 · Demo 02 · La oficina carga sola el recuento de la PDA
+- **Qué hicimos:**
+  - **Integración:** `recuento_pda.py` lee la base local de la PDA en solo lectura y devuelve el recuento terminado de una hoja.
+  - **Diseño:** la pantalla lo carga si la hoja está vacía y dice de dónde sale; si ya hay algo escrito, avisa y ofrece un botón.
+  - **Evaluación:** 10 tests nuevos, de la PDA a la oficina. Los 27 que ya tenía la pantalla siguen pasando y ahora no dependen de la base real de la PDA. Batería completa: 859 pasan y 37 se saltan (necesitan Odoo).
+- **Decisiones:** D-053.
+- **Errores y cómo se resolvieron:** al recorrerlo en el navegador, la barra lateral seguía diciendo que el recuento sale siempre del CSV. Se corrigió: los tests no miraban ese texto.
+- **Qué he aprendido:** a abrir una base de datos en solo lectura. En `APRENDIZAJE.md`.
+- **Tiempo invertido:** unos 4 min de uso real (13:23–13:27), sacado de las horas de la conversación, sin huecos de más de 20 min.
+- **Siguiente paso:** desde el 4 de enero, SAP.
+
 ## 2026-12-27 · PDA · Módulo «Recuento»
 - **Qué hicimos:**
   - **Lógica:** qué falta por contar, cuándo se cierra un recuento y qué se puede repetir. El veredicto lo dan las reglas de la demo 02, sin copiarlas.

@@ -4,7 +4,7 @@ Web app que simula una PDA, con nombre y aspecto ficticios, pensada para una pan
 
 Tecnología: FastAPI, plantillas HTML con Jinja2, HTMX (en `estaticos/`, sin CDN) y SQLite para lo único que guarda: las respuestas de la tienda, las bajadas marcadas, lo contado en cada hoja y la hora de la demo. Los avisos y los veredictos se recalculan con las reglas de `demos/demo_03_aviso_llegadas/` y `demos/demo_02_conciliacion_negativos/`.
 
-**Recuento.** Se elige una hoja de negativos y se cuenta cada artículo por zona, sin ver la cifra del ERP. Al terminar sale el veredicto y la acción propuesta, y lo contado se puede descargar en CSV. Desde ese momento solo se puede volver a contar lo que salió dudoso o quedó sin contar. Validar la acción y la causa sigue siendo cosa de la oficina, en la pantalla de la demo 02.
+**Recuento.** Se elige una hoja de negativos y se cuenta cada artículo por zona, sin ver la cifra del ERP. Al terminar sale el veredicto y la acción propuesta, y lo contado se puede descargar en CSV. Desde ese momento solo se puede volver a contar lo que salió dudoso o quedó sin contar. Validar la acción y la causa sigue siendo cosa de la oficina, en la pantalla de la demo 02, que carga sola el recuento terminado si está en el mismo ordenador y usa la misma `PDA_BASE_DATOS` (D-053).
 
 ## Arrancarla
 

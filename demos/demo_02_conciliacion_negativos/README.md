@@ -80,7 +80,7 @@ Tres hojas ficticias (cascos, chaquetas y pantalones) con 16 líneas, que cubren
 - **Zona de devoluciones (caso 4):** se toma como devolución sin registrar, y por eso es un patrón que confirma la persona. Sigue abierto si la oficina conoce las devoluciones antes de registrarlas.
 - **Odoo:** fechas en UTC, una sola compañía y artículos en su propia unidad de medida (D-031).
 - **El registro de recuentos validados** es un archivo local; en un uso real iría a una base de datos compartida.
-- **La pantalla no tiene usuarios ni permisos:** quien cuenta podría abrir la vista de oficina y ver la cifra del ERP. En el módulo «Recuento» de la [PDA](../../app_pda/README.md), la cifra no sale hasta terminar de contar; el recuento de la PDA se descarga en CSV y no se carga solo en esta pantalla.
+- **La pantalla no tiene usuarios ni permisos:** quien cuenta podría abrir la vista de oficina y ver la cifra del ERP. En el módulo «Recuento» de la [PDA](../../app_pda/README.md), la cifra no sale hasta terminar de contar; lo que se termina allí sale solo en esta pantalla, si las dos están en el mismo ordenador (D-053).
 
 ## Cómo ejecutarla
 
@@ -107,6 +107,7 @@ La evaluación de las reglas, que termina con «Resultado: todo lo esperado»:
 | `conciliacion.py` | Lógica | Previsión antes de contar y veredicto después |
 | `cruces.py` | Lógica | Tallas y colores cruzados, solo cuando no hay duda |
 | `recuento.py` | Lógica | Hoja de recuento ciega, por zona |
+| `recuento_pda.py` | Integración | Lee en solo lectura el recuento terminado en la PDA |
 | `registro.py` | Lógica | Recuentos validados: el punto de partida de la próxima revisión |
 | `resumen.py` | Lógica | Una frase por línea para la oficina, con plantilla y sin IA |
 | `causas.py` | Diseño | Catálogo cerrado de causas raíz |

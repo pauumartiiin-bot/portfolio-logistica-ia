@@ -15,7 +15,8 @@ APP = str(Path(__file__).parents[1] / "demos" / "demo_02_conciliacion_negativos"
 
 @pytest.fixture(autouse=True)
 def registro_aparte(tmp_path, monkeypatch):
-    """Cada test escribe en su propio registro, nunca en el de verdad."""
+    """Cada test escribe en su propio registro y no ve la base de la PDA de este ordenador."""
+    monkeypatch.setenv("PDA_BASE_DATOS", str(tmp_path / "pda.sqlite3"))
     ruta = tmp_path / "recuentos_validados.jsonl"
     monkeypatch.setattr(registro, "ARCHIVO_REGISTRO", ruta)
     return ruta

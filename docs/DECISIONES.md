@@ -716,6 +716,18 @@ Una entrada por decisión relevante, numeradas y sin borrar las antiguas: si una
   - **Terminado, no se cambia**, salvo lo dudoso y lo que quedó sin contar. Sin esa excepción, la propuesta «Repetir el recuento» no se podría cumplir.
   - **Dos personas a la vez:** cada pantalla recuerda las cifras que vio al abrirse. Si al guardar son otras, se rechaza y se enseñan las nuevas.
   - **La hoja se identifica por nombre y exportación:** la de «Cascos» del mes siguiente empieza de cero.
-- **Descartado por ahora:** validar la acción y la causa en la PDA (sigue en la oficina), cargar el recuento en la pantalla de la demo 02 y leer los negativos de Odoo, que están en otra base.
+- **Descartado por ahora:** validar la acción y la causa en la PDA (sigue en la oficina), cargar el recuento en la pantalla de la demo 02 (hecho después, D-053) y leer los negativos de Odoo, que están en otra base.
 - **Resultado:** las tres hojas dan en la PDA el mismo veredicto que en la demo 02, artículo a artículo. 24 tests nuevos. Recorrido en el navegador a 390 px de ancho; probado por Pau en su móvil el mismo día.
 - **Límite:** sin usuarios, no queda registrado quién contó. Quien tenga acceso a la pantalla de oficina sigue pudiendo ver la cifra.
+
+## D-053 · Demo 02: la oficina carga sola el recuento de la PDA · 2026-12-27
+- **Contexto:** con D-052, lo contado en la PDA se podía descargar en CSV, pero había que teclearlo otra vez en la pantalla de oficina para validarlo.
+- **Opciones:** A) subir el CSV a mano en la pantalla; B) leer la base local de la PDA.
+- **Elección: B** (plan aprobado por Pau). Con A habría que descargar y subir un archivo por hoja. A cambio, la PDA y la oficina tienen que estar en el mismo ordenador; en un uso real compartirían una base de datos en un servidor.
+- **Cómo:**
+  - **Solo lectura:** SQLite se abre con `mode=ro`; la oficina ni crea ni cambia la base de la PDA.
+  - **Solo recuentos terminados:** uno a medias no aparece, para que nadie valide algo sin acabar.
+  - **Nunca pisa lo escrito:** se carga solo si la hoja está vacía, y una vez por sesión, para que «Vaciar» vacíe de verdad. Si lo de la PDA es distinto de lo que hay, avisa y la persona pulsa el botón.
+  - **Una zona vacía en la PDA sigue vacía** y conserva su aviso.
+- **Límite:** la oficina conoce los nombres de dos tablas de la PDA. Si cambian, los tests que van de una a otra fallan.
+- **Resultado:** las tres hojas contadas en la PDA dan en la oficina el mismo veredicto y en el mismo orden. 10 tests nuevos, y recorrido en el navegador.

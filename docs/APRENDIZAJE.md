@@ -336,3 +336,6 @@ Un contador por persona y día que corta las llamadas de pago al llegar a un lí
 
 ### Control de cambios al guardar (concurrencia optimista)
 Dos personas abren el mismo artículo y las dos guardan: sin control, la segunda borra lo de la primera sin saberlo. La pantalla recuerda lo que había al abrirse y, si al guardar ha cambiado, avisa en vez de pisar. Se llama optimista porque no bloquea a nadie mientras cuenta.
+
+### Abrir una base de datos en solo lectura
+Un programa que solo necesita consultar se conecta sin permiso para escribir: aunque tenga un fallo, no puede estropear los datos del otro. En SQLite se pide al abrir el archivo (`mode=ro`). Es la misma idea que la clave de solo lectura de Odoo que usan las demos.

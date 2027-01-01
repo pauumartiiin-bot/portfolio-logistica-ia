@@ -2,7 +2,8 @@
 
 1. Oficina (antes de contar): cada línea de la hoja con su previsión, su resumen y su historial; y la hoja
    de recuento ciega, para descargar.
-2. Recuento (pensada para el móvil): lo que hay en cada zona, sin la cifra del ERP.
+2. Recuento (pensada para el móvil): lo que hay en cada zona, sin la cifra del ERP. Si la hoja se ha contado en la
+   PDA y está terminada, se carga sola.
 3. Resultado: el veredicto de cada línea, hipótesis de la IA solo si se piden, y la validación de la persona,
    que queda en el registro local y será el punto de partida de la próxima revisión.
 
@@ -28,7 +29,7 @@ from comun.adaptadores import csv_adapter  # noqa: E402
 from comun.adaptadores.odoo_adapter import ErrorOdoo  # noqa: E402
 from comun.llm import ErrorLLM, ProveedorAnthropic  # noqa: E402
 from comun.modelo import DatosErp, Gravedad, HojaNegativos, LineaRecuento, MovimientoStock, Recuento  # noqa: E402
-from demos.demo_02_conciliacion_negativos import evaluacion, ia, registro  # noqa: E402
+from demos.demo_02_conciliacion_negativos import evaluacion, ia, recuento_pda, registro  # noqa: E402
 from demos.demo_02_conciliacion_negativos.causas import DESCRIPCIONES, CausaRaiz  # noqa: E402
 from demos.demo_02_conciliacion_negativos.conciliacion import (  # noqa: E402
     Accion,
@@ -39,6 +40,7 @@ from demos.demo_02_conciliacion_negativos.conciliacion import (  # noqa: E402
     conciliar_hoja,
 )
 from demos.demo_02_conciliacion_negativos.recuento import MotivoRecuento, hoja_de_recuento  # noqa: E402
+from demos.demo_02_conciliacion_negativos.recuento_pda import RecuentoPda  # noqa: E402
 from demos.demo_02_conciliacion_negativos.registro import RecuentoValidado  # noqa: E402
 from demos.demo_02_conciliacion_negativos.resumen import resumir  # noqa: E402
 
@@ -149,6 +151,56 @@ def _vaciar(hoja: str, lineas) -> None:
         for zona in linea.zonas:
             st.session_state.pop(_clave(hoja, linea.codigo, zona), None)
     st.session_state.pop(f"fecha|{hoja}", None)
+
+
+def _tecleado(hoja: str, lineas) -> dict[str, dict[str, float]]:
+    """Lo que hay escrito ahora en la hoja, por artículo y zona, sin las casillas vacías."""
+    escrito: dict[str, dict[str, float]] = {}
+    for linea in lineas:
+        for zona in linea.zonas:
+            valor = st.session_state.get(_clave(hoja, linea.codigo, zona))
+            if valor is not None:
+                escrito.setdefault(linea.codigo, {})[zona] = valor
+    return escrito
+
+
+def _cargar_pda(hoja: str, lineas, de_la_pda: RecuentoPda) -> None:
+    """Sustituye lo escrito por lo contado en la PDA. Una zona vacía allí queda vacía aquí."""
+    for linea in lineas:
+        for zona in linea.zonas:
+            st.session_state[_clave(hoja, linea.codigo, zona)] = de_la_pda.cantidades.get(linea.codigo, {}).get(zona)
+    st.session_state[f"fecha|{hoja}"] = de_la_pda.fecha
+
+
+def _leer_pda(hoja: HojaNegativos, lineas) -> RecuentoPda | None:
+    """Si la hoja está terminada en la PDA y aquí no hay nada escrito, la carga, una sola vez por sesión.
+
+    Así «Vaciar» vacía de verdad, y lo que ya se ha escrito nunca se cambia sin que la persona lo pida.
+    """
+    try:
+        de_la_pda = recuento_pda.leer(hoja)
+    except recuento_pda.ErrorBasePda as error:
+        st.warning(f"No se ha podido leer el recuento de la PDA: {error}. Puedes teclearlo aquí.")
+        return None
+    if de_la_pda and not st.session_state.get(f"pda|{hoja.nombre}"):
+        st.session_state[f"pda|{hoja.nombre}"] = True
+        if not _tecleado(hoja.nombre, lineas):
+            _cargar_pda(hoja.nombre, lineas, de_la_pda)
+    return de_la_pda
+
+
+def _aviso_pda(hoja: str, lineas, de_la_pda: RecuentoPda | None, con_boton: bool) -> None:
+    if de_la_pda is None:
+        return
+    cuando = f"terminado el {de_la_pda.terminado:%d/%m/%Y a las %H:%M}"
+    if _tecleado(hoja, lineas) == de_la_pda.cantidades:
+        st.success(f"Recuento de la PDA, {cuando}.")
+        return
+    st.info(f"Hay un recuento de la PDA, {cuando}, distinto de lo que hay aquí." + ("" if con_boton else " Se carga en la vista 2 · Recuento."))
+    if con_boton:
+        st.button(
+            "Cargar el recuento de la PDA (sustituye lo escrito)", on_click=_cargar_pda, args=(hoja, lineas, de_la_pda), key="pda"
+        )
 
 
 def _ahora() -> datetime:
@@ -499,7 +551,7 @@ def main() -> None:
         nombre = st.selectbox(
             "Hoja de negativos", list(hojas), index=list(hojas).index(_parametro("hoja", hojas, next(iter(hojas)))), key="hoja"
         )
-        st.caption("La hoja de negativos y el recuento salen siempre del CSV: los pasa la oficina y los teclea la persona.")
+        st.caption("La hoja de negativos sale siempre del CSV: la pasa la oficina. El recuento lo teclea la persona, aquí o en la PDA.")
     hoja = hojas[nombre]
     if st.query_params.get("recuento") == "ejemplo" and not st.session_state.get(f"ejemplo_cargado|{nombre}"):
         _cargar_ejemplo(nombre)
@@ -520,8 +572,10 @@ def main() -> None:
     if vista == "oficina":
         _vista_oficina(hoja, conciliar_hoja(hoja, datos, referencias=referencias), lineas_recuento)
     elif vista == "recuento":
+        _aviso_pda(nombre, lineas_recuento, _leer_pda(hoja, lineas_recuento), con_boton=True)
         _vista_recuento(hoja, lineas_recuento)
     else:
+        _aviso_pda(nombre, lineas_recuento, _leer_pda(hoja, lineas_recuento), con_boton=False)
         recuento, incompletos = _recuento(hoja, lineas_recuento)
         finales = conciliar_hoja(hoja, datos, recuento, referencias) if recuento else None
         _vista_resultado(hoja, finales, recuento, incompletos, validados)
